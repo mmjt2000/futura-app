@@ -4,6 +4,7 @@ import { getLessonById } from '../../data/lessons';
 import { getQuestionsForLesson } from '../../data/questions/bank';
 import { useProgress } from '../../store/progressStore';
 import { Button } from '../../design/components/Button';
+import type { Question } from '../../data/types';
 
 export function LessonPage() {
   const { lessonId } = useParams();
@@ -20,49 +21,64 @@ export function LessonPage() {
   const isCompleted = progress[lesson.id]?.completed;
   const questions = getQuestionsForLesson(lesson.id);
 
+  // --- MODE LECTURE ---
   if (mode === 'read') {
     return (
       <div className="p-4 space-y-6 pb-24">
-        <Link to={`/materia/${lesson.subjectId}`} className="text-sm text-emerald-600 font-medium">← Volver</Link>
+        <Link to={`/materia/${lesson.subjectId}`} className="text-sm text-emerald-600 font-medium flex items-center gap-1">
+          ← Volver a la materia
+        </Link>
         
-        <header>
-          <h1 className="text-xl font-bold text-ink-900">{lesson.title}</h1>
-          <p className="text-sm text-emerald-700 mt-1 font-medium">Objetivo: {lesson.objective}</p>
+        <header className="space-y-2">
+          <h1 className="text-2xl font-bold text-ink-900 leading-tight">{lesson.title}</h1>
+          <div className="bg-emerald-50 border-l-4 border-emerald-500 p-3 rounded-r-lg">
+            <p className="text-sm text-emerald-900 font-medium">
+              <span className="font-bold">Objetivo:</span> {lesson.objective}
+            </p>
+          </div>
         </header>
 
-        <section className="space-y-3 text-sm text-ink-700 leading-relaxed">
+        <section className="space-y-4 text-[15px] text-ink-700 leading-relaxed">
           {lesson.explanation.map((p: string, i: number) => <p key={i}>{p}</p>)}
         </section>
 
-        <section className="bg-emerald-50 rounded-xl p-4">
-          <h2 className="font-semibold text-emerald-900 text-sm mb-2">Conceptos clave</h2>
-          <ul className="space-y-2">
+        <section className="bg-blue-50/50 rounded-2xl p-5 border border-blue-100">
+          <h2 className="font-bold text-blue-900 text-lg mb-3 flex items-center gap-2">
+            💡 Conceptos clave
+          </h2>
+          <ul className="space-y-3">
             {lesson.keyConcepts.map((c: any, i: number) => (
               <li key={i} className="text-sm">
-                <span className="font-medium text-emerald-800">{c.term}:</span> <span className="text-ink-700">{c.definition}</span>
+                <span className="font-bold text-blue-800 block">{c.term}</span>
+                <span className="text-ink-700">{c.definition}</span>
               </li>
             ))}
           </ul>
         </section>
 
         {lesson.workedExample && (
-          <section className="bg-white border border-ink-300 rounded-xl p-4">
-            <h2 className="font-semibold text-ink-900 text-sm mb-2">Ejemplo resuelto</h2>
-            <p className="text-sm font-medium mb-2">{lesson.workedExample.statement}</p>
-            <ol className="list-decimal pl-4 space-y-1 text-sm text-ink-700">
+          <section className="bg-white border-2 border-slate-200 rounded-2xl p-5">
+            <h2 className="font-bold text-ink-900 text-lg mb-3 flex items-center gap-2">
+              📝 Ejemplo resuelto
+            </h2>
+            <p className="text-sm font-semibold mb-3 text-ink-900">{lesson.workedExample.statement}</p>
+            <ol className="list-decimal pl-5 space-y-2 text-sm text-ink-700">
               {lesson.workedExample.steps.map((s: string, i: number) => <li key={i}>{s}</li>)}
             </ol>
-            <p className="mt-3 text-sm font-bold text-emerald-700">Resultado: {lesson.workedExample.result}</p>
+            <div className="mt-4 p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+              <p className="text-sm font-bold text-emerald-800">Resultado: {lesson.workedExample.result}</p>
+            </div>
           </section>
         )}
 
-        <Button onClick={() => setMode('quiz')} className="w-full">
+        <Button onClick={() => setMode('quiz')} className="w-full py-4 text-lg shadow-lg shadow-emerald-200">
           {isCompleted ? 'Repasar ejercicios' : 'Hacer ejercicios'}
         </Button>
       </div>
     );
   }
 
+  // --- MODE QUIZ ---
   if (questions.length === 0) {
     return (
       <div className="p-4 space-y-4 pb-24">
@@ -98,39 +114,45 @@ export function LessonPage() {
   return (
     <div className="p-4 space-y-6 pb-24">
       <div className="flex justify-between items-center">
-        <span className="text-sm text-ink-500">Ejercicio {currentQ + 1} de {questions.length}</span>
+        <span className="text-sm font-medium text-ink-500 bg-slate-100 px-3 py-1 rounded-full">
+          Ejercicio {currentQ + 1} de {questions.length}
+        </span>
         <button onClick={() => setMode('read')} className="text-sm text-ink-500 underline">Volver al texto</button>
       </div>
 
-      <h2 className="text-lg font-semibold text-ink-900">{q.prompt}</h2>
+      <h2 className="text-xl font-semibold text-ink-900 leading-snug">{q.prompt}</h2>
 
-      <div className="space-y-2">
+      <div className="space-y-3">
         {q.options.map((opt: any) => (
           <button
             key={opt.id}
             disabled={showResult}
             onClick={() => setAnswers((a) => ({ ...a, [q.id]: opt.id }))}
-            className={`w-full text-left min-h-[44px] p-3 rounded-xl border transition ${
-              selected === opt.id ? 'border-emerald-500 bg-emerald-50' : 'border-ink-300 bg-white'
+            className={`w-full text-left min-h-[50px] p-4 rounded-2xl border-2 transition-all ${
+              selected === opt.id ? 'border-emerald-500 bg-emerald-50 shadow-sm' : 'border-slate-200 bg-white'
             } ${showResult && opt.id === q.correctOptionId ? 'border-emerald-600 bg-emerald-100' : ''}
             ${showResult && selected === opt.id && !isCorrect ? 'border-red-500 bg-red-50' : ''}`}
           >
-            {opt.text}
+            <span className="font-medium text-ink-900">{opt.text}</span>
           </button>
         ))}
       </div>
 
       {showResult && (
-        <div className={`p-4 rounded-xl text-sm ${isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-red-50 text-red-900'}`}>
-          <p className="font-bold mb-1">{isCorrect ? '✅ Correcto' : '❌ Incorrecto'}</p>
-          <p>{q.explanation}</p>
+        <div className={`p-5 rounded-2xl text-sm border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-red-50 border-red-200 text-red-900'}`}>
+          <p className="font-bold text-lg mb-2 flex items-center gap-2">
+            {isCorrect ? '✅ ¡Correcto!' : '❌ Incorrecto'}
+          </p>
+          <p className="leading-relaxed">{q.explanation}</p>
         </div>
       )}
 
       {!showResult ? (
-        <Button onClick={handleValidate} disabled={!selected} className="w-full">Validar respuesta</Button>
+        <Button onClick={handleValidate} disabled={!selected} className="w-full py-4 text-lg shadow-lg shadow-emerald-200">
+          Validar respuesta
+        </Button>
       ) : (
-        <Button onClick={handleNext} className="w-full">
+        <Button onClick={handleNext} className="w-full py-4 text-lg shadow-lg shadow-emerald-200">
           {currentQ < questions.length - 1 ? 'Siguiente pregunta' : 'Terminar lección'}
         </Button>
       )}
