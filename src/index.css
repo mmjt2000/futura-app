@@ -16,3 +16,16 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* Empêche la sélection de texte sur les boutons pour un look plus natif */
+button, a {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Ajustement pour les écrans avec encoche (iPhone) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
