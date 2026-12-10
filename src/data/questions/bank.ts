@@ -1568,6 +1568,77 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'La cultura de paz promueve el diálogo, la tolerancia y la resolución pacífica de conflictos.',
     tags: ['cultura de paz'],
   },
+    // --- NUEVAS PREGUNTAS PARA MÁS VARIEDAD EN EL SIMULACRO ---
+  {
+    id: 'mate-l1-q6', subjectId: 'matematicas', lessonId: 'mate-l1', difficulty: 'intermedio',
+    prompt: '¿Cuál es el resultado de 7/10 - 2/5?',
+    options: [{ id: 'a', text: '3/10' }, { id: 'b', text: '5/5' }, { id: 'c', text: '1/5' }, { id: 'd', text: '1/2' }],
+    correctOptionId: 'a', explanation: 'mcm(10,5)=10. 7/10 - 4/10 = 3/10.',
+    tags: ['fracciones', 'resta'],
+  },
+  {
+    id: 'esp-l1-q6', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'intermedio',
+    prompt: 'Texto: "El sol brillaba y los pájaros cantaban. De repente, el cielo se nubló y empezó a llover." ¿Qué tipo de texto es?',
+    options: [{ id: 'a', text: 'Argumentativo' }, { id: 'b', text: 'Narrativo' }, { id: 'c', text: 'Científico' }, { id: 'd', text: 'Publicitario' }],
+    correctOptionId: 'b', explanation: 'El texto narra una secuencia de eventos (primero brillaba el sol, luego llovió).',
+    tags: ['tipos de texto', 'narrativo'],
+  },
+  {
+    id: 'bio-l1-q6', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'intermedio',
+    prompt: '¿Qué organelo es responsable de la digestión celular y la eliminación de desechos?',
+    options: [{ id: 'a', text: 'Lisosoma' }, { id: 'b', text: 'Mitocondria' }, { id: 'c', text: 'Ribosoma' }, { id: 'd', text: 'Núcleo' }],
+    correctOptionId: 'a', explanation: 'Los lisosomas contienen enzimas digestivas que degradan materiales y desechos celulares.',
+    tags: ['celula', 'lisosoma'],
+  },
+  {
+    id: 'fis-l1-q6', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'intermedio',
+    prompt: 'Si un coche recorre 180 km en 2 horas, ¿cuál es su velocidad promedio?',
+    options: [{ id: 'a', text: '90 km/h' }, { id: 'b', text: '360 km/h' }, { id: 'c', text: '45 km/h' }, { id: 'd', text: '180 km/h' }],
+    correctOptionId: 'a', explanation: 'v = d/t = 180 km / 2 h = 90 km/h.',
+    tags: ['mru', 'velocidad'],
+  },
+  {
+    id: 'qui-l1-q6', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes es un compuesto químico?',
+    options: [{ id: 'a', text: 'Oxígeno (O2)' }, { id: 'b', text: 'Agua (H2O)' }, { id: 'c', text: 'Oro (Au)' }, { id: 'd', text: 'Hierro (Fe)' }],
+    correctOptionId: 'b', explanation: 'El agua está formada por dos elementos (H y O) unidos químicamente, por lo que es un compuesto.',
+    tags: ['materia', 'compuestos'],
+  },
+  {
+    id: 'hist-l1-q6', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'intermedio',
+    prompt: '¿Qué significa el término "Mesoamérica"?',
+    options: [{ id: 'a', text: 'Una región cultural con rasgos comunes.' }, { id: 'b', text: 'Un país de Centroamérica.' }, { id: 'c', text: 'Una época histórica.' }, { id: 'd', text: 'Un tipo de gobierno.' }],
+    correctOptionId: 'a', explanation: 'Mesoamérica es una región cultural que abarcó México y Centroamérica, con rasgos compartidos como el maíz y las pirámides.',
+    tags: ['mesoamerica'],
+  },
+  {
+    id: 'geo-l1-q6', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'intermedio',
+    prompt: '¿Qué factor climático se refiere a la altura de un lugar sobre el nivel del mar?',
+    options: [{ id: 'a', text: 'Latitud' }, { id: 'b', text: 'Altitud' }, { id: 'c', text: 'Longitud' }, { id: 'd', text: 'Presión' }],
+    correctOptionId: 'b', explanation: 'La altitud es la altura sobre el nivel del mar y afecta la temperatura (a mayor altura, menor temperatura).',
+    tags: ['clima', 'altitud'],
+  },
+  {
+    id: 'civ-l1-q6', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'intermedio',
+    prompt: '¿Qué documento establece los derechos humanos en México?',
+    options: [{ id: 'a', text: 'La Constitución Política' }, { id: 'b', text: 'El código civil' }, { id: 'c', text: 'Un contrato' }, { id: 'd', text: 'La ley de tránsito' }],
+    correctOptionId: 'a', explanation: 'La Constitución Política de los Estados Unidos Mexicanos establece los derechos humanos fundamentales.',
+    tags: ['derechos', 'constitucion'],
+  },
+  {
+    id: 'habmat-l1-q6', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'intermedio',
+    prompt: 'Siguiente en la sucesión: 2, 6, 12, 20, 30...',
+    options: [{ id: 'a', text: '40' }, { id: 'b', text: '42' }, { id: 'c', text: '36' }, { id: 'd', text: '50' }],
+    correctOptionId: 'b', explanation: 'Las diferencias son +4, +6, +8, +10. La siguiente diferencia es +12: 30 + 12 = 42.',
+    tags: ['sucesiones'],
+  },
+  {
+    id: 'habver-l1-q6', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'intermedio',
+    prompt: 'Completa la analogía: "Libro es a leer como cuchara es a..."',
+    options: [{ id: 'a', text: 'Sopa' }, { id: 'b', text: 'Comer' }, { id: 'c', text: 'Cocina' }, { id: 'd', text: 'Mesa' }],
+    correctOptionId: 'b', explanation: 'La relación es objeto-función: el libro se lee, la cuchara se usa para comer.',
+    tags: ['analogias', 'objeto-funcion'],
+  },
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {

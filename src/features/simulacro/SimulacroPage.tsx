@@ -15,10 +15,11 @@ export function SimulacroPage() {
 
   const config = { questionCount: 128, durationSeconds: 3 * 60 * 60 };
   
+  // Utilisation de useMemo pour ne mélanger qu'une seule fois par examen
   const questions = useMemo(() => {
     const shuffled = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
     return shuffled.slice(0, config.questionCount);
-  }, []);
+  }, [startedAt]); // Se recalcule quand on clique sur "Nuevo simulacro"
 
   useEffect(() => {
     if (!startedAt) return;
@@ -47,9 +48,16 @@ export function SimulacroPage() {
     setSubmitted(true);
   }
 
+  function resetSimulacro() {
+    setStartedAt(null);
+    setSubmitted(false);
+    setAnswers({});
+    setIndex(0);
+  }
+
   if (startedAt === null) {
     return (
-      <div className="p-4 space-y-6">
+      <div className="p-4 space-y-6 pb-24">
         <Link to="/" className="text-sm text-emerald-600 font-medium flex items-center gap-1">← Volver</Link>
         <div className="text-center mt-6">
           <div className="text-5xl mb-4">📝</div>
@@ -117,8 +125,8 @@ export function SimulacroPage() {
           })}
         </div>
         
-        <Button onClick={() => { setStartedAt(null); setSubmitted(false); setAnswers({}); setIndex(0); }} className="w-full py-4 bg-ink-700">
-          Volver a intentar
+        <Button onClick={resetSimulacro} className="w-full py-4 bg-ink-700">
+          Hacer otro simulacro
         </Button>
         <Link to="/" className="block text-center text-sm text-emerald-600 font-medium mt-2">Volver al inicio</Link>
       </div>
