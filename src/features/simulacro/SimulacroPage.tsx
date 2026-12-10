@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ALL_QUESTIONS } from '../../data/questions/bank';
 import { useProgress } from '../../store/progressStore';
 import { Button } from '../../design/components/Button';
+import type { Question } from '../../data/types';
 
 export function SimulacroPage() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -12,7 +13,11 @@ export function SimulacroPage() {
   const [submitted, setSubmitted] = useState(false);
   const registerErrors = useProgress((s) => s.registerErrors);
 
-  const config = { questionCount: 10, durationSeconds: 15 * 60 };
+  // Configuration officielle basée sur ECOEMS 2026
+  const config = { 
+    questionCount: 128, 
+    durationSeconds: 3 * 60 * 60 // 3 heures
+  };
   
   const questions = useMemo(() => {
     const shuffled = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
@@ -39,8 +44,8 @@ export function SimulacroPage() {
 
   function finish() {
     const errors = questions
-      .filter((q: any) => answers[q.id] !== q.correctOptionId)
-      .map((q: any) => ({ questionId: q.id, subjectId: q.subjectId, tags: q.tags }));
+      .filter((q: Question) => answers[q.id] !== q.correctOptionId)
+      .map((q: Question) => ({ questionId: q.id, subjectId: q.subjectId, tags: q.tags }));
     
     if (errors.length > 0) registerErrors(errors);
     setSubmitted(true);
@@ -55,7 +60,7 @@ export function SimulacroPage() {
           <p className="text-sm text-ink-700">Pon a prueba tus conocimientos con este examen de práctica cronometrado.</p>
           <ul className="text-sm text-ink-700 list-disc pl-4 space-y-1">
             <li><strong>{config.questionCount}</strong> preguntas mezcladas de todas las materias.</li>
-            <li><strong>{config.durationSeconds / 60}</strong> minutos de tiempo límite.</li>
+            <li><strong>{config.durationSeconds / 3600}</strong> horas de tiempo límite.</li>
             <li>Puedes cambiar tus respuestas antes de terminar.</li>
           </ul>
           <div className="bg-amber-50 text-amber-800 text-xs p-3 rounded-lg mt-2">
@@ -68,7 +73,7 @@ export function SimulacroPage() {
   }
 
   if (submitted) {
-    const correctCount = questions.filter((q: any) => answers[q.id] === q.correctOptionId).length;
+    const correctCount = questions.filter((q: Question) => answers[q.id] === q.correctOptionId).length;
     const pct = Math.round((correctCount / questions.length) * 100);
     
     return (
@@ -81,7 +86,7 @@ export function SimulacroPage() {
         </div>
 
         <div className="space-y-3">
-          {questions.map((q: any, i: number) => {
+          {questions.map((q: Question, i: number) => {
             const chosen = answers[q.id];
             const ok = chosen === q.correctOptionId;
             return (
@@ -106,14 +111,17 @@ export function SimulacroPage() {
 
   const q = questions[index];
   const chosen = answers[q.id];
-  const mm = String(Math.floor(remaining / 60)).padStart(2, '0');
-  const ss = String(remaining % 60).padStart(2, '0');
+  
+  // Formatage du temps : HH:MM:SS
+  const hours = String(Math.floor(remaining / 3600)).padStart(2, '0');
+  const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+  const seconds = String(remaining % 60).padStart(2, '0');
 
   return (
     <div className="p-4 space-y-4 pb-24">
       <div className="flex justify-between items-center">
         <span className="text-sm text-ink-500">Pregunta {index + 1}/{questions.length}</span>
-        <span className={`text-sm font-mono font-bold ${remaining < 60 ? 'text-red-600' : 'text-ink-700'}`}>⏱ {mm}:{ss}</span>
+        <span className={`text-sm font-mono font-bold ${remaining < 300 ? 'text-red-600' : 'text-ink-700'}`}>⏱ {hours}:{minutes}:{seconds}</span>
       </div>
       
       <h2 className="text-lg font-semibold text-ink-900">{q.prompt}</h2>
