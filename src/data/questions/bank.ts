@@ -393,6 +393,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['argumentacion', 'conclusion'],
   },
 
+    // --- ESPAÑOL L5 ---
+  {
+    id: 'esp-l5-q1', subjectId: 'espanol', lessonId: 'esp-l5', difficulty: 'basico',
+    prompt: '¿Qué función del lenguaje predomina en un titular de noticia?',
+    options: [{ id: 'a', text: 'Emotiva' }, { id: 'b', text: 'Apelativa' }, { id: 'c', text: 'Referencial' }, { id: 'd', text: 'Poética' }],
+    correctOptionId: 'c', explanation: 'Las noticias buscan informar de manera objetiva, por lo que la función referencial es la principal.',
+    tags: ['funciones', 'referencial'],
+  },
+  {
+    id: 'esp-l5-q2', subjectId: 'espanol', lessonId: 'esp-l5', difficulty: 'basico',
+    prompt: '¿Qué función del lenguaje predomina en un anuncio publicitario que dice "¡Compre ahora y ahorre!"?',
+    options: [{ id: 'a', text: 'Referencial' }, { id: 'b', text: 'Apelativa' }, { id: 'c', text: 'Emotiva' }, { id: 'd', text: 'Metalingüística' }],
+    correctOptionId: 'b', explanation: 'El anuncio busca influir en la conducta del receptor para que compre, lo que es apelativo.',
+    tags: ['funciones', 'apelativa'],
+  },
+  {
+    id: 'esp-l5-q3', subjectId: 'espanol', lessonId: 'esp-l5', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes oraciones tiene un dequeísmo?',
+    options: [{ id: 'a', text: 'Pienso que tienes razón.' }, { id: 'b', text: 'Me alegra que hayas venido.' }, { id: 'c', text: 'Creo de que es importante estudiar.' }, { id: 'd', text: 'Dijo que vendría.' }],
+    correctOptionId: 'c', explanation: 'El verbo "creer" no requiere "de" antes de "que". Lo correcto es "Creo que es importante estudiar".',
+    tags: ['vicios', 'dequeismo'],
+  },
+  {
+    id: 'esp-l5-q4', subjectId: 'espanol', lessonId: 'esp-l5', difficulty: 'intermedio',
+    prompt: '¿Qué función del lenguaje predomina en la frase: "¡Qué tristeza me da verte así!"?',
+    options: [{ id: 'a', text: 'Referencial' }, { id: 'b', text: 'Apelativa' }, { id: 'c', text: 'Emotiva' }, { id: 'd', text: 'Poética' }],
+    correctOptionId: 'c', explanation: 'La frase expresa un sentimiento del emisor (tristeza), por lo que es emotiva.',
+    tags: ['funciones', 'emotiva'],
+  },
+  {
+    id: 'esp-l5-q5', subjectId: 'espanol', lessonId: 'esp-l5', difficulty: 'avanzado',
+    prompt: '¿Cuál de las siguientes oraciones es incorrecta por queísmo?',
+    options: [{ id: 'a', text: 'Me di cuenta que llegaste tarde.' }, { id: 'b', text: 'Me di cuenta de que llegaste tarde.' }, { id: 'c', text: 'Estoy seguro que ganaremos.' }, { id: 'd', text: 'Ambas a y c son queísmos.' }],
+    correctOptionId: 'd', explanation: 'Los verbos "darse cuenta" y "estar seguro" requieren la preposición "de" antes de "que". Por lo tanto, "Me di cuenta que" y "Estoy seguro que" son queísmos.',
+    tags: ['vicios', 'queismo'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
