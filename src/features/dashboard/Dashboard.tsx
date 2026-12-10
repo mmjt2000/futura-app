@@ -15,7 +15,7 @@ function ProgressBar({ value }: { value: number }) {
 export function Dashboard() {
   const { studentName, dailyGoalMinutes, lessons } = useProgress();
   const completed = Object.values(lessons).filter((l) => l.completed).length;
-  const totalLessons = 20; // ajustable quand les 20 leçons seront enregistrées
+  const totalLessons = 46; // On a maintenant 46 leçons au total
   const globalPct = Math.round((completed / totalLessons) * 100);
 
   return (
@@ -33,13 +33,15 @@ export function Dashboard() {
         </div>
         <ProgressBar value={globalPct} />
         <p className="text-xs text-ink-500 mt-2">
-          Meta diaria: {dailyGoalMinutes} min · {completed} lecciones completadas
+          Meta diaria: {dailyGoalMinutes} min · {completed} lecciones completadas de {totalLessons}
         </p>
       </section>
 
       <Link to="/simulacro" className="block bg-emerald-600 text-white rounded-2xl p-4 shadow-sm active:scale-95 transition">
         <h2 className="font-bold text-lg">📝 Simulacro de práctica</h2>
-        <p className="text-emerald-100 text-sm mt-1">Examen cronometrado de 10 preguntas.</p>
+        <p className="text-emerald-100 text-sm mt-1">
+          Examen cronometrado de {ECOEMS_2026.totalQuestions} preguntas.
+        </p>
       </Link>
 
       <section>
