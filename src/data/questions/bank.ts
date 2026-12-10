@@ -365,6 +365,45 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'habmat-l1-q4', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'intermedio', prompt: 'Siguiente en: 2, 3, 5, 8, 12...', options: [{ id: 'a', text: '16' }, { id: 'b', text: '17' }, { id: 'c', text: '15' }, { id: 'd', text: '18' }], correctOptionId: 'b', explanation: 'Diferencias: +1, +2, +3, +4. Siguiente diferencia: +5. 12+5=17.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q5', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'avanzado', prompt: 'Siguiente en: 1, 1, 2, 3, 5, 8...', options: [{ id: 'a', text: '11' }, { id: 'b', text: '12' }, { id: 'c', text: '13' }, { id: 'd', text: '14' }], correctOptionId: 'c', explanation: 'Cada término es la suma de los dos anteriores (Fibonacci). 5+8=13.', tags: ['sucesiones'] },
 
+    // --- HABILIDAD MATEMÁTICA L2 ---
+  {
+    id: 'habmat-l2-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l2', difficulty: 'basico',
+    prompt: 'Si "todos los gatos son mamíferos" y "algunos mamíferos vuelan", ¿qué se puede concluir?',
+    options: [{ id: 'a', text: 'Todos los gatos vuelan.' }, { id: 'b', text: 'Algunos gatos vuelan.' }, { id: 'c', text: 'Ningún gato vuela.' }, { id: 'd', text: 'No se puede concluir nada sobre los gatos.' }],
+    correctOptionId: 'd', explanation: 'La premisa dice que algunos mamíferos vuelan, pero no especifica si son gatos. No podemos concluir nada seguro sobre los gatos.',
+    tags: ['logica', 'silogismo'],
+  },
+  {
+    id: 'habmat-l2-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l2', difficulty: 'basico',
+    prompt: 'La edad de Ana es el doble de la de Beto. Si Beto tiene 10 años, ¿cuántos años tiene Ana?',
+    options: [{ id: 'a', text: '5' }, { id: 'b', text: '10' }, { id: 'c', text: '20' }, { id: 'd', text: '15' }],
+    correctOptionId: 'c', explanation: 'A = 2B = 2 × 10 = 20 años.',
+    tags: ['edades', 'ecuaciones'],
+  },
+  {
+    id: 'habmat-l2-q3', subjectId: 'habilidad-matematica', lessonId: 'habmat-l2', difficulty: 'intermedio',
+    prompt: 'Un padre tiene 36 años y su hijo 6. ¿En cuántos años la edad del padre será el triple de la del hijo?',
+    options: [{ id: 'a', text: '5 años' }, { id: 'b', text: '9 años' }, { id: 'c', text: '12 años' }, { id: 'd', text: '3 años' }],
+    correctOptionId: 'b', explanation: 'Sea x el número de años. 36 + x = 3(6 + x) → 36 + x = 18 + 3x → 18 = 2x → x = 9.',
+    distractorsExplanation: { a: '5 no cumple la igualdad.', c: '12 da 48 y 18, no es triple.', d: '3 da 39 y 9, no es triple.' },
+    tags: ['edades', 'ecuaciones'],
+  },
+  {
+    id: 'habmat-l2-q4', subjectId: 'habilidad-matematica', lessonId: 'habmat-l2', difficulty: 'intermedio',
+    prompt: 'Hace 5 años, María tenía 20 años. ¿Cuántos años tendrá dentro de 3 años?',
+    options: [{ id: 'a', text: '23' }, { id: 'b', text: '28' }, { id: 'c', text: '25' }, { id: 'd', text: '22' }],
+    correctOptionId: 'b', explanation: 'Hace 5 años tenía 20, entonces ahora tiene 25. Dentro de 3 años tendrá 28.',
+    tags: ['edades'],
+  },
+  {
+    id: 'habmat-l2-q5', subjectId: 'habilidad-matematica', lessonId: 'habmat-l2', difficulty: 'avanzado',
+    prompt: 'En una granja hay 20 animales entre gallinas y conejos. Si en total hay 56 patas, ¿cuántos conejos hay?',
+    options: [{ id: 'a', text: '8' }, { id: 'b', text: '12' }, { id: 'c', text: '10' }, { id: 'd', text: '6' }],
+    correctOptionId: 'a', explanation: 'Gallinas (2 patas): g; conejos (4 patas): c. g + c = 20; 2g + 4c = 56. Despejamos g = 20 - c. Sustituimos: 2(20 - c) + 4c = 56 → 40 - 2c + 4c = 56 → 2c = 16 → c = 8. Hay 8 conejos.',
+    distractorsExplanation: { b: '12 gallinas (20-8=12).', c: '10 conejos darían 40 patas de conejo + 20 de gallina = 60, no 56.', d: '6 conejos darían 24 patas + 28 de gallina = 52, no 56.' },
+    tags: ['logica', 'sistema de ecuaciones'],
+  },
+
   // --- HABILIDAD VERBAL L1 ---
   { id: 'habver-l1-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Pájaro es a volar como pez es a...', options: [{ id: 'a', text: 'comer' }, { id: 'b', text: 'nadar' }, { id: 'c', text: 'respirar' }, { id: 'd', text: 'saltar' }], correctOptionId: 'b', explanation: 'Relación: animal y su acción principal de desplazamiento.', tags: ['analogias'] },
   { id: 'habver-l1-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Médico es a hospital como maestro es a...', options: [{ id: 'a', text: 'libro' }, { id: 'b', text: 'escuela' }, { id: 'c', text: 'alumno' }, { id: 'd', text: 'examen' }], correctOptionId: 'b', explanation: 'Relación: profesional y su lugar de trabajo.', tags: ['analogias'] },

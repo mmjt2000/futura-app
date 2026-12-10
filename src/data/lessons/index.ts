@@ -9,6 +9,7 @@ import { espL1 } from './espanol/l1-comprension';
 import { bioL1 } from './biologia/l1-celula';
 import { fisL1 } from './fisica/l1-mru';
 import { habMatL1 } from './habilidad-matematica/l1-sucesiones';
+import { habMatL2 } from './habilidad-matematica/l2-logica';
 import { habVerL1 } from './habilidad-verbal/l1-analogias';
 import { quiL1 } from './quimica/l1-materia';
 import { histL1 } from './historia/l1-prehispanico';
@@ -16,8 +17,9 @@ import { geoL1 } from './geografia/l1-clima';
 import { civL1 } from './formacion-civica/l1-derechos';
 
 export const ALL_LESSONS: Lesson[] = [
-  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, espL1, bioL1, fisL1,
-  habMatL1, habVerL1, quiL1, histL1, geoL1, civL1
+  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6,
+  espL1, bioL1, fisL1,
+  habMatL1, habMatL2, habVerL1, quiL1, histL1, geoL1, civL1
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
