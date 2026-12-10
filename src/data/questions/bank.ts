@@ -120,6 +120,46 @@ export const ALL_QUESTIONS: Question[] = [
     distractorsExplanation: { b: 'Intercambiaste las fórmulas de perímetro y área.', c: '23 es la mitad del perímetro (olvidaste multiplicar por 2).', d: '60 es la mitad del área.' },
     tags: ['geometria', 'area', 'perimetro', 'problema'],
   },
+    // --- MATEMÁTICAS L4 ---
+  {
+    id: 'mate-l4-q1', subjectId: 'matematicas', lessonId: 'mate-l4', difficulty: 'basico',
+    prompt: '¿Cuál es la media (promedio) de los siguientes datos: 4, 6, 8, 10?',
+    options: [{ id: 'a', text: '7' }, { id: 'b', text: '8' }, { id: 'c', text: '6' }, { id: 'd', text: '28' }],
+    correctOptionId: 'a', explanation: 'Suma = 4+6+8+10 = 28. Media = 28 / 4 = 7.',
+    distractorsExplanation: { b: '8 es el número más grande, no el promedio.', c: '6 es un número del conjunto.', d: '28 es la suma total, olvidaste dividir.' },
+    tags: ['estadistica', 'media'],
+  },
+  {
+    id: 'mate-l4-q2', subjectId: 'matematicas', lessonId: 'mate-l4', difficulty: 'basico',
+    prompt: 'En el conjunto de datos {2, 3, 3, 4, 5, 3, 6}, ¿cuál es la moda?',
+    options: [{ id: 'a', text: '3' }, { id: 'b', text: '4' }, { id: 'c', text: '5' }, { id: 'd', text: 'No hay moda' }],
+    correctOptionId: 'a', explanation: 'El número 3 se repite 3 veces (más que cualquier otro). La moda es 3.',
+    tags: ['estadistica', 'moda'],
+  },
+  {
+    id: 'mate-l4-q3', subjectId: 'matematicas', lessonId: 'mate-l4', difficulty: 'intermedio',
+    prompt: '¿Cuál es la mediana del conjunto: 12, 15, 11, 18, 14?',
+    options: [{ id: 'a', text: '14' }, { id: 'b', text: '15' }, { id: 'c', text: '13' }, { id: 'd', text: '12' }],
+    correctOptionId: 'a', explanation: 'Primero ordenamos: 11, 12, 14, 15, 18. El valor central (el tercero de cinco) es 14.',
+    distractorsExplanation: { b: '15 es un valor mayor al centro.', c: '13 es el promedio de 12 y 14, pero no está en el conjunto.', d: '12 es el segundo valor, no el central.' },
+    tags: ['estadistica', 'mediana'],
+  },
+  {
+    id: 'mate-l4-q4', subjectId: 'matematicas', lessonId: 'mate-l4', difficulty: 'intermedio',
+    prompt: 'Se lanza un dado común (de 6 caras) al aire. ¿Cuál es la probabilidad de sacar un número par?',
+    options: [{ id: 'a', text: '1/6' }, { id: 'b', text: '1/2' }, { id: 'c', text: '1/3' }, { id: 'd', text: '2/3' }],
+    correctOptionId: 'b', explanation: 'Los números pares en un dado son {2, 4, 6} → 3 casos favorables. Casos totales: 6. Probabilidad = 3/6 = 1/2 (o 50%).',
+    distractorsExplanation: { a: '1/6 sería la probabilidad de sacar un número específico, como el 2.', c: '1/3 es la probabilidad de sacar un múltiplo de 3 (3 y 6).', d: '2/3 es la probabilidad de NO sacar un número par (los impares).' },
+    tags: ['probabilidad', 'dado'],
+  },
+  {
+    id: 'mate-l4-q5', subjectId: 'matematicas', lessonId: 'mate-l4', difficulty: 'avanzado',
+    prompt: 'En una bolsa hay 4 canicas rojas, 6 azules y 2 verdes. Si sacas una canica al azar, ¿cuál es la probabilidad de que sea azul?',
+    options: [{ id: 'a', text: '6/10' }, { id: 'b', text: '1/2' }, { id: 'c', text: '6/12' }, { id: 'd', text: '2/12' }],
+    correctOptionId: 'b', explanation: 'Total de canicas = 4 + 6 + 2 = 12. Canicas azules (favorables) = 6. Probabilidad = 6/12 = 1/2 (simplificado).',
+    distractorsExplanation: { a: '10 es el total de canicas rojas y azules, no el total general.', c: '6/12 es correcto pero no está simplificado (la opción b sí lo está).', d: '2/12 es la probabilidad de sacar una canica verde.' },
+    tags: ['probabilidad', 'bolsa'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
