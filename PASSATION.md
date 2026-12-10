@@ -1,52 +1,47 @@
-# 📌 RÉSUMÉ – FUTURA (Préparation UNAM 2027 pour Maryse)
+# 📌 PROJET FUTURA – Préparation UNAM 2027 (Maryse)
 
 **Dernière mise à jour** : 10 décembre 2026
-**Projet** : Application PWA de préparation à l'examen ECOEMS.
-**Objectif** : Permettre à Maryse de réviser sur iPhone en vue de son entrée à l'UNAM en 2027.
+**Objectif** : Application PWA pour préparer Maryse à l'examen ECOEMS et son entrée à l'UNAM.
 
 ## 1. Stack Technique
-- **Framework** : React + TypeScript + Vite
-- **Styles** : Tailwind CSS
-- **État** : Zustand (avec persistance dans `localStorage`)
-- **PWA** : `vite-plugin-pwa` (installable, fonctionne hors ligne)
+- **Frontend** : React + TypeScript + Vite
+- **Styles** : Tailwind CSS (avec police Poppins)
+- **État** : Zustand (persistance locale via `localStorage`)
+- **PWA** : `vite-plugin-pwa` (installable, hors ligne)
 - **Déploiement** : Render (Static Site lié au dépôt GitHub `mmjt2000/futura-app`)
 
-## 2. Architecture du projet
-- `src/data/` : Contient toutes les données (leçons, questions, structure ECOEMS 2026).
-- `src/features/` : Les pages (Dashboard, Subjects, Lesson, Simulacro, Progress).
-- `src/store/` : Gestion de la progression (leçons terminées, erreurs).
-- `public/` : Icônes de l'application (photo de Maryse).
+## 2. Architecture
+- `src/data/` : Leçons, questions, structure ECOEMS 2026.
+- `src/features/` : Pages (Dashboard, Subjects, Lesson, Simulacro, Progress).
+- `src/store/` : Gestion de la progression.
+- `public/` : Icônes PWA (photo de Maryse).
 
-## 3. État actuel (MVP Terminé et COMPLET)
-- [x] **46 leçons complètes** couvrant les 10 matières :
-  - Matemáticas (6), Español (6), Habilidad Matemática (4), Habilidad Verbal (6).
-  - Biología (4), Física (4), Química (4).
-  - Historia (4), Geografía (4), Formación Cívica (4).
-- [x] Plus de **230 questions** corrigées avec explications (basiques, intermédiaires, avancées).
-- [x] Dashboard personnalisé pour Maryse (progression sur 46 leçons).
-- [x] Moteur d'exercices avec correction immédiate et enregistrement des erreurs.
-- [x] **Simulacro chronométré** configuré au format ECOEMS (128 questions, 3 heures).
-- [x] Page "Mi progreso" avec identification des points faibles.
-- [x] PWA configurée avec les icônes personnalisées (photo de Maryse).
-- [x] Build de production validé et déployé sur Render.
+## 3. État Actuel (COMPLET)
+- **10 matières** structurées.
+- **46 leçons complètes** avec cours, concepts, exemples et 5 questions chacune.
+- **240+ questions** avec explications détaillées.
+- **Simulacro chronométré** : 128 questions, 3 heures (format ECOEMS 2026).
+- **Dashboard** personnalisé pour Maryse.
+- **Page Progrès** : leçons complétées, concepts à reforzar.
+- **Design** : police Poppins, cartes colorées, navigation flottante, dégradés.
+- **PWA** : installable sur iPhone avec photo personnalisée.
 
-## 4. Commandes utiles
+## 4. Commandes Utiles
 - Lancer en local : `npm run dev`
-- Compiler pour la prod : `npm run build`
-- Mettre en ligne : `git add . && git commit -m "..." && git push` (Render redéploie automatiquement).
+- Compiler : `npm run build`
+- Déployer : `git add . && git commit -m "..." && git push`
 
-## 5. Comment installer sur l'iPhone de Maryse
-1. Envoyer le lien Render à Maryse.
-2. Ouvrir le lien avec **Safari**.
-3. Cliquer sur **Partager** (le carré avec la flèche).
-4. Choisir **"Sur l'écran d'accueil"**.
-5. L'icône avec sa photo apparaîtra comme une vraie application.
+## 5. Installation sur iPhone
+1. Envoyer le lien Render (`https://futura-app.onrender.com`).
+2. Ouvrir avec **Safari**.
+3. Cliquer sur **Partager** → **Sur l'écran d'accueil**.
+4. L'icône avec la photo de Maryse apparaît.
 
-## 6. Prochaines étapes (Post-Anniversaire)
-- [ ] Ajouter encore plus de questions à la banque (viser 500+).
-- [ ] Créer un système de "révision ciblée" qui propose automatiquement des questions basées sur les erreurs enregistrées.
-- [ ] Mettre à jour la structure quand ECOEMS 2027 publiera sa convocatoria officielle.
-- [ ] Ajouter un mode sombre (optionnel).
+## 6. Prochaines Étapes (Post-Anniversaire)
+- [ ] Ajouter plus de questions (viser 500+).
+- [ ] Créer un mode de révision ciblée basé sur les erreurs.
+- [ ] Mettre à jour la structure pour ECOEMS 2027 (dès publication officielle).
+- [ ] Envisager un mode sombre (optionnel).
 
 ## 7. Avertissement
 Material de preparación y práctica. La convocatoria, guía, temario, calendario y reglas oficiales de ECOEMS 2027 deberán verificarse en los canales oficiales cuando se publiquen.

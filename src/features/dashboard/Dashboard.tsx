@@ -26,7 +26,6 @@ export function Dashboard() {
         <p className="text-ink-500 text-sm mt-1">Mi objetivo: ingresar a la UNAM.</p>
       </header>
 
-      {/* Bloc de progression avec un léger dégradé */}
       <section className="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-5 shadow-sm border border-emerald-100">
         <div className="flex justify-between text-sm mb-3">
           <span className="text-emerald-900 font-semibold">Progreso general</span>
@@ -56,7 +55,6 @@ export function Dashboard() {
               to={`/materia/${s.id}`}
               className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 active:scale-95 transition flex flex-col items-start gap-2 relative overflow-hidden"
             >
-              {/* Barre de couleur à gauche */}
               <div 
                 className="absolute left-0 top-0 bottom-0 w-1.5" 
                 style={{ backgroundColor: s.color }} 
@@ -68,9 +66,14 @@ export function Dashboard() {
         </div>
       </section>
 
-      <p className="text-[11px] text-ink-500 leading-snug pb-4">
-        {ECOEMS_2026.disclaimer}
-      </p>
+      <div className="bg-slate-100 p-4 rounded-2xl">
+        <p className="text-[11px] text-ink-500 leading-snug">
+          {ECOEMS_2026.disclaimer}
+        </p>
+        <p className="text-[10px] text-ink-400 mt-2 font-medium">
+          Última verificación: {ECOEMS_2026.lastVerified}.
+        </p>
+      </div>
     </div>
   );
 }

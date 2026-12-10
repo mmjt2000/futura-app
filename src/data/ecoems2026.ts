@@ -4,24 +4,13 @@ import type { SubjectId } from './types';
  * Estructura de REFERENCIA basada en ECOEMS 2026.
  * Fuente principal: Guía IPN-UNAM 2026 + convocatoria ECOEMS 2026.
  * La estructura oficial ECOEMS 2027 DEBERÁ verificarse cuando se publique.
- *
- * Répartition la plus documentée (2026):
- * - Habilidad verbal: 16
- * - Habilidad matemática: 16
- * - Español: 12
- * - Matemáticas: 12
- * - Resto (6 matières): 12 chacune = 72
- * TOTAL: 128 questions, 3 heures.
- *
- * Note: certaines sources donnent une répartition légèrement différente
- * (ex. 12 par matière classique + 32 habiletés). Ce fichier centralise
- * la version la plus cohérente avec la guía IPN-UNAM 2026.
  */
 export const ECOEMS_2026 = {
   year: 2026,
   totalQuestions: 128,
   durationSeconds: 3 * 60 * 60,
   isOnline: true,
+  lastVerified: 'diciembre 2026', // <-- Nouvelle ligne
 
   distribution: [
     { subjectId: 'habilidad-verbal' as SubjectId, questions: 16 },
