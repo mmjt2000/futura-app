@@ -1340,6 +1340,43 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'geo-l1-q4', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'intermedio', prompt: '¿Qué instrumento se usa para medir la temperatura?', options: [{ id: 'a', text: 'Barómetro' }, { id: 'b', text: 'Termómetro' }, { id: 'c', text: 'Pluviómetro' }, { id: 'd', text: 'Anemómetro' }], correctOptionId: 'b', explanation: 'El termómetro mide la temperatura.', tags: ['instrumentos'] },
   { id: 'geo-l1-q5', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'avanzado', prompt: '¿Cuál es una consecuencia del cambio climático global?', options: [{ id: 'a', text: 'El aumento del nivel del mar.' }, { id: 'b', text: 'La desaparición de las estaciones.' }, { id: 'c', text: 'El fin de las lluvias.' }, { id: 'd', text: 'La rotación más rápida de la Tierra.' }], correctOptionId: 'a', explanation: 'El derretimiento de glaciares eleva el nivel del mar.', tags: ['cambio climatico'] },
 
+    // --- GEOGRAFÍA L2 ---
+  {
+    id: 'geo-l2-q1', subjectId: 'geografia', lessonId: 'geo-l2', difficulty: 'basico',
+    prompt: '¿Qué son las placas tectónicas?',
+    options: [{ id: 'a', text: 'Fragmentos de la corteza terrestre que se mueven.' }, { id: 'b', text: 'Tipos de nubes.' }, { id: 'c', text: 'Corrientes marinas.' }, { id: 'd', text: 'Capas de la atmósfera.' }],
+    correctOptionId: 'a', explanation: 'Las placas tectónicas son fragmentos de la corteza terrestre que flotan sobre el manto y se mueven lentamente.',
+    tags: ['tectonica', 'placas'],
+  },
+  {
+    id: 'geo-l2-q2', subjectId: 'geografia', lessonId: 'geo-l2', difficulty: 'basico',
+    prompt: '¿Qué forma del relieve es una elevación de gran altura?',
+    options: [{ id: 'a', text: 'Llanura' }, { id: 'b', text: 'Montaña' }, { id: 'c', text: 'Valle' }, { id: 'd', text: 'Meseta' }],
+    correctOptionId: 'b', explanation: 'Las montañas son elevaciones de gran altura, como el Popocatépetl.',
+    tags: ['relieve', 'montanas'],
+  },
+  {
+    id: 'geo-l2-q3', subjectId: 'geografia', lessonId: 'geo-l2', difficulty: 'intermedio',
+    prompt: '¿Qué tipo de movimiento de placas forma montañas y volcanes?',
+    options: [{ id: 'a', text: 'Divergente' }, { id: 'b', text: 'Transformante' }, { id: 'c', text: 'Convergente' }, { id: 'd', text: 'Rotacional' }],
+    correctOptionId: 'c', explanation: 'Cuando dos placas convergen (se chocan), se forman montañas y volcanes.',
+    tags: ['tectonica', 'convergente'],
+  },
+  {
+    id: 'geo-l2-q4', subjectId: 'geografia', lessonId: 'geo-l2', difficulty: 'intermedio',
+    prompt: '¿Por qué México es un país con alta actividad sísmica?',
+    options: [{ id: 'a', text: 'Porque está en el centro de una placa tectónica.' }, { id: 'b', text: 'Porque se encuentra en el límite de varias placas tectónicas.' }, { id: 'c', text: 'Porque tiene muchos volcanes apagados.' }, { id: 'd', text: 'Porque llueve mucho.' }],
+    correctOptionId: 'b', explanation: 'México está en el límite de las placas de Norteamérica, Pacífico, Cocos y Caribe, lo que genera sismos y volcanes.',
+    tags: ['tectonica', 'sismos'],
+  },
+  {
+    id: 'geo-l2-q5', subjectId: 'geografia', lessonId: 'geo-l2', difficulty: 'avanzado',
+    prompt: '¿Qué tipo de movimiento de placas provoca fallas y terremotos como los de la Falla de San Andrés?',
+    options: [{ id: 'a', text: 'Convergente' }, { id: 'b', text: 'Divergente' }, { id: 'c', text: 'Transformante' }, { id: 'd', text: 'Vertical' }],
+    correctOptionId: 'c', explanation: 'El movimiento transformante ocurre cuando dos placas se deslizan lateralmente, generando fallas y terremotos.',
+    tags: ['tectonica', 'transformante'],
+  },
+
   // --- FORMACIÓN CÍVICA L1 ---
   { id: 'civ-l1-q1', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué es un derecho humano?', options: [{ id: 'a', text: 'Una regla de tránsito.' }, { id: 'b', text: 'Una garantía inherente a todas las personas.' }, { id: 'c', text: 'Un premio por buen comportamiento.' }, { id: 'd', text: 'Una ley que solo aplica a adultos.' }], correctOptionId: 'b', explanation: 'Los derechos humanos son universales e inalienables.', tags: ['derechos'] },
   { id: 'civ-l1-q2', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué derecho se ejerce al asistir a la escuela?', options: [{ id: 'a', text: 'Derecho a la salud.' }, { id: 'b', text: 'Derecho a la educación.' }, { id: 'c', text: 'Derecho al trabajo.' }, { id: 'd', text: 'Derecho a la vivienda.' }], correctOptionId: 'b', explanation: 'La educación es un derecho fundamental.', tags: ['derechos'] },
