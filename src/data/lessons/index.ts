@@ -30,6 +30,7 @@ import { habVerL4 } from './habilidad-verbal/l4-analogias-avanzadas';
 import { habVerL5 } from './habilidad-verbal/l5-conectores';
 import { habVerL6 } from './habilidad-verbal/l6-analisis-critico';
 import { quiL1 } from './quimica/l1-materia';
+import { quiL2 } from './quimica/l2-atomo';
 import { histL1 } from './historia/l1-prehispanico';
 import { geoL1 } from './geografia/l1-clima';
 import { civL1 } from './formacion-civica/l1-derechos';
@@ -41,7 +42,7 @@ export const ALL_LESSONS: Lesson[] = [
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4,
   fisL1, fisL2, fisL3, fisL4,
-  quiL1, histL1, geoL1, civL1
+  quiL1, quiL2, histL1, geoL1, civL1
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {

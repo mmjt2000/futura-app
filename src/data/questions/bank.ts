@@ -1103,6 +1103,44 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'qui-l1-q4', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'intermedio', prompt: '¿Qué estado de la materia tiene forma y volumen definidos?', options: [{ id: 'a', text: 'Sólido' }, { id: 'b', text: 'Líquido' }, { id: 'c', text: 'Gaseoso' }, { id: 'd', text: 'Plasma' }], correctOptionId: 'a', explanation: 'Los sólidos tienen partículas muy unidas, forma y volumen fijos.', tags: ['estados'] },
   { id: 'qui-l1-q5', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'avanzado', prompt: '¿Cuál de los siguientes es un elemento químico?', options: [{ id: 'a', text: 'Agua (H2O)' }, { id: 'b', text: 'Sal (NaCl)' }, { id: 'c', text: 'Oxígeno (O)' }, { id: 'd', text: 'Dióxido de carbono (CO2)' }], correctOptionId: 'c', explanation: 'El oxígeno es un elemento; los demás son compuestos.', tags: ['elementos'] },
 
+    // --- QUÍMICA L2 ---
+  {
+    id: 'qui-l2-q1', subjectId: 'quimica', lessonId: 'qui-l2', difficulty: 'basico',
+    prompt: '¿Qué partícula del átomo tiene carga positiva?',
+    options: [{ id: 'a', text: 'Electrón' }, { id: 'b', text: 'Neutrón' }, { id: 'c', text: 'Protón' }, { id: 'd', text: 'Fotón' }],
+    correctOptionId: 'c', explanation: 'El protón tiene carga positiva y se encuentra en el núcleo.',
+    tags: ['atomo', 'protones'],
+  },
+  {
+    id: 'qui-l2-q2', subjectId: 'quimica', lessonId: 'qui-l2', difficulty: 'basico',
+    prompt: '¿Qué indica el número atómico (Z) de un elemento?',
+    options: [{ id: 'a', text: 'El número de neutrones.' }, { id: 'b', text: 'El número de protones.' }, { id: 'c', text: 'El número de electrones en la corteza.' }, { id: 'd', text: 'La masa total del átomo.' }],
+    correctOptionId: 'b', explanation: 'El número atómico (Z) es el número de protones en el núcleo y define el elemento.',
+    tags: ['atomo', 'numero atomico'],
+  },
+  {
+    id: 'qui-l2-q3', subjectId: 'quimica', lessonId: 'qui-l2', difficulty: 'intermedio',
+    prompt: 'Un átomo tiene 8 protones y 8 neutrones. ¿Cuál es su número másico (A)?',
+    options: [{ id: 'a', text: '8' }, { id: 'b', text: '16' }, { id: 'c', text: '0' }, { id: 'd', text: '64' }],
+    correctOptionId: 'b', explanation: 'A = protones + neutrones = 8 + 8 = 16.',
+    distractorsExplanation: { a: '8 es solo el número de protones (Z).', c: '0 es incorrecto.', d: '64 es 8×8.' },
+    tags: ['atomo', 'numero masico'],
+  },
+  {
+    id: 'qui-l2-q4', subjectId: 'quimica', lessonId: 'qui-l2', difficulty: 'intermedio',
+    prompt: '¿Cómo se organizan los elementos en la tabla periódica?',
+    options: [{ id: 'a', text: 'Por orden alfabético.' }, { id: 'b', text: 'Por número atómico creciente.' }, { id: 'c', text: 'Por color.' }, { id: 'd', text: 'Por masa decreciente.' }],
+    correctOptionId: 'b', explanation: 'La tabla periódica ordena los elementos por número atómico (Z) creciente.',
+    tags: ['tabla periodica'],
+  },
+  {
+    id: 'qui-l2-q5', subjectId: 'quimica', lessonId: 'qui-l2', difficulty: 'avanzado',
+    prompt: 'Dos átomos del mismo elemento tienen diferente número de neutrones. ¿Cómo se llaman?',
+    options: [{ id: 'a', text: 'Isótopos' }, { id: 'b', text: 'Iones' }, { id: 'c', text: 'Isómeros' }, { id: 'd', text: 'Alótropos' }],
+    correctOptionId: 'a', explanation: 'Los isótopos son átomos del mismo elemento (mismo número de protones) pero con diferente número de neutrones.',
+    tags: ['atomo', 'isotopos'],
+  },
+
   // --- HISTORIA L1 ---
   { id: 'hist-l1-q1', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Qué cultura es conocida como la "cultura madre" de Mesoamérica?', options: [{ id: 'a', text: 'Maya' }, { id: 'b', text: 'Azteca' }, { id: 'c', text: 'Olmeca' }, { id: 'd', text: 'Tolteca' }], correctOptionId: 'c', explanation: 'Los olmecas influyeron en las culturas posteriores.', tags: ['prehispanico'] },
   { id: 'hist-l1-q2', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Dónde se estableció el imperio azteca?', options: [{ id: 'a', text: 'Tenochtitlan' }, { id: 'b', text: 'Tikal' }, { id: 'c', text: 'Chichén Itzá' }, { id: 'd', text: 'Monte Albán' }], correctOptionId: 'a', explanation: 'Los mexicas fundaron Tenochtitlan en el lago de Texcoco.', tags: ['aztecas'] },
