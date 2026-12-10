@@ -201,6 +201,44 @@ export const ALL_QUESTIONS: Question[] = [
     distractorsExplanation: { a: 'No es el mismo, porque los porcentajes se aplican sobre bases diferentes.', c: 'Es menor, no mayor.', d: 'No es un 20% menor, es solo un 4%.' },
     tags: ['porcentaje', 'aumento', 'disminucion'],
   },
+    // --- MATEMÁTICAS L6 ---
+  {
+    id: 'mate-l6-q1', subjectId: 'matematicas', lessonId: 'mate-l6', difficulty: 'basico',
+    prompt: '¿Cuál es el discriminante de la ecuación x² - 4x + 4 = 0?',
+    options: [{ id: 'a', text: '0' }, { id: 'b', text: '8' }, { id: 'c', text: '16' }, { id: 'd', text: '4' }],
+    correctOptionId: 'a', explanation: 'a=1, b=-4, c=4. Discriminante = b² - 4ac = (-4)² - 4(1)(4) = 16 - 16 = 0.',
+    distractorsExplanation: { b: '8 es 2×4, no el discriminante.', c: '16 es b², olvidaste restar 4ac.', d: '4 es c, no el discriminante.' },
+    tags: ['ecuacion cuadratica', 'discriminante'],
+  },
+  {
+    id: 'mate-l6-q2', subjectId: 'matematicas', lessonId: 'mate-l6', difficulty: 'basico',
+    prompt: 'Resuelve la ecuación x² - 9 = 0.',
+    options: [{ id: 'a', text: 'x = 3' }, { id: 'b', text: 'x = -3' }, { id: 'c', text: 'x = 3 y x = -3' }, { id: 'd', text: 'No tiene solución' }],
+    correctOptionId: 'c', explanation: 'x² = 9 → x = ±√9 = ±3. Hay dos soluciones: 3 y -3.',
+    distractorsExplanation: { a: '3 es una solución, pero falta la negativa.', b: '-3 es la otra solución.', d: 'Sí tiene solución.' },
+    tags: ['ecuacion cuadratica'],
+  },
+  {
+    id: 'mate-l6-q3', subjectId: 'matematicas', lessonId: 'mate-l6', difficulty: 'intermedio',
+    prompt: 'Resuelve la ecuación x² - 5x + 6 = 0 usando la fórmula general.',
+    options: [{ id: 'a', text: 'x = 2 y x = 3' }, { id: 'b', text: 'x = 1 y x = 6' }, { id: 'c', text: 'x = -2 y x = -3' }, { id: 'd', text: 'x = 5 y x = 6' }],
+    correctOptionId: 'a', explanation: 'a=1, b=-5, c=6. Discriminante = 25 - 24 = 1. x = [5 ± 1] / 2 → x₁ = 3, x₂ = 2.',
+    tags: ['ecuacion cuadratica'],
+  },
+  {
+    id: 'mate-l6-q4', subjectId: 'matematicas', lessonId: 'mate-l6', difficulty: 'intermedio',
+    prompt: '¿Cuál es la solución del sistema? 2x + y = 7 ; x - y = 2',
+    options: [{ id: 'a', text: 'x = 3, y = 1' }, { id: 'b', text: 'x = 1, y = 3' }, { id: 'c', text: 'x = 2, y = 3' }, { id: 'd', text: 'x = 4, y = -1' }],
+    correctOptionId: 'a', explanation: 'Despejamos y en la segunda: y = x - 2. Sustituimos en la primera: 2x + (x - 2) = 7 → 3x = 9 → x = 3. Entonces y = 3 - 2 = 1.',
+    tags: ['sistema de ecuaciones'],
+  },
+  {
+    id: 'mate-l6-q5', subjectId: 'matematicas', lessonId: 'mate-l6', difficulty: 'avanzado',
+    prompt: 'Una ecuación cuadrática tiene discriminante negativo. ¿Qué significa esto?',
+    options: [{ id: 'a', text: 'Tiene dos soluciones reales.' }, { id: 'b', text: 'Tiene una solución real.' }, { id: 'c', text: 'No tiene soluciones reales.' }, { id: 'd', text: 'Tiene infinitas soluciones.' }],
+    correctOptionId: 'c', explanation: 'Si el discriminante es negativo, la raíz cuadrada no es un número real, por lo que no hay soluciones reales.',
+    tags: ['ecuacion cuadratica', 'discriminante'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
