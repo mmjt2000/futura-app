@@ -793,6 +793,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['analogias', 'intensidad'],
   },
 
+    // --- HABILIDAD VERBAL L5 ---
+  {
+    id: 'habver-l5-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l5', difficulty: 'basico',
+    prompt: '¿Qué tipo de conector es "además"?',
+    options: [{ id: 'a', text: 'Contraste' }, { id: 'b', text: 'Adición' }, { id: 'c', text: 'Causa' }, { id: 'd', text: 'Consecuencia' }],
+    correctOptionId: 'b', explanation: '"Además" suma información, por lo que es un conector de adición.',
+    tags: ['conectores', 'adicion'],
+  },
+  {
+    id: 'habver-l5-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l5', difficulty: 'basico',
+    prompt: 'Elige el conector adecuado: "No estudió; ______, reprobó el examen."',
+    options: [{ id: 'a', text: 'sin embargo' }, { id: 'b', text: 'por lo tanto' }, { id: 'c', text: 'además' }, { id: 'd', text: 'por ejemplo' }],
+    correctOptionId: 'b', explanation: 'La relación es de causa-efecto: no estudió (causa) → reprobó (consecuencia). "Por lo tanto" indica consecuencia.',
+    tags: ['conectores', 'consecuencia'],
+  },
+  {
+    id: 'habver-l5-q3', subjectId: 'habilidad-verbal', lessonId: 'habver-l5', difficulty: 'intermedio',
+    prompt: '¿Qué tipo de conector es "sin embargo"?',
+    options: [{ id: 'a', text: 'Adición' }, { id: 'b', text: 'Contraste' }, { id: 'c', text: 'Causa' }, { id: 'd', text: 'Consecuencia' }],
+    correctOptionId: 'b', explanation: '"Sin embargo" introduce una idea que se opone o contrasta con la anterior.',
+    tags: ['conectores', 'contraste'],
+  },
+  {
+    id: 'habver-l5-q4', subjectId: 'habilidad-verbal', lessonId: 'habver-l5', difficulty: 'intermedio',
+    prompt: 'Elige el conector adecuado: "Llegó tarde ______ el tráfico estaba pesado."',
+    options: [{ id: 'a', text: 'por lo tanto' }, { id: 'b', text: 'porque' }, { id: 'c', text: 'además' }, { id: 'd', text: 'sin embargo' }],
+    correctOptionId: 'b', explanation: 'La segunda parte explica la causa de la primera (llegó tarde). "Porque" introduce la causa.',
+    tags: ['conectores', 'causa'],
+  },
+  {
+    id: 'habver-l5-q5', subjectId: 'habilidad-verbal', lessonId: 'habver-l5', difficulty: 'avanzado',
+    prompt: 'Texto: "El proyecto era ambicioso; sin embargo, carecía de presupuesto. Por lo tanto, no se pudo llevar a cabo." ¿Qué relación establecen los conectores "sin embargo" y "por lo tanto"?',
+    options: [{ id: 'a', text: 'Adición y causa.' }, { id: 'b', text: 'Contraste y consecuencia.' }, { id: 'c', text: 'Causa y contraste.' }, { id: 'd', text: 'Ejemplificación y adición.' }],
+    correctOptionId: 'b', explanation: '"Sin embargo" marca un contraste (ambicioso pero sin presupuesto). "Por lo tanto" marca una consecuencia (no se pudo llevar a cabo).',
+    tags: ['conectores', 'contraste', 'consecuencia'],
+  },
+
   // --- QUÍMICA L1 ---
   { id: 'qui-l1-q1', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es una propiedad física?', options: [{ id: 'a', text: 'La combustibilidad' }, { id: 'b', text: 'La densidad' }, { id: 'c', text: 'La oxidación' }, { id: 'd', text: 'La reactividad' }], correctOptionId: 'b', explanation: 'La densidad se mide sin cambiar la sustancia.', tags: ['propiedades'] },
   { id: 'qui-l1-q2', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es un cambio químico?', options: [{ id: 'a', text: 'Fundir hielo' }, { id: 'b', text: 'Rasgar papel' }, { id: 'c', text: 'Quemar madera' }, { id: 'd', text: 'Disolver azúcar' }], correctOptionId: 'c', explanation: 'Quemar madera produce nuevas sustancias (ceniza, CO2).', tags: ['cambios'] },
