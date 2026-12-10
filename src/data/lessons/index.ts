@@ -40,6 +40,7 @@ import { histL4 } from './historia/l4-moderno';
 import { geoL1 } from './geografia/l1-clima';
 import { geoL2 } from './geografia/l2-relieve';
 import { geoL3 } from './geografia/l3-poblacion';
+import { geoL4 } from './geografia/l4-recursos';
 import { civL1 } from './formacion-civica/l1-derechos';
 
 export const ALL_LESSONS: Lesson[] = [
@@ -51,7 +52,7 @@ export const ALL_LESSONS: Lesson[] = [
   fisL1, fisL2, fisL3, fisL4,
   quiL1, quiL2, quiL3, quiL4,
   histL1, histL2, histL3, histL4,
-  geoL1, geoL2, geoL3, civL1
+  geoL1, geoL2, geoL3, geoL4, civL1
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {

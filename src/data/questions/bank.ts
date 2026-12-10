@@ -1415,6 +1415,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['migracion', 'interna'],
   },
 
+    // --- GEOGRAFÍA L4 ---
+  {
+    id: 'geo-l4-q1', subjectId: 'geografia', lessonId: 'geo-l4', difficulty: 'basico',
+    prompt: '¿Cuál de los siguientes es un recurso natural renovable?',
+    options: [{ id: 'a', text: 'Petróleo' }, { id: 'b', text: 'Energía solar' }, { id: 'c', text: 'Carbón' }, { id: 'd', text: 'Gas natural' }],
+    correctOptionId: 'b', explanation: 'La energía solar es renovable porque se regenera constantemente.',
+    tags: ['recursos', 'renovables'],
+  },
+  {
+    id: 'geo-l4-q2', subjectId: 'geografia', lessonId: 'geo-l4', difficulty: 'basico',
+    prompt: '¿Qué es el desarrollo sustentable?',
+    options: [{ id: 'a', text: 'Usar todos los recursos lo más rápido posible.' }, { id: 'b', text: 'Satisfacer las necesidades actuales sin comprometer las de las futuras generaciones.' }, { id: 'c', text: 'Dejar de usar recursos naturales.' }, { id: 'd', text: 'Solo reciclar.' }],
+    correctOptionId: 'b', explanation: 'El desarrollo sustentable busca un equilibrio entre el presente y el futuro.',
+    tags: ['desarrollo sustentable'],
+  },
+  {
+    id: 'geo-l4-q3', subjectId: 'geografia', lessonId: 'geo-l4', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes es un recurso no renovable?',
+    options: [{ id: 'a', text: 'Agua' }, { id: 'b', text: 'Bosques' }, { id: 'c', text: 'Petróleo' }, { id: 'd', text: 'Viento' }],
+    correctOptionId: 'c', explanation: 'El petróleo tarda millones de años en formarse y se agota, por lo que no es renovable.',
+    tags: ['recursos', 'no renovables'],
+  },
+  {
+    id: 'geo-l4-q4', subjectId: 'geografia', lessonId: 'geo-l4', difficulty: 'intermedio',
+    prompt: '¿Cuáles son los tres pilares del desarrollo sustentable?',
+    options: [{ id: 'a', text: 'Económico, social y ambiental.' }, { id: 'b', text: 'Político, militar y religioso.' }, { id: 'c', text: 'Científico, tecnológico y comercial.' }, { id: 'd', text: 'Individual, familiar y comunitario.' }],
+    correctOptionId: 'a', explanation: 'El desarrollo sustentable se apoya en el equilibrio económico, social y ambiental.',
+    tags: ['desarrollo sustentable'],
+  },
+  {
+    id: 'geo-l4-q5', subjectId: 'geografia', lessonId: 'geo-l4', difficulty: 'avanzado',
+    prompt: '¿Cuál es una acción que promueve el desarrollo sustentable?',
+    options: [{ id: 'a', text: 'Usar energías renovables como la solar y la eólica.' }, { id: 'b', text: 'Quemar basura en el patio.' }, { id: 'c', text: 'Talar bosques sin control.' }, { id: 'd', text: 'Usar el automóvil para todo.' }],
+    correctOptionId: 'a', explanation: 'El uso de energías renovables reduce la contaminación y promueve la sustentabilidad.',
+    tags: ['desarrollo sustentable', 'acciones'],
+  },
+
   // --- FORMACIÓN CÍVICA L1 ---
   { id: 'civ-l1-q1', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué es un derecho humano?', options: [{ id: 'a', text: 'Una regla de tránsito.' }, { id: 'b', text: 'Una garantía inherente a todas las personas.' }, { id: 'c', text: 'Un premio por buen comportamiento.' }, { id: 'd', text: 'Una ley que solo aplica a adultos.' }], correctOptionId: 'b', explanation: 'Los derechos humanos son universales e inalienables.', tags: ['derechos'] },
   { id: 'civ-l1-q2', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué derecho se ejerce al asistir a la escuela?', options: [{ id: 'a', text: 'Derecho a la salud.' }, { id: 'b', text: 'Derecho a la educación.' }, { id: 'c', text: 'Derecho al trabajo.' }, { id: 'd', text: 'Derecho a la vivienda.' }], correctOptionId: 'b', explanation: 'La educación es un derecho fundamental.', tags: ['derechos'] },
