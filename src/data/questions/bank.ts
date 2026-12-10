@@ -1178,6 +1178,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['reacciones', 'combustion'],
   },
 
+    // --- QUÍMICA L4 ---
+  {
+    id: 'qui-l4-q1', subjectId: 'quimica', lessonId: 'qui-l4', difficulty: 'basico',
+    prompt: '¿Qué valor de pH indica una sustancia neutra?',
+    options: [{ id: 'a', text: '0' }, { id: 'b', text: '7' }, { id: 'c', text: '14' }, { id: 'd', text: '10' }],
+    correctOptionId: 'b', explanation: 'Un pH de 7 es neutro (como el agua pura).',
+    tags: ['acidos', 'ph'],
+  },
+  {
+    id: 'qui-l4-q2', subjectId: 'quimica', lessonId: 'qui-l4', difficulty: 'basico',
+    prompt: 'El vinagre tiene un pH de 3. ¿Qué tipo de sustancia es?',
+    options: [{ id: 'a', text: 'Ácido' }, { id: 'b', text: 'Base' }, { id: 'c', text: 'Neutro' }, { id: 'd', text: 'Sal' }],
+    correctOptionId: 'a', explanation: 'Un pH menor que 7 indica una sustancia ácida.',
+    tags: ['acidos', 'ph'],
+  },
+  {
+    id: 'qui-l4-q3', subjectId: 'quimica', lessonId: 'qui-l4', difficulty: 'intermedio',
+    prompt: '¿Qué productos se forman en una reacción de neutralización entre un ácido y una base?',
+    options: [{ id: 'a', text: 'Solo agua.' }, { id: 'b', text: 'Sal y agua.' }, { id: 'c', text: 'Solo sal.' }, { id: 'd', text: 'Oxígeno y agua.' }],
+    correctOptionId: 'b', explanation: 'La reacción de neutralización produce una sal y agua: Ácido + Base → Sal + Agua.',
+    tags: ['neutralizacion'],
+  },
+  {
+    id: 'qui-l4-q4', subjectId: 'quimica', lessonId: 'qui-l4', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes sustancias es una base?',
+    options: [{ id: 'a', text: 'Jugo de limón' }, { id: 'b', text: 'Vinagre' }, { id: 'c', text: 'Jabón' }, { id: 'd', text: 'Refresco de cola' }],
+    correctOptionId: 'c', explanation: 'El jabón es una base (pH > 7). Los demás son ácidos.',
+    tags: ['bases'],
+  },
+  {
+    id: 'qui-l4-q5', subjectId: 'quimica', lessonId: 'qui-l4', difficulty: 'avanzado',
+    prompt: 'Si una sustancia tiene un pH de 12, ¿cómo es su acidez o basicidad comparada con una de pH 9?',
+    options: [{ id: 'a', text: 'Es más ácida.' }, { id: 'b', text: 'Es más básica.' }, { id: 'c', text: 'Es igual.' }, { id: 'd', text: 'Es neutra.' }],
+    correctOptionId: 'b', explanation: 'A mayor pH, mayor basicidad. Un pH de 12 es más básico que uno de 9.',
+    tags: ['acidos', 'ph'],
+  },
+
   // --- HISTORIA L1 ---
   { id: 'hist-l1-q1', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Qué cultura es conocida como la "cultura madre" de Mesoamérica?', options: [{ id: 'a', text: 'Maya' }, { id: 'b', text: 'Azteca' }, { id: 'c', text: 'Olmeca' }, { id: 'd', text: 'Tolteca' }], correctOptionId: 'c', explanation: 'Los olmecas influyeron en las culturas posteriores.', tags: ['prehispanico'] },
   { id: 'hist-l1-q2', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Dónde se estableció el imperio azteca?', options: [{ id: 'a', text: 'Tenochtitlan' }, { id: 'b', text: 'Tikal' }, { id: 'c', text: 'Chichén Itzá' }, { id: 'd', text: 'Monte Albán' }], correctOptionId: 'a', explanation: 'Los mexicas fundaron Tenochtitlan en el lago de Texcoco.', tags: ['aztecas'] },
