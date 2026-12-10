@@ -756,6 +756,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['sinonimos', 'contexto'],
   },
 
+    // --- HABILIDAD VERBAL L4 ---
+  {
+    id: 'habver-l4-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l4', difficulty: 'basico',
+    prompt: 'Completa la analogía: "Día es a noche como blanco es a..."',
+    options: [{ id: 'a', text: 'Claro' }, { id: 'b', text: 'Negro' }, { id: 'c', text: 'Gris' }, { id: 'd', text: 'Color' }],
+    correctOptionId: 'b', explanation: 'La relación es de antónimos: día/noche, blanco/negro.',
+    tags: ['analogias', 'antonimos'],
+  },
+  {
+    id: 'habver-l4-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l4', difficulty: 'basico',
+    prompt: 'Completa la analogía: "Rueda es a coche como ala es a..."',
+    options: [{ id: 'a', text: 'Cielo' }, { id: 'b', text: 'Avión' }, { id: 'c', text: 'Volar' }, { id: 'd', text: 'Pájaro' }],
+    correctOptionId: 'b', explanation: 'La relación es parte-todo: la rueda es parte del coche, el ala es parte del avión.',
+    tags: ['analogias', 'parte-todo'],
+  },
+  {
+    id: 'habver-l4-q3', subjectId: 'habilidad-verbal', lessonId: 'habver-l4', difficulty: 'intermedio',
+    prompt: 'Completa la analogía: "Lluvia es a inundación como fuego es a..."',
+    options: [{ id: 'a', text: 'Agua' }, { id: 'b', text: 'Ceniza' }, { id: 'c', text: 'Humo' }, { id: 'd', text: 'Calor' }],
+    correctOptionId: 'b', explanation: 'La relación es causa-efecto: la lluvia causa inundación, el fuego causa ceniza.',
+    tags: ['analogias', 'causa-efecto'],
+  },
+  {
+    id: 'habver-l4-q4', subjectId: 'habilidad-verbal', lessonId: 'habver-l4', difficulty: 'intermedio',
+    prompt: 'Completa la analogía: "Cuchillo es a cortar como pluma es a..."',
+    options: [{ id: 'a', text: 'Tinta' }, { id: 'b', text: 'Escribir' }, { id: 'c', text: 'Papel' }, { id: 'd', text: 'Leer' }],
+    correctOptionId: 'b', explanation: 'La relación es objeto-función: el cuchillo sirve para cortar, la pluma para escribir.',
+    tags: ['analogias', 'objeto-funcion'],
+  },
+  {
+    id: 'habver-l4-q5', subjectId: 'habilidad-verbal', lessonId: 'habver-l4', difficulty: 'avanzado',
+    prompt: 'Completa la analogía: "Brisa es a huracán como susurro es a..."',
+    options: [{ id: 'a', text: 'Silencio' }, { id: 'b', text: 'Grito' }, { id: 'c', text: 'Voz' }, { id: 'd', text: 'Palabra' }],
+    correctOptionId: 'b', explanation: 'La relación es de intensidad: la brisa es un viento suave, el huracán es un viento fuerte; el susurro es una voz suave, el grito es una voz fuerte.',
+    tags: ['analogias', 'intensidad'],
+  },
+
   // --- QUÍMICA L1 ---
   { id: 'qui-l1-q1', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es una propiedad física?', options: [{ id: 'a', text: 'La combustibilidad' }, { id: 'b', text: 'La densidad' }, { id: 'c', text: 'La oxidación' }, { id: 'd', text: 'La reactividad' }], correctOptionId: 'b', explanation: 'La densidad se mide sin cambiar la sustancia.', tags: ['propiedades'] },
   { id: 'qui-l1-q2', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es un cambio químico?', options: [{ id: 'a', text: 'Fundir hielo' }, { id: 'b', text: 'Rasgar papel' }, { id: 'c', text: 'Quemar madera' }, { id: 'd', text: 'Disolver azúcar' }], correctOptionId: 'c', explanation: 'Quemar madera produce nuevas sustancias (ceniza, CO2).', tags: ['cambios'] },
