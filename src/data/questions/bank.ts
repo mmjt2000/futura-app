@@ -656,6 +656,44 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['mru', 'tiempo', 'conversion'],
   },
 
+    // --- FÍSICA L2 ---
+  {
+    id: 'fis-l2-q1', subjectId: 'fisica', lessonId: 'fis-l2', difficulty: 'basico',
+    prompt: '¿Cuál es la primera ley de Newton?',
+    options: [{ id: 'a', text: 'F = m · a' }, { id: 'b', text: 'Acción y reacción' }, { id: 'c', text: 'Ley de la inercia' }, { id: 'd', text: 'Ley de la gravitación' }],
+    correctOptionId: 'c', explanation: 'La primera ley es la ley de la inercia: un cuerpo permanece en reposo o movimiento uniforme si no hay fuerza neta.',
+    tags: ['newton', 'inercia'],
+  },
+  {
+    id: 'fis-l2-q2', subjectId: 'fisica', lessonId: 'fis-l2', difficulty: 'basico',
+    prompt: 'Un objeto de 5 kg recibe una fuerza de 20 N. ¿Cuál es su aceleración?',
+    options: [{ id: 'a', text: '4 m/s²' }, { id: 'b', text: '0.25 m/s²' }, { id: 'c', text: '25 m/s²' }, { id: 'd', text: '100 m/s²' }],
+    correctOptionId: 'a', explanation: 'a = F/m = 20 N / 5 kg = 4 m/s².',
+    distractorsExplanation: { b: '0.25 es 5/20 (fórmula invertida).', c: '25 es 20+5.', d: '100 es 20×5.' },
+    tags: ['newton', 'segunda ley'],
+  },
+  {
+    id: 'fis-l2-q3', subjectId: 'fisica', lessonId: 'fis-l2', difficulty: 'intermedio',
+    prompt: '¿Qué dice la tercera ley de Newton?',
+    options: [{ id: 'a', text: 'F = m · a' }, { id: 'b', text: 'A toda acción corresponde una reacción igual y opuesta.' }, { id: 'c', text: 'Un cuerpo en reposo permanece en reposo.' }, { id: 'd', text: 'La energía no se crea ni se destruye.' }],
+    correctOptionId: 'b', explanation: 'La tercera ley establece que las fuerzas actúan en pares: acción y reacción.',
+    tags: ['newton', 'tercera ley'],
+  },
+  {
+    id: 'fis-l2-q4', subjectId: 'fisica', lessonId: 'fis-l2', difficulty: 'intermedio',
+    prompt: '¿Cuál es el peso de un objeto de 10 kg en la Tierra? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '10 N' }, { id: 'b', text: '98 N' }, { id: 'c', text: '9.8 N' }, { id: 'd', text: '0 N' }],
+    correctOptionId: 'b', explanation: 'P = m · g = 10 kg × 9.8 m/s² = 98 N.',
+    tags: ['newton', 'peso'],
+  },
+  {
+    id: 'fis-l2-q5', subjectId: 'fisica', lessonId: 'fis-l2', difficulty: 'avanzado',
+    prompt: 'Un objeto de 2 kg está en reposo sobre una mesa. ¿Cuál es la fuerza neta que actúa sobre él?',
+    options: [{ id: 'a', text: '2 N' }, { id: 'b', text: '19.6 N' }, { id: 'c', text: '0 N' }, { id: 'd', text: '9.8 N' }],
+    correctOptionId: 'c', explanation: 'Aunque hay fuerza de gravedad (peso) y fuerza normal, se equilibran, por lo que la fuerza neta es cero.',
+    tags: ['newton', 'fuerza neta'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },
