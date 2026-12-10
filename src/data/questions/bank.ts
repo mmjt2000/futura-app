@@ -734,6 +734,46 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['potencia', 'trabajo'],
   },
 
+    // --- FÍSICA L4 ---
+  {
+    id: 'fis-l4-q1', subjectId: 'fisica', lessonId: 'fis-l4', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la Ley de Ohm?',
+    options: [{ id: 'a', text: 'V = I · R' }, { id: 'b', text: 'V = I / R' }, { id: 'c', text: 'V = R / I' }, { id: 'd', text: 'V = I + R' }],
+    correctOptionId: 'a', explanation: 'La Ley de Ohm establece que el voltaje es igual a la corriente multiplicada por la resistencia: V = I · R.',
+    tags: ['electricidad', 'ley de ohm'],
+  },
+  {
+    id: 'fis-l4-q2', subjectId: 'fisica', lessonId: 'fis-l4', difficulty: 'basico',
+    prompt: 'Un circuito tiene un voltaje de 12 V y una resistencia de 4 Ω. ¿Cuál es la corriente?',
+    options: [{ id: 'a', text: '3 A' }, { id: 'b', text: '48 A' }, { id: 'c', text: '0.33 A' }, { id: 'd', text: '8 A' }],
+    correctOptionId: 'a', explanation: 'Despejamos I de V = I·R: I = V/R = 12/4 = 3 A.',
+    distractorsExplanation: { b: '48 A es 12×4.', c: '0.33 A es 4/12.', d: '8 A es 12-4.' },
+    tags: ['electricidad', 'ley de ohm'],
+  },
+  {
+    id: 'fis-l4-q3', subjectId: 'fisica', lessonId: 'fis-l4', difficulty: 'intermedio',
+    prompt: 'En un circuito en serie con dos resistencias de 3 Ω y 5 Ω, ¿cuál es la resistencia total?',
+    options: [{ id: 'a', text: '2 Ω' }, { id: 'b', text: '8 Ω' }, { id: 'c', text: '15 Ω' }, { id: 'd', text: '1.875 Ω' }],
+    correctOptionId: 'b', explanation: 'En serie, las resistencias se suman: R_total = 3 + 5 = 8 Ω.',
+    distractorsExplanation: { a: '2 Ω es la diferencia, no aplica.', c: '15 Ω es 3×5.', d: '1.875 Ω es el cálculo para paralelo.' },
+    tags: ['electricidad', 'circuito serie'],
+  },
+  {
+    id: 'fis-l4-q4', subjectId: 'fisica', lessonId: 'fis-l4', difficulty: 'intermedio',
+    prompt: '¿Qué genera una corriente eléctrica a su alrededor?',
+    options: [{ id: 'a', text: 'Un campo gravitatorio.' }, { id: 'b', text: 'Un campo magnético.' }, { id: 'c', text: 'Un campo eléctrico nulo.' }, { id: 'd', text: 'Nada.' }],
+    correctOptionId: 'b', explanation: 'Una corriente eléctrica genera un campo magnético a su alrededor (electromagnetismo).',
+    tags: ['electricidad', 'magnetismo'],
+  },
+  {
+    id: 'fis-l4-q5', subjectId: 'fisica', lessonId: 'fis-l4', difficulty: 'avanzado',
+    prompt: 'En un circuito en paralelo con dos resistencias de 6 Ω y 3 Ω, ¿cuál es la resistencia total?',
+    options: [{ id: 'a', text: '9 Ω' }, { id: 'b', text: '2 Ω' }, { id: 'c', text: '4.5 Ω' }, { id: 'd', text: '0.5 Ω' }],
+    correctOptionId: 'b', explanation: 'En paralelo: 1/R_total = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2. Por lo tanto, R_total = 2 Ω.',
+    distractorsExplanation: { a: '9 Ω es la suma en serie.', c: '4.5 Ω es el promedio.', d: '0.5 Ω es un error de cálculo.' },
+    tags: ['electricidad', 'circuito paralelo'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },

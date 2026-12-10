@@ -18,6 +18,7 @@ import { bioL4 } from './biologia/l4-cuerpo-humano';
 import { fisL1 } from './fisica/l1-mru';
 import { fisL2 } from './fisica/l2-newton';
 import { fisL3 } from './fisica/l3-energia';
+import { fisL4 } from './fisica/l4-electricidad';
 import { habMatL1 } from './habilidad-matematica/l1-sucesiones';
 import { habMatL2 } from './habilidad-matematica/l2-logica';
 import { habMatL3 } from './habilidad-matematica/l3-proporciones';
@@ -38,7 +39,9 @@ export const ALL_LESSONS: Lesson[] = [
   espL1, espL2, espL3, espL4, espL5, espL6,
   habMatL1, habMatL2, habMatL3, habMatL4,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
-  bioL1, bioL2, bioL3, bioL4, fisL1, fisL2, fisL3, quiL1, histL1, geoL1, civL1
+  bioL1, bioL2, bioL3, bioL4,
+  fisL1, fisL2, fisL3, fisL4,
+  quiL1, histL1, geoL1, civL1
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
