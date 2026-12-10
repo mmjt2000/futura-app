@@ -543,6 +543,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['celula', 'procariota', 'organelos'],
   },
 
+    // --- BIOLOGÍA L3 ---
+  {
+    id: 'bio-l3-q1', subjectId: 'biologia', lessonId: 'bio-l3', difficulty: 'basico',
+    prompt: '¿Qué es un ecosistema?',
+    options: [{ id: 'a', text: 'Solo los animales de un lugar.' }, { id: 'b', text: 'Solo las plantas de un lugar.' }, { id: 'c', text: 'El conjunto de seres vivos y su medio físico interactuando.' }, { id: 'd', text: 'Un tipo de clima.' }],
+    correctOptionId: 'c', explanation: 'Un ecosistema incluye tanto los seres vivos (biocenosis) como el medio físico (biotopo).',
+    tags: ['ecologia', 'ecosistema'],
+  },
+  {
+    id: 'bio-l3-q2', subjectId: 'biologia', lessonId: 'bio-l3', difficulty: 'basico',
+    prompt: 'En una cadena alimenticia, ¿qué son los productores?',
+    options: [{ id: 'a', text: 'Los animales que comen carne.' }, { id: 'b', text: 'Las plantas que producen su propio alimento.' }, { id: 'c', text: 'Los hongos que descomponen.' }, { id: 'd', text: 'Los animales que comen plantas.' }],
+    correctOptionId: 'b', explanation: 'Los productores son las plantas, que producen su alimento mediante la fotosíntesis.',
+    tags: ['ecologia', 'cadena alimenticia'],
+  },
+  {
+    id: 'bio-l3-q3', subjectId: 'biologia', lessonId: 'bio-l3', difficulty: 'intermedio',
+    prompt: '¿Qué papel juegan los descomponedores en un ecosistema?',
+    options: [{ id: 'a', text: 'Producen energía.' }, { id: 'b', text: 'Reciclan la materia orgánica muerta.' }, { id: 'c', text: 'Cazan animales.' }, { id: 'd', text: 'Realizan la fotosíntesis.' }],
+    correctOptionId: 'b', explanation: 'Los descomponedores (hongos y bacterias) descomponen la materia orgánica y devuelven los nutrientes al suelo.',
+    tags: ['ecologia', 'descomponedores'],
+  },
+  {
+    id: 'bio-l3-q4', subjectId: 'biologia', lessonId: 'bio-l3', difficulty: 'intermedio',
+    prompt: '¿Por qué es importante la biodiversidad?',
+    options: [{ id: 'a', text: 'Porque hace que el ecosistema sea más resistente a los cambios.' }, { id: 'b', text: 'Porque reduce el número de especies.' }, { id: 'c', text: 'Porque aumenta la contaminación.' }, { id: 'd', text: 'Porque no tiene importancia.' }],
+    correctOptionId: 'a', explanation: 'Una mayor biodiversidad hace que el ecosistema sea más estable y resistente a perturbaciones.',
+    tags: ['ecologia', 'biodiversidad'],
+  },
+  {
+    id: 'bio-l3-q5', subjectId: 'biologia', lessonId: 'bio-l3', difficulty: 'avanzado',
+    prompt: 'En la cadena alimenticia: pasto → conejo → zorro. Si se eliminan los zorros, ¿qué ocurre?',
+    options: [{ id: 'a', text: 'La población de conejos aumenta, el pasto disminuye y el ecosistema se desequilibra.' }, { id: 'b', text: 'Los conejos desaparecen.' }, { id: 'c', text: 'El pasto crece más.' }, { id: 'd', text: 'No pasa nada.' }],
+    correctOptionId: 'a', explanation: 'Sin depredadores, la población de conejos crece, lo que agota el pasto y altera el ecosistema.',
+    tags: ['ecologia', 'cadena alimenticia'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
