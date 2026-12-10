@@ -1532,6 +1532,42 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'La ética ciudadana exige denunciar la corrupción y promover la transparencia.',
     tags: ['etica', 'corrupcion'],
   },
+    // --- FORMACIÓN CÍVICA L4 ---
+  {
+    id: 'civ-l4-q1', subjectId: 'formacion-civica', lessonId: 'civ-l4', difficulty: 'basico',
+    prompt: '¿Qué es la cultura de paz?',
+    options: [{ id: 'a', text: 'Un conjunto de valores que rechazan la violencia y buscan el diálogo.' }, { id: 'b', text: 'Una ley que prohíbe las discusiones.' }, { id: 'c', text: 'Una moda pasajera.' }, { id: 'd', text: 'La ausencia de conflictos.' }],
+    correctOptionId: 'a', explanation: 'La cultura de paz se basa en valores como el diálogo, el respeto y el rechazo a la violencia.',
+    tags: ['cultura de paz'],
+  },
+  {
+    id: 'civ-l4-q2', subjectId: 'formacion-civica', lessonId: 'civ-l4', difficulty: 'basico',
+    prompt: '¿Qué estrategia implica que un tercero neutral ayude a las partes a encontrar una solución?',
+    options: [{ id: 'a', text: 'Negociación' }, { id: 'b', text: 'Mediación' }, { id: 'c', text: 'Arbitraje' }, { id: 'd', text: 'Diálogo' }],
+    correctOptionId: 'b', explanation: 'En la mediación, un tercero imparcial ayuda a las partes a dialogar y encontrar una solución.',
+    tags: ['resolucion de conflictos', 'mediacion'],
+  },
+  {
+    id: 'civ-l4-q3', subjectId: 'formacion-civica', lessonId: 'civ-l4', difficulty: 'intermedio',
+    prompt: '¿Cuál es una actitud clave para construir una cultura de paz?',
+    options: [{ id: 'a', text: 'La empatía' }, { id: 'b', text: 'La indiferencia' }, { id: 'c', text: 'La violencia' }, { id: 'd', text: 'La intolerancia' }],
+    correctOptionId: 'a', explanation: 'La empatía (ponerse en el lugar del otro) es fundamental para entender y resolver conflictos pacíficamente.',
+    tags: ['cultura de paz', 'empatia'],
+  },
+  {
+    id: 'civ-l4-q4', subjectId: 'formacion-civica', lessonId: 'civ-l4', difficulty: 'intermedio',
+    prompt: 'Dos personas discuten por un malentendido. ¿Cuál es la mejor forma de resolverlo?',
+    options: [{ id: 'a', text: 'Ignorarse para siempre.' }, { id: 'b', text: 'Dialogar y aclarar el malentendido.' }, { id: 'c', text: 'Gritarse.' }, { id: 'd', text: 'Contarle a todo el mundo.' }],
+    correctOptionId: 'b', explanation: 'El diálogo es la herramienta principal para resolver conflictos de manera pacífica y constructiva.',
+    tags: ['resolucion de conflictos', 'dialogo'],
+  },
+  {
+    id: 'civ-l4-q5', subjectId: 'formacion-civica', lessonId: 'civ-l4', difficulty: 'avanzado',
+    prompt: '¿Cuál de las siguientes es una característica de la cultura de paz?',
+    options: [{ id: 'a', text: 'Resolver los conflictos mediante la violencia.' }, { id: 'b', text: 'Promover el diálogo y la tolerancia.' }, { id: 'c', text: 'Imponer las ideas propias.' }, { id: 'd', text: 'Ignorar los problemas.' }],
+    correctOptionId: 'b', explanation: 'La cultura de paz promueve el diálogo, la tolerancia y la resolución pacífica de conflictos.',
+    tags: ['cultura de paz'],
+  },
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {
