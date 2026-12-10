@@ -719,6 +719,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['vocabulario', 'contexto'],
   },
 
+    // --- HABILIDAD VERBAL L3 ---
+  {
+    id: 'habver-l3-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l3', difficulty: 'basico',
+    prompt: '¿Cuál es el sinónimo de "feliz"?',
+    options: [{ id: 'a', text: 'Triste' }, { id: 'b', text: 'Contento' }, { id: 'c', text: 'Enojado' }, { id: 'd', text: 'Cansado' }],
+    correctOptionId: 'b', explanation: '"Contento" es sinónimo de "feliz".',
+    tags: ['sinonimos'],
+  },
+  {
+    id: 'habver-l3-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l3', difficulty: 'basico',
+    prompt: '¿Cuál es el antónimo de "generoso"?',
+    options: [{ id: 'a', text: 'Egoísta' }, { id: 'b', text: 'Amable' }, { id: 'c', text: 'Bondadoso' }, { id: 'd', text: 'Solidario' }],
+    correctOptionId: 'a', explanation: '"Egoísta" es lo opuesto a "generoso".',
+    tags: ['antonimos'],
+  },
+  {
+    id: 'habver-l3-q3', subjectId: 'habilidad-verbal', lessonId: 'habver-l3', difficulty: 'intermedio',
+    prompt: 'En la oración "El camino era intrincado y difícil de seguir", ¿cuál es el sinónimo de "intrincado"?',
+    options: [{ id: 'a', text: 'Sencillo' }, { id: 'b', text: 'Complicado' }, { id: 'c', text: 'Corto' }, { id: 'd', text: 'Ancho' }],
+    correctOptionId: 'b', explanation: 'El contexto ("difícil de seguir") indica que "intrincado" significa complicado o enredado.',
+    tags: ['sinonimos', 'contexto'],
+  },
+  {
+    id: 'habver-l3-q4', subjectId: 'habilidad-verbal', lessonId: 'habver-l3', difficulty: 'intermedio',
+    prompt: '¿Cuál es el antónimo de "efímero"?',
+    options: [{ id: 'a', text: 'Pasajero' }, { id: 'b', text: 'Fugaz' }, { id: 'c', text: 'Duradero' }, { id: 'd', text: 'Breve' }],
+    correctOptionId: 'c', explanation: '"Duradero" es lo opuesto a "efímero" (que dura poco).',
+    tags: ['antonimos'],
+  },
+  {
+    id: 'habver-l3-q5', subjectId: 'habilidad-verbal', lessonId: 'habver-l3', difficulty: 'avanzado',
+    prompt: 'En la oración "Su discurso fue conciso y directo, sin rodeos", ¿cuál es el sinónimo de "conciso"?',
+    options: [{ id: 'a', text: 'Extenso' }, { id: 'b', text: 'Breve y preciso' }, { id: 'c', text: 'Confuso' }, { id: 'd', text: 'Repetitivo' }],
+    correctOptionId: 'b', explanation: 'El contexto ("directo, sin rodeos") indica que "conciso" significa breve y preciso.',
+    tags: ['sinonimos', 'contexto'],
+  },
+
   // --- QUÍMICA L1 ---
   { id: 'qui-l1-q1', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es una propiedad física?', options: [{ id: 'a', text: 'La combustibilidad' }, { id: 'b', text: 'La densidad' }, { id: 'c', text: 'La oxidación' }, { id: 'd', text: 'La reactividad' }], correctOptionId: 'b', explanation: 'La densidad se mide sin cambiar la sustancia.', tags: ['propiedades'] },
   { id: 'qui-l1-q2', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es un cambio químico?', options: [{ id: 'a', text: 'Fundir hielo' }, { id: 'b', text: 'Rasgar papel' }, { id: 'c', text: 'Quemar madera' }, { id: 'd', text: 'Disolver azúcar' }], correctOptionId: 'c', explanation: 'Quemar madera produce nuevas sustancias (ceniza, CO2).', tags: ['cambios'] },
