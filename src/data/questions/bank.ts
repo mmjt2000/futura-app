@@ -446,6 +446,48 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['mezclas', 'sistema de ecuaciones'],
   },
 
+    // --- HABILIDAD MATEMÁTICA L4 ---
+  {
+    id: 'habmat-l4-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l4', difficulty: 'basico',
+    prompt: 'Un auto viaja a 60 km/h durante 3 horas. ¿Qué distancia recorre?',
+    options: [{ id: 'a', text: '180 km' }, { id: 'b', text: '20 km' }, { id: 'c', text: '63 km' }, { id: 'd', text: '120 km' }],
+    correctOptionId: 'a', explanation: 'd = v × t = 60 km/h × 3 h = 180 km.',
+    distractorsExplanation: { b: '20 es 60/3, que es tiempo/distancia.', c: '63 es 60+3.', d: '120 es 60×2.' },
+    tags: ['velocidad', 'tiempo', 'distancia'],
+  },
+  {
+    id: 'habmat-l4-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l4', difficulty: 'basico',
+    prompt: 'Dos ciclistas parten de puntos opuestos separados por 40 km y viajan uno hacia el otro a 15 km/h y 10 km/h. ¿En cuánto tiempo se encuentran?',
+    options: [{ id: 'a', text: '1.6 horas' }, { id: 'b', text: '2 horas' }, { id: 'c', text: '4 horas' }, { id: 'd', text: '1 hora' }],
+    correctOptionId: 'a', explanation: 'Velocidad de acercamiento = 15 + 10 = 25 km/h. Tiempo = 40 / 25 = 1.6 horas (1 hora 36 minutos).',
+    distractorsExplanation: { b: '2 horas sería si la distancia fuera 50 km.', c: '4 horas es 40/10, usando solo una velocidad.', d: '1 hora es 40/40.' },
+    tags: ['velocidad', 'encuentro'],
+  },
+  {
+    id: 'habmat-l4-q3', subjectId: 'habilidad-matematica', lessonId: 'habmat-l4', difficulty: 'intermedio',
+    prompt: 'Un ladrón va en un auto a 80 km/h. Un policía lo persigue a 100 km/h. Si el ladrón lleva 30 minutos de ventaja, ¿cuánto tardará el policía en alcanzarlo?',
+    options: [{ id: 'a', text: '2 horas' }, { id: 'b', text: '1.5 horas' }, { id: 'c', text: '1 hora' }, { id: 'd', text: '2.5 horas' }],
+    correctOptionId: 'a', explanation: 'Distancia de ventaja = 80 km/h × 0.5 h = 40 km. Velocidad de alcance = 100 - 80 = 20 km/h. Tiempo = 40 / 20 = 2 horas.',
+    distractorsExplanation: { b: '1.5 h sería si la ventaja fuera de 30 km.', c: '1 hora es un error de cálculo.', d: '2.5 h es un error de cálculo.' },
+    tags: ['velocidad', 'alcance'],
+  },
+  {
+    id: 'habmat-l4-q4', subjectId: 'habilidad-matematica', lessonId: 'habmat-l4', difficulty: 'intermedio',
+    prompt: 'Un barco navega por un río. Su velocidad en aguas tranquilas es de 20 km/h. La corriente del río es de 5 km/h. ¿Cuál es su velocidad efectiva si navega contra la corriente?',
+    options: [{ id: 'a', text: '25 km/h' }, { id: 'b', text: '15 km/h' }, { id: 'c', text: '20 km/h' }, { id: 'd', text: '5 km/h' }],
+    correctOptionId: 'b', explanation: 'Contra la corriente, la velocidad efectiva es la del barco menos la de la corriente: 20 - 5 = 15 km/h.',
+    distractorsExplanation: { a: '25 es a favor de la corriente.', c: '20 sería sin corriente.', d: '5 es solo la corriente.' },
+    tags: ['velocidad', 'corriente'],
+  },
+  {
+    id: 'habmat-l4-q5', subjectId: 'habilidad-matematica', lessonId: 'habmat-l4', difficulty: 'avanzado',
+    prompt: 'Un tren de 200 m de longitud viaja a 72 km/h. ¿Cuánto tiempo tarda en cruzar completamente un túnel de 400 m?',
+    options: [{ id: 'a', text: '30 segundos' }, { id: 'b', text: '20 segundos' }, { id: 'c', text: '36 segundos' }, { id: 'd', text: '25 segundos' }],
+    correctOptionId: 'a', explanation: '72 km/h = 20 m/s. Distancia total a recorrer = longitud del tren + longitud del túnel = 200 + 400 = 600 m. Tiempo = 600 / 20 = 30 segundos.',
+    distractorsExplanation: { b: '20 s sería si solo contara el túnel (400/20).', c: '36 s es un error de conversión.', d: '25 s es un error de cálculo.' },
+    tags: ['velocidad', 'conversion', 'problema'],
+  },
+
   // --- HABILIDAD VERBAL L1 ---
   { id: 'habver-l1-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Pájaro es a volar como pez es a...', options: [{ id: 'a', text: 'comer' }, { id: 'b', text: 'nadar' }, { id: 'c', text: 'respirar' }, { id: 'd', text: 'saltar' }], correctOptionId: 'b', explanation: 'Relación: animal y su acción principal de desplazamiento.', tags: ['analogias'] },
   { id: 'habver-l1-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Médico es a hospital como maestro es a...', options: [{ id: 'a', text: 'libro' }, { id: 'b', text: 'escuela' }, { id: 'c', text: 'alumno' }, { id: 'd', text: 'examen' }], correctOptionId: 'b', explanation: 'Relación: profesional y su lugar de trabajo.', tags: ['analogias'] },
