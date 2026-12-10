@@ -279,6 +279,45 @@ export const ALL_QUESTIONS: Question[] = [
     distractorsExplanation: { a: 'Es la opinión que el autor matiza.', b: 'El texto no afirma que sean siempre positivas.', d: 'No se propone prohibir nada.' },
     tags: ['tesis', 'argumentación', 'matiz'],
   },
+    // --- ESPAÑOL L2 ---
+  {
+    id: 'esp-l2-q1', subjectId: 'espanol', lessonId: 'esp-l2', difficulty: 'basico',
+    prompt: '¿Cuál de las siguientes palabras es aguda?',
+    options: [{ id: 'a', text: 'Árbol' }, { id: 'b', text: 'Camión' }, { id: 'c', text: 'Música' }, { id: 'd', text: 'Mesa' }],
+    correctOptionId: 'b', explanation: 'Camión tiene la sílaba tónica en la última sílaba (ca-MIÓN), por lo que es aguda y lleva tilde por terminar en "n".',
+    distractorsExplanation: { a: 'Árbol es grave (tónica en "ÁR").', c: 'Música es esdrújula (tónica en "MÚ").', d: 'Mesa es grave (tónica en "ME").' },
+    tags: ['acentuacion', 'agudas'],
+  },
+  {
+    id: 'esp-l2-q2', subjectId: 'espanol', lessonId: 'esp-l2', difficulty: 'basico',
+    prompt: '¿Cuál de estas palabras es esdrújula?',
+    options: [{ id: 'a', text: 'Teléfono' }, { id: 'b', text: 'Canción' }, { id: 'c', text: 'Lápiz' }, { id: 'd', text: 'Papel' }],
+    correctOptionId: 'a', explanation: 'Teléfono tiene la sílaba tónica en la antepenúltima sílaba (te-LÉ-fo-no), por lo que es esdrújula y siempre lleva tilde.',
+    distractorsExplanation: { b: 'Canción es aguda.', c: 'Lápiz es grave.', d: 'Papel es aguda.' },
+    tags: ['acentuacion', 'esdrujulas'],
+  },
+  {
+    id: 'esp-l2-q3', subjectId: 'espanol', lessonId: 'esp-l2', difficulty: 'intermedio',
+    prompt: '¿Qué signo de puntuación se usa para separar los elementos de una lista?',
+    options: [{ id: 'a', text: 'Punto y coma (;)' }, { id: 'b', text: 'Coma (,)' }, { id: 'c', text: 'Punto (.)' }, { id: 'd', text: 'Dos puntos (:)' }],
+    correctOptionId: 'b', explanation: 'La coma se usa para separar elementos en una enumeración (ej. compré manzanas, peras y uvas).',
+    distractorsExplanation: { a: 'El punto y coma separa oraciones independientes.', c: 'El punto cierra una oración.', d: 'Los dos puntos introducen una cita o una lista.' },
+    tags: ['puntuacion', 'coma'],
+  },
+  {
+    id: 'esp-l2-q4', subjectId: 'espanol', lessonId: 'esp-l2', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes oraciones está correctamente puntuada?',
+    options: [{ id: 'a', text: 'Juan, vino a verme ayer.' }, { id: 'b', text: 'Juan vino, a verme ayer.' }, { id: 'c', text: 'Juan vino a verme, ayer.' }, { id: 'd', text: 'Juan vino a verme ayer.' }],
+    correctOptionId: 'd', explanation: 'La opción d no necesita comas porque no hay una pausa natural ni una aclaración. Las comas en las otras opciones cambian el significado o son incorrectas.',
+    tags: ['puntuacion', 'oraciones'],
+  },
+  {
+    id: 'esp-l2-q5', subjectId: 'espanol', lessonId: 'esp-l2', difficulty: 'avanzado',
+    prompt: '¿Por qué "médico" lleva tilde y "medico" (verbo) no?',
+    options: [{ id: 'a', text: 'Porque "médico" es esdrújula y "medico" es grave.' }, { id: 'b', text: 'Porque "médico" es grave y "medico" es aguda.' }, { id: 'c', text: 'Porque "médico" es aguda y "medico" es esdrújula.' }, { id: 'd', text: 'Ambas llevan tilde.' }],
+    correctOptionId: 'a', explanation: '"Médico" (sustantivo) es esdrújula (MÉ-di-co) y siempre lleva tilde. "Medico" (verbo medicar) es grave (me-DI-co) y no lleva tilde porque termina en vocal.',
+    tags: ['acentuacion', 'diacritica'],
+  },
 
   // --- BIOLOGÍA L1 ---
   {
