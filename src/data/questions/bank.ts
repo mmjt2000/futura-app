@@ -319,6 +319,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['acentuacion', 'diacritica'],
   },
 
+    // --- ESPAÑOL L3 ---
+  {
+    id: 'esp-l3-q1', subjectId: 'espanol', lessonId: 'esp-l3', difficulty: 'basico',
+    prompt: 'Texto: "Pedro miró el reloj, suspiró y apuró el paso." ¿Qué se puede inferir?',
+    options: [{ id: 'a', text: 'Pedro tiene mucho tiempo.' }, { id: 'b', text: 'Pedro va con retraso.' }, { id: 'c', text: 'Pedro está cansado.' }, { id: 'd', text: 'Pedro perdió su reloj.' }],
+    correctOptionId: 'b', explanation: 'Mirar el reloj, suspirar y apurar el paso son pistas de que tiene prisa o va tarde.',
+    tags: ['inferencia', 'contexto'],
+  },
+  {
+    id: 'esp-l3-q2', subjectId: 'espanol', lessonId: 'esp-l3', difficulty: 'basico',
+    prompt: '¿Cuál es el propósito principal de un anuncio publicitario?',
+    options: [{ id: 'a', text: 'Informar sobre un hecho histórico.' }, { id: 'b', text: 'Persuadir al lector para comprar algo.' }, { id: 'c', text: 'Entretener con una historia.' }, { id: 'd', text: 'Enseñar gramática.' }],
+    correctOptionId: 'b', explanation: 'La publicidad busca convencer al receptor de adquirir un producto o servicio.',
+    tags: ['proposito', 'publicidad'],
+  },
+  {
+    id: 'esp-l3-q3', subjectId: 'espanol', lessonId: 'esp-l3', difficulty: 'intermedio',
+    prompt: 'Texto: "El cielo se oscureció, el viento sopló con fuerza y los pájaros dejaron de cantar." ¿Qué se puede inferir?',
+    options: [{ id: 'a', text: 'Que va a amanecer.' }, { id: 'b', text: 'Que se acerca una tormenta.' }, { id: 'c', text: 'Que es de noche.' }, { id: 'd', text: 'Que hace mucho calor.' }],
+    correctOptionId: 'b', explanation: 'Cielo oscuro, viento fuerte y silencio de los pájaros son señales típicas de una tormenta inminente.',
+    tags: ['inferencia'],
+  },
+  {
+    id: 'esp-l3-q4', subjectId: 'espanol', lessonId: 'esp-l3', difficulty: 'intermedio',
+    prompt: 'Texto: "El anciano abrió el cofre con manos temblorosas. Dentro, una carta amarillenta y una foto en blanco y negro." ¿Qué tipo de texto es?',
+    options: [{ id: 'a', text: 'Un texto informativo.' }, { id: 'b', text: 'Un texto narrativo.' }, { id: 'c', text: 'Un texto publicitario.' }, { id: 'd', text: 'Un texto científico.' }],
+    correctOptionId: 'b', explanation: 'Hay personajes y acciones (narrativa). Además, el tono es literario.',
+    tags: ['tipos de texto', 'narrativo'],
+  },
+  {
+    id: 'esp-l3-q5', subjectId: 'espanol', lessonId: 'esp-l3', difficulty: 'avanzado',
+    prompt: 'Texto: "El autor escribe: \'No podemos seguir ignorando el cambio climático. Cada día que pasa, las consecuencias son más graves.\'" ¿Cuál es el propósito del autor?',
+    options: [{ id: 'a', text: 'Entretener al lector.' }, { id: 'b', text: 'Informar sobre el clima.' }, { id: 'c', text: 'Concientizar y persuadir al lector.' }, { id: 'd', text: 'Vender un producto.' }],
+    correctOptionId: 'c', explanation: 'El autor usa un tono urgente para llamar a la acción, lo que indica persuasión y concientización.',
+    tags: ['proposito', 'persuasion'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
