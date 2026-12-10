@@ -160,6 +160,47 @@ export const ALL_QUESTIONS: Question[] = [
     distractorsExplanation: { a: '10 es el total de canicas rojas y azules, no el total general.', c: '6/12 es correcto pero no está simplificado (la opción b sí lo está).', d: '2/12 es la probabilidad de sacar una canica verde.' },
     tags: ['probabilidad', 'bolsa'],
   },
+    // --- MATEMÁTICAS L5 ---
+  {
+    id: 'mate-l5-q1', subjectId: 'matematicas', lessonId: 'mate-l5', difficulty: 'basico',
+    prompt: '¿Cuánto es el 25% de 80?',
+    options: [{ id: 'a', text: '20' }, { id: 'b', text: '25' }, { id: 'c', text: '40' }, { id: 'd', text: '15' }],
+    correctOptionId: 'a', explanation: '25% = 0.25. 0.25 × 80 = 20.',
+    distractorsExplanation: { b: '25 es el porcentaje, no el resultado.', c: '40 es el 50%.', d: '15 es el 18.75%.' },
+    tags: ['porcentaje', 'aritmetica'],
+  },
+  {
+    id: 'mate-l5-q2', subjectId: 'matematicas', lessonId: 'mate-l5', difficulty: 'basico',
+    prompt: 'Un artículo cuesta $200 y tiene un descuento del 10%. ¿Cuál es el precio final?',
+    options: [{ id: 'a', text: '$190' }, { id: 'b', text: '$180' }, { id: 'c', text: '$20' }, { id: 'd', text: '$220' }],
+    correctOptionId: 'b', explanation: 'Descuento = 10% de 200 = 0.10 × 200 = 20. Precio final = 200 - 20 = 180.',
+    distractorsExplanation: { a: '$190 es si el descuento fuera del 5%.', c: '$20 es solo el descuento, no el precio final.', d: '$220 es un aumento, no un descuento.' },
+    tags: ['porcentaje', 'descuento'],
+  },
+  {
+    id: 'mate-l5-q3', subjectId: 'matematicas', lessonId: 'mate-l5', difficulty: 'intermedio',
+    prompt: 'Si 4 obreros construyen una pared en 6 días, ¿cuántos días tardarán 8 obreros (trabajando al mismo ritmo)?',
+    options: [{ id: 'a', text: '12 días' }, { id: 'b', text: '3 días' }, { id: 'c', text: '6 días' }, { id: 'd', text: '2 días' }],
+    correctOptionId: 'b', explanation: 'Es una proporción inversa: si el doble de obreros trabajan, tardarán la mitad. 4 obreros → 6 días; 8 obreros → x. Relación: 4×6 = 8×x → 24 = 8x → x = 3 días.',
+    distractorsExplanation: { a: '12 días sería si fueran la mitad de obreros (2).', c: '6 días es el tiempo con 4 obreros.', d: '2 días es demasiado rápido.' },
+    tags: ['proporcion', 'regla de tres inversa'],
+  },
+  {
+    id: 'mate-l5-q4', subjectId: 'matematicas', lessonId: 'mate-l5', difficulty: 'intermedio',
+    prompt: 'Un mapa tiene una escala de 1:100,000. Si en el mapa la distancia entre dos ciudades es de 3 cm, ¿cuál es la distancia real en km?',
+    options: [{ id: 'a', text: '3 km' }, { id: 'b', text: '300 km' }, { id: 'c', text: '30 km' }, { id: 'd', text: '3000 km' }],
+    correctOptionId: 'a', explanation: '1 cm en el mapa = 100,000 cm en la realidad. 3 cm = 300,000 cm. Convertimos a km: 300,000 cm = 3,000 m = 3 km.',
+    distractorsExplanation: { b: '300 km sería si la escala fuera 1:10,000,000.', c: '30 km es un error de factor 10.', d: '3000 km es demasiado.' },
+    tags: ['proporcion', 'escala'],
+  },
+  {
+    id: 'mate-l5-q5', subjectId: 'matematicas', lessonId: 'mate-l5', difficulty: 'avanzado',
+    prompt: 'Si el precio de un producto aumenta un 20% y luego disminuye un 20%, ¿qué pasa con el precio final respecto al original?',
+    options: [{ id: 'a', text: 'Es el mismo.' }, { id: 'b', text: 'Es un 4% menor.' }, { id: 'c', text: 'Es un 4% mayor.' }, { id: 'd', text: 'Es un 20% menor.' }],
+    correctOptionId: 'b', explanation: 'Supongamos que el precio original es $100. Aumento 20%: $120. Disminución 20% sobre $120: 120 × 0.80 = $96. El precio final es $96, que es 4% menor que $100.',
+    distractorsExplanation: { a: 'No es el mismo, porque los porcentajes se aplican sobre bases diferentes.', c: 'Es menor, no mayor.', d: 'No es un 20% menor, es solo un 4%.' },
+    tags: ['porcentaje', 'aumento', 'disminucion'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
