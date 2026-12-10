@@ -476,6 +476,43 @@ export const ALL_QUESTIONS: Question[] = [
     distractorsExplanation: { a: 'La fotosíntesis ocurre en el cloroplasto.', c: 'El ADN se almacena en el núcleo.', d: 'La síntesis de proteínas ocurre en los ribosomas.' },
     tags: ['celula', 'mitocondria', 'energia'],
   },
+
+    // --- BIOLOGÍA L2 ---
+  {
+    id: 'bio-l2-q1', subjectId: 'biologia', lessonId: 'bio-l2', difficulty: 'basico',
+    prompt: '¿Qué es un alelo dominante?',
+    options: [{ id: 'a', text: 'El que solo se expresa si hay dos copias.' }, { id: 'b', text: 'El que se expresa siempre que está presente.' }, { id: 'c', text: 'El que nunca se expresa.' }, { id: 'd', text: 'El que determina el sexo.' }],
+    correctOptionId: 'b', explanation: 'El alelo dominante se expresa siempre, incluso si solo hay una copia.',
+    tags: ['genetica', 'alelos'],
+  },
+  {
+    id: 'bio-l2-q2', subjectId: 'biologia', lessonId: 'bio-l2', difficulty: 'basico',
+    prompt: 'Si un individuo tiene el genotipo Aa, ¿cómo se le llama?',
+    options: [{ id: 'a', text: 'Homocigoto dominante' }, { id: 'b', text: 'Homocigoto recesivo' }, { id: 'c', text: 'Heterocigoto' }, { id: 'd', text: 'Gen dominante' }],
+    correctOptionId: 'c', explanation: 'Aa tiene dos alelos diferentes, por lo que es heterocigoto.',
+    tags: ['genetica', 'genotipo'],
+  },
+  {
+    id: 'bio-l2-q3', subjectId: 'biologia', lessonId: 'bio-l2', difficulty: 'intermedio',
+    prompt: 'En un cruce Aa × Aa, ¿cuál es la proporción de individuos con fenotipo recesivo?',
+    options: [{ id: 'a', text: '1/4' }, { id: 'b', text: '1/2' }, { id: 'c', text: '3/4' }, { id: 'd', text: '0' }],
+    correctOptionId: 'a', explanation: 'El cuadro de Punnett da: AA, Aa, Aa, aa. Solo "aa" muestra el fenotipo recesivo, por lo que es 1/4.',
+    tags: ['genetica', 'cuadro de punnett'],
+  },
+  {
+    id: 'bio-l2-q4', subjectId: 'biologia', lessonId: 'bio-l2', difficulty: 'intermedio',
+    prompt: '¿Qué diferencia hay entre genotipo y fenotipo?',
+    options: [{ id: 'a', text: 'El genotipo es la combinación de alelos; el fenotipo es la característica observable.' }, { id: 'b', text: 'El genotipo es la característica observable; el fenotipo es la combinación de alelos.' }, { id: 'c', text: 'Son lo mismo.' }, { id: 'd', text: 'El genotipo solo se refiere al sexo.' }],
+    correctOptionId: 'a', explanation: 'El genotipo es la información genética (letras) y el fenotipo es lo que se ve (característica).',
+    tags: ['genetica', 'genotipo', 'fenotipo'],
+  },
+  {
+    id: 'bio-l2-q5', subjectId: 'biologia', lessonId: 'bio-l2', difficulty: 'avanzado',
+    prompt: 'Si una planta heterocigota (Aa) se cruza con una homocigota recesiva (aa), ¿qué proporción de la descendencia será heterocigota?',
+    options: [{ id: 'a', text: '0%' }, { id: 'b', text: '25%' }, { id: 'c', text: '50%' }, { id: 'd', text: '100%' }],
+    correctOptionId: 'c', explanation: 'Cruce Aa × aa → Aa, Aa, aa, aa. Dos de cuatro son Aa (heterocigotos), es decir, 50%.',
+    tags: ['genetica', 'cuadro de punnett'],
+  },
   {
     id: 'bio-l1-q2', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
     prompt: '¿Qué diferencia a una célula procariota de una eucariota?',
@@ -828,6 +865,43 @@ export const ALL_QUESTIONS: Question[] = [
     options: [{ id: 'a', text: 'Adición y causa.' }, { id: 'b', text: 'Contraste y consecuencia.' }, { id: 'c', text: 'Causa y contraste.' }, { id: 'd', text: 'Ejemplificación y adición.' }],
     correctOptionId: 'b', explanation: '"Sin embargo" marca un contraste (ambicioso pero sin presupuesto). "Por lo tanto" marca una consecuencia (no se pudo llevar a cabo).',
     tags: ['conectores', 'contraste', 'consecuencia'],
+  },
+
+    // --- HABILIDAD VERBAL L6 ---
+  {
+    id: 'habver-l6-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l6', difficulty: 'basico',
+    prompt: '¿Cuál de las siguientes afirmaciones es un hecho?',
+    options: [{ id: 'a', text: 'El cine es aburrido.' }, { id: 'b', text: 'La Tierra gira alrededor del Sol.' }, { id: 'c', text: 'El chocolate es delicioso.' }, { id: 'd', text: 'Los gatos son mejores que los perros.' }],
+    correctOptionId: 'b', explanation: 'Solo la b es comprobable científicamente. Las demás son opiniones.',
+    tags: ['hecho', 'opinion'],
+  },
+  {
+    id: 'habver-l6-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l6', difficulty: 'basico',
+    prompt: '¿Qué es una falacia?',
+    options: [{ id: 'a', text: 'Un argumento válido.' }, { id: 'b', text: 'Un argumento incorrecto que parece válido.' }, { id: 'c', text: 'Una pregunta retórica.' }, { id: 'd', text: 'Una opinión personal.' }],
+    correctOptionId: 'b', explanation: 'Una falacia es un argumento engañoso que aparenta ser correcto.',
+    tags: ['falacias'],
+  },
+  {
+    id: 'habver-l6-q3', subjectId: 'habilidad-verbal', lessonId: 'habver-l6', difficulty: 'intermedio',
+    prompt: 'Texto: "No creas lo que dice Pedro sobre física, ¡si ni siquiera terminó la secundaria!" ¿Qué falacia contiene?',
+    options: [{ id: 'a', text: 'Apelación a la autoridad.' }, { id: 'b', text: 'Ad hominem.' }, { id: 'c', text: 'Generalización apresurada.' }, { id: 'd', text: 'Falsa dicotomía.' }],
+    correctOptionId: 'b', explanation: 'Se ataca a Pedro como persona en lugar de evaluar su argumento, lo cual es ad hominem.',
+    tags: ['falacias', 'ad hominem'],
+  },
+  {
+    id: 'habver-l6-q4', subjectId: 'habilidad-verbal', lessonId: 'habver-l6', difficulty: 'intermedio',
+    prompt: 'Texto: "Todos los estudiantes de esta escuela son flojos, porque dos de ellos no hicieron la tarea." ¿Qué falacia contiene?',
+    options: [{ id: 'a', text: 'Apelación a la autoridad.' }, { id: 'b', text: 'Ad hominem.' }, { id: 'c', text: 'Generalización apresurada.' }, { id: 'd', text: 'Falsa dicotomía.' }],
+    correctOptionId: 'c', explanation: 'Se concluye una generalización sobre todos los estudiantes a partir de solo dos casos.',
+    tags: ['falacias', 'generalizacion'],
+  },
+  {
+    id: 'habver-l6-q5', subjectId: 'habilidad-verbal', lessonId: 'habver-l6', difficulty: 'avanzado',
+    prompt: 'Texto: "Si no estás de acuerdo conmigo, entonces estás en mi contra. ¿Qué falacia contiene?"',
+    options: [{ id: 'a', text: 'Apelación a la autoridad.' }, { id: 'b', text: 'Ad hominem.' }, { id: 'c', text: 'Generalización apresurada.' }, { id: 'd', text: 'Falsa dicotomía.' }],
+    correctOptionId: 'd', explanation: 'Presenta solo dos opciones (estar de acuerdo o estar en contra) cuando puede haber puntos intermedios.',
+    tags: ['falacias', 'falsa dicotomia'],
   },
 
   // --- QUÍMICA L1 ---
