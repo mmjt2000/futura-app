@@ -1458,6 +1458,43 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'civ-l1-q3', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'intermedio', prompt: '¿Cuál es una responsabilidad del adolescente?', options: [{ id: 'a', text: 'Exigir sin cumplir.' }, { id: 'b', text: 'Respetar a los demás y cumplir las normas.' }, { id: 'c', text: 'No hacer tareas.' }, { id: 'd', text: 'Votar en elecciones.' }], correctOptionId: 'b', explanation: 'Los derechos van acompañados de responsabilidades.', tags: ['responsabilidades'] },
   { id: 'civ-l1-q4', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'intermedio', prompt: '¿Qué documento establece los derechos en México?', options: [{ id: 'a', text: 'La Constitución Política.' }, { id: 'b', text: 'El código penal.' }, { id: 'c', text: 'Un contrato.' }, { id: 'd', text: 'El acta de nacimiento.' }], correctOptionId: 'a', explanation: 'La Constitución de 1917 garantiza los derechos fundamentales.', tags: ['constitucion'] },
   { id: 'civ-l1-q5', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'avanzado', prompt: '¿Por qué se dice que los derechos son interdependientes?', options: [{ id: 'a', text: 'Porque unos valen más que otros.' }, { id: 'b', text: 'Porque el cumplimiento de uno facilita el de otros.' }, { id: 'c', text: 'Porque solo aplican en la escuela.' }, { id: 'd', text: 'Porque son opcionales.' }], correctOptionId: 'b', explanation: 'Por ejemplo, sin educación difícilmente se ejerce el derecho al trabajo.', tags: ['derechos'] },
+
+    // --- FORMACIÓN CÍVICA L2 ---
+  {
+    id: 'civ-l2-q1', subjectId: 'formacion-civica', lessonId: 'civ-l2', difficulty: 'basico',
+    prompt: '¿Qué es la democracia?',
+    options: [{ id: 'a', text: 'Un gobierno dirigido por un rey.' }, { id: 'b', text: 'Una forma de gobierno en la que el poder reside en el pueblo.' }, { id: 'c', text: 'Un sistema donde decide una sola persona.' }, { id: 'd', text: 'Una ley que prohíbe votar.' }],
+    correctOptionId: 'b', explanation: 'La democracia es el gobierno del pueblo, donde los ciudadanos tienen el poder de decidir.',
+    tags: ['democracia'],
+  },
+  {
+    id: 'civ-l2-q2', subjectId: 'formacion-civica', lessonId: 'civ-l2', difficulty: 'basico',
+    prompt: '¿Qué tipo de democracia es aquella en la que el pueblo elige a sus representantes?',
+    options: [{ id: 'a', text: 'Democracia directa' }, { id: 'b', text: 'Democracia representativa' }, { id: 'c', text: 'Monarquía' }, { id: 'd', text: 'Dictadura' }],
+    correctOptionId: 'b', explanation: 'En la democracia representativa, el pueblo elige a sus representantes para que tomen decisiones.',
+    tags: ['democracia', 'representativa'],
+  },
+  {
+    id: 'civ-l2-q3', subjectId: 'formacion-civica', lessonId: 'civ-l2', difficulty: 'intermedio',
+    prompt: '¿Qué mecanismo de participación ciudadana consiste en consultar al pueblo para aprobar o rechazar una ley?',
+    options: [{ id: 'a', text: 'Plebiscito' }, { id: 'b', text: 'Referéndum' }, { id: 'c', text: 'Iniciativa ciudadana' }, { id: 'd', text: 'Voto' }],
+    correctOptionId: 'b', explanation: 'El referéndum es la consulta para aprobar o rechazar una ley.',
+    tags: ['participacion', 'referendum'],
+  },
+  {
+    id: 'civ-l2-q4', subjectId: 'formacion-civica', lessonId: 'civ-l2', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes es un mecanismo de democracia directa?',
+    options: [{ id: 'a', text: 'Elegir a un presidente' }, { id: 'b', text: 'Un plebiscito' }, { id: 'c', text: 'Votar por un diputado' }, { id: 'd', text: 'Afiliarse a un partido' }],
+    correctOptionId: 'b', explanation: 'El plebiscito es un mecanismo de democracia directa, donde el pueblo decide directamente sobre un tema.',
+    tags: ['participacion', 'plebiscito'],
+  },
+  {
+    id: 'civ-l2-q5', subjectId: 'formacion-civica', lessonId: 'civ-l2', difficulty: 'avanzado',
+    prompt: 'Además de votar, ¿qué otra acción es una forma de participación ciudadana?',
+    options: [{ id: 'a', text: 'Ignorar las leyes.' }, { id: 'b', text: 'Exigir transparencia y rendición de cuentas a los gobernantes.' }, { id: 'c', text: 'No pagar impuestos.' }, { id: 'd', text: 'Evitar involucrarse en la comunidad.' }],
+    correctOptionId: 'b', explanation: 'La participación ciudadana incluye exigir transparencia, involucrarse en organizaciones sociales y respetar las leyes.',
+    tags: ['participacion', 'ciudadania'],
+  },
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {
