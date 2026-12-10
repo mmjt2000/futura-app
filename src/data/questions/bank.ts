@@ -694,6 +694,46 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['newton', 'fuerza neta'],
   },
 
+    // --- FÍSICA L3 ---
+  {
+    id: 'fis-l3-q1', subjectId: 'fisica', lessonId: 'fis-l3', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la energía cinética?',
+    options: [{ id: 'a', text: 'Ec = m · g · h' }, { id: 'b', text: 'Ec = ½ · m · v²' }, { id: 'c', text: 'Ec = F · d' }, { id: 'd', text: 'Ec = W / t' }],
+    correctOptionId: 'b', explanation: 'La energía cinética es la energía del movimiento: Ec = ½ · m · v².',
+    tags: ['energia', 'cinetica'],
+  },
+  {
+    id: 'fis-l3-q2', subjectId: 'fisica', lessonId: 'fis-l3', difficulty: 'basico',
+    prompt: 'Un objeto de 2 kg se mueve a 4 m/s. ¿Cuál es su energía cinética?',
+    options: [{ id: 'a', text: '8 J' }, { id: 'b', text: '16 J' }, { id: 'c', text: '4 J' }, { id: 'd', text: '32 J' }],
+    correctOptionId: 'b', explanation: 'Ec = ½ · 2 · (4)² = 1 · 16 = 16 J.',
+    distractorsExplanation: { a: '8 J es m·v (sin el ½ ni el cuadrado).', c: '4 J es solo v.', d: '32 J es m·v² (sin el ½).' },
+    tags: ['energia', 'cinetica'],
+  },
+  {
+    id: 'fis-l3-q3', subjectId: 'fisica', lessonId: 'fis-l3', difficulty: 'intermedio',
+    prompt: '¿Qué es la potencia?',
+    options: [{ id: 'a', text: 'La fuerza aplicada por una distancia.' }, { id: 'b', text: 'La rapidez con que se realiza un trabajo.' }, { id: 'c', text: 'La energía almacenada por la posición.' }, { id: 'd', text: 'La energía del movimiento.' }],
+    correctOptionId: 'b', explanation: 'La potencia mide qué tan rápido se realiza un trabajo: P = W / t.',
+    tags: ['potencia'],
+  },
+  {
+    id: 'fis-l3-q4', subjectId: 'fisica', lessonId: 'fis-l3', difficulty: 'intermedio',
+    prompt: 'Un objeto de 5 kg se encuentra a 3 metros de altura. ¿Cuál es su energía potencial gravitatoria? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '15 J' }, { id: 'b', text: '147 J' }, { id: 'c', text: '49 J' }, { id: 'd', text: '14.7 J' }],
+    correctOptionId: 'b', explanation: 'Ep = m · g · h = 5 × 9.8 × 3 = 147 J.',
+    distractorsExplanation: { a: '15 J es m·h (sin g).', c: '49 J es m·g (sin h).', d: '14.7 J es g·h/... error de cálculo.' },
+    tags: ['energia', 'potencial'],
+  },
+  {
+    id: 'fis-l3-q5', subjectId: 'fisica', lessonId: 'fis-l3', difficulty: 'avanzado',
+    prompt: 'Se realiza un trabajo de 100 J en 5 segundos. ¿Cuál es la potencia?',
+    options: [{ id: 'a', text: '500 W' }, { id: 'b', text: '20 W' }, { id: 'c', text: '5 W' }, { id: 'd', text: '100 W' }],
+    correctOptionId: 'b', explanation: 'P = W / t = 100 J / 5 s = 20 W.',
+    distractorsExplanation: { a: '500 W es 100×5.', c: '5 W es el tiempo.', d: '100 W es el trabajo.' },
+    tags: ['potencia', 'trabajo'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },
