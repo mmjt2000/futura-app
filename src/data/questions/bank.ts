@@ -43,6 +43,42 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['fracciones', 'suma', 'resta', 'mcm'],
   },
 
+    // --- MATEMÁTICAS L2 ---
+  {
+    id: 'mate-l2-q1', subjectId: 'matematicas', lessonId: 'mate-l2', difficulty: 'basico',
+    prompt: 'Resuelve la ecuación: x + 7 = 12',
+    options: [{ id: 'a', text: 'x = 5' }, { id: 'b', text: 'x = 19' }, { id: 'c', text: 'x = 7' }, { id: 'd', text: 'x = -5' }],
+    correctOptionId: 'a', explanation: 'Para despejar x, restamos 7 a ambos lados: x = 12 - 7 = 5.',
+    tags: ['ecuaciones', 'despeje'],
+  },
+  {
+    id: 'mate-l2-q2', subjectId: 'matematicas', lessonId: 'mate-l2', difficulty: 'basico',
+    prompt: 'Resuelve la ecuación: 2x = 18',
+    options: [{ id: 'a', text: 'x = 9' }, { id: 'b', text: 'x = 36' }, { id: 'c', text: 'x = 20' }, { id: 'd', text: 'x = 16' }],
+    correctOptionId: 'a', explanation: 'Como 2 está multiplicando, pasa dividiendo: x = 18 / 2 = 9.',
+    tags: ['ecuaciones', 'despeje'],
+  },
+  {
+    id: 'mate-l2-q3', subjectId: 'matematicas', lessonId: 'mate-l2', difficulty: 'intermedio',
+    prompt: 'Resuelve la ecuación: 3x - 4 = 11',
+    options: [{ id: 'a', text: 'x = 5' }, { id: 'b', text: 'x = 7' }, { id: 'c', text: 'x = 15' }, { id: 'd', text: 'x = 3' }],
+    correctOptionId: 'a', explanation: 'Sumamos 4 en ambos lados: 3x = 15. Luego dividimos entre 3: x = 5.',
+    tags: ['ecuaciones', 'despeje'],
+  },
+  {
+    id: 'mate-l2-q4', subjectId: 'matematicas', lessonId: 'mate-l2', difficulty: 'intermedio',
+    prompt: 'Resuelve la ecuación: 5x + 2 = 3x + 10',
+    options: [{ id: 'a', text: 'x = 4' }, { id: 'b', text: 'x = 6' }, { id: 'c', text: 'x = 2' }, { id: 'd', text: 'x = 8' }],
+    correctOptionId: 'a', explanation: 'Restamos 3x en ambos lados: 2x + 2 = 10. Restamos 2: 2x = 8. Dividimos entre 2: x = 4.',
+    tags: ['ecuaciones', 'despeje'],
+  },
+  {
+    id: 'mate-l2-q5', subjectId: 'matematicas', lessonId: 'mate-l2', difficulty: 'avanzado',
+    prompt: 'Resuelve la ecuación: 2(x - 3) = 10',
+    options: [{ id: 'a', text: 'x = 8' }, { id: 'b', text: 'x = 5' }, { id: 'c', text: 'x = 2' }, { id: 'd', text: 'x = 13' }],
+    correctOptionId: 'a', explanation: 'Primero aplicamos propiedad distributiva: 2x - 6 = 10. Sumamos 6: 2x = 16. Dividimos entre 2: x = 8. (También se puede dividir entre 2 primero: x - 3 = 5, entonces x = 8).',
+    tags: ['ecuaciones', 'propiedad distributiva'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
