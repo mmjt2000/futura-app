@@ -10,6 +10,7 @@ import { espL2 } from './espanol/l2-gramatica';
 import { espL3 } from './espanol/l3-inferencias';
 import { espL4 } from './espanol/l4-argumentacion';
 import { espL5 } from './espanol/l5-funciones';
+import { espL6 } from './espanol/l6-redaccion';
 import { bioL1 } from './biologia/l1-celula';
 import { fisL1 } from './fisica/l1-mru';
 import { habMatL1 } from './habilidad-matematica/l1-sucesiones';
@@ -24,10 +25,9 @@ import { civL1 } from './formacion-civica/l1-derechos';
 
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6,
-  espL1, espL2, espL3, espL4, espL5, bioL1, fisL1,
+  espL1, espL2, espL3, espL4, espL5, espL6, bioL1, fisL1,
   habMatL1, habMatL2, habMatL3, habMatL4, habVerL1, quiL1, histL1, geoL1, civL1
 ];
-
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
   return ALL_LESSONS.filter((l) => l.subjectId === subjectId).sort((a, b) => a.order - b.order);

@@ -430,6 +430,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['vicios', 'queismo'],
   },
 
+    // --- ESPAÑOL L6 ---
+  {
+    id: 'esp-l6-q1', subjectId: 'espanol', lessonId: 'esp-l6', difficulty: 'basico',
+    prompt: '¿Qué propiedad del texto se refiere a que todas las ideas giren en torno a un mismo tema?',
+    options: [{ id: 'a', text: 'Cohesión' }, { id: 'b', text: 'Coherencia' }, { id: 'c', text: 'Puntuación' }, { id: 'd', text: 'Ortografía' }],
+    correctOptionId: 'b', explanation: 'La coherencia es la unidad temática y el orden lógico de las ideas.',
+    tags: ['redaccion', 'coherencia'],
+  },
+  {
+    id: 'esp-l6-q2', subjectId: 'espanol', lessonId: 'esp-l6', difficulty: 'basico',
+    prompt: '¿Cuál de los siguientes conectores indica una consecuencia?',
+    options: [{ id: 'a', text: 'Además' }, { id: 'b', text: 'Sin embargo' }, { id: 'c', text: 'Por lo tanto' }, { id: 'd', text: 'Por ejemplo' }],
+    correctOptionId: 'c', explanation: '"Por lo tanto" introduce una consecuencia o conclusión lógica.',
+    tags: ['redaccion', 'conectores'],
+  },
+  {
+    id: 'esp-l6-q3', subjectId: 'espanol', lessonId: 'esp-l6', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes oraciones evita la repetición mediante una referencia?',
+    options: [{ id: 'a', text: 'Pedro compró un libro. Pedro leyó el libro.' }, { id: 'b', text: 'Pedro compró un libro. Él lo leyó esa noche.' }, { id: 'c', text: 'Pedro compró un libro. El libro es de Pedro.' }, { id: 'd', text: 'Pedro compró un libro. Pedro y el libro.' }],
+    correctOptionId: 'b', explanation: 'La opción b usa el pronombre "Él" y "lo" para referirse a Pedro y al libro, evitando la repetición.',
+    tags: ['redaccion', 'referencia'],
+  },
+  {
+    id: 'esp-l6-q4', subjectId: 'espanol', lessonId: 'esp-l6', difficulty: 'intermedio',
+    prompt: '¿Qué tipo de conector es "sin embargo"?',
+    options: [{ id: 'a', text: 'Adición' }, { id: 'b', text: 'Contraste' }, { id: 'c', text: 'Causa' }, { id: 'd', text: 'Consecuencia' }],
+    correctOptionId: 'b', explanation: '"Sin embargo" introduce una idea que se opone o contrasta con la anterior.',
+    tags: ['redaccion', 'conectores'],
+  },
+  {
+    id: 'esp-l6-q5', subjectId: 'espanol', lessonId: 'esp-l6', difficulty: 'avanzado',
+    prompt: 'Texto: "El parque estaba lleno de gente. Había niños jugando. Los adultos conversaban. Los perros corrían. De repente, empezó a llover y todos se fueron." ¿Qué tipo de texto es?',
+    options: [{ id: 'a', text: 'Argumentativo' }, { id: 'b', text: 'Narrativo (descripción de una escena)' }, { id: 'c', text: 'Científico' }, { id: 'd', text: 'Publicitario' }],
+    correctOptionId: 'b', explanation: 'El texto describe una escena y una secuencia de acciones, lo que es característico de la narración.',
+    tags: ['redaccion', 'tipos de texto'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
