@@ -682,6 +682,43 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'habver-l1-q4', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'intermedio', prompt: 'Frío es a invierno como calor es a...', options: [{ id: 'a', text: 'sol' }, { id: 'b', text: 'verano' }, { id: 'c', text: 'fuego' }, { id: 'd', text: 'playa' }], correctOptionId: 'b', explanation: 'Relación: característica y la estación del año.', tags: ['analogias'] },
   { id: 'habver-l1-q5', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'avanzado', prompt: 'Semilla es a árbol como huevo es a...', options: [{ id: 'a', text: 'gallina' }, { id: 'b', text: 'nido' }, { id: 'c', text: 'pluma' }, { id: 'd', text: 'comida' }], correctOptionId: 'a', explanation: 'Relación: origen y ser vivo en el que se desarrolla.', tags: ['analogias'] },
 
+    // --- HABILIDAD VERBAL L2 ---
+  {
+    id: 'habver-l2-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l2', difficulty: 'basico',
+    prompt: 'Texto: "El cielo estaba despejado, sin una sola nube, y el sol brillaba con intensidad." ¿Qué significa "despejado" en este contexto?',
+    options: [{ id: 'a', text: 'Nublado' }, { id: 'b', text: 'Claro, sin nubes' }, { id: 'c', text: 'Oscuro' }, { id: 'd', text: 'Lluvioso' }],
+    correctOptionId: 'b', explanation: 'El contexto ("sin una sola nube", "el sol brillaba") indica que el cielo está claro.',
+    tags: ['vocabulario', 'contexto'],
+  },
+  {
+    id: 'habver-l2-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l2', difficulty: 'basico',
+    prompt: 'Texto: "El niño era muy locuaz; hablaba sin parar durante horas." ¿Qué significa "locuaz"?',
+    options: [{ id: 'a', text: 'Callado' }, { id: 'b', text: 'Tímido' }, { id: 'c', text: 'Hablador' }, { id: 'd', text: 'Enojado' }],
+    correctOptionId: 'c', explanation: 'El contexto ("hablaba sin parar") indica que la persona habla mucho.',
+    tags: ['vocabulario', 'contexto'],
+  },
+  {
+    id: 'habver-l2-q3', subjectId: 'habilidad-verbal', lessonId: 'habver-l2', difficulty: 'intermedio',
+    prompt: 'Texto: "A pesar de las críticas, el artista mantuvo su estilo, sin dejarse influir por las opiniones ajenas." ¿Qué significa "mantuvo su estilo"?',
+    options: [{ id: 'a', text: 'Cambió su estilo' }, { id: 'b', text: 'Abandonó su estilo' }, { id: 'c', text: 'Conservó su estilo' }, { id: 'd', text: 'Copió otro estilo' }],
+    correctOptionId: 'c', explanation: 'La frase "sin dejarse influir" refuerza la idea de que conservó su estilo original.',
+    tags: ['vocabulario', 'contexto'],
+  },
+  {
+    id: 'habver-l2-q4', subjectId: 'habilidad-verbal', lessonId: 'habver-l2', difficulty: 'intermedio',
+    prompt: 'Texto: "El anciano era un hombre parco; apenas respondía con monosílabos." ¿Qué significa "parco"?',
+    options: [{ id: 'a', text: 'Habla mucho' }, { id: 'b', text: 'Habla poco' }, { id: 'c', text: 'Es generoso' }, { id: 'd', text: 'Es enojón' }],
+    correctOptionId: 'b', explanation: 'El contexto ("apenas respondía con monosílabos") indica que habla muy poco.',
+    tags: ['vocabulario', 'contexto'],
+  },
+  {
+    id: 'habver-l2-q5', subjectId: 'habilidad-verbal', lessonId: 'habver-l2', difficulty: 'avanzado',
+    prompt: 'Texto: "La empresa implementó medidas paliativas para reducir el impacto de la crisis; sin embargo, no resolvieron el problema de fondo." ¿Qué significa "paliativas"?',
+    options: [{ id: 'a', text: 'Definitivas' }, { id: 'b', text: 'Que alivian o suavizan temporalmente' }, { id: 'c', text: 'Que empeoran la situación' }, { id: 'd', text: 'Que son innecesarias' }],
+    correctOptionId: 'b', explanation: 'El contexto ("reducir el impacto", "no resolvieron el problema de fondo") indica que las medidas alivian pero no solucionan.',
+    tags: ['vocabulario', 'contexto'],
+  },
+
   // --- QUÍMICA L1 ---
   { id: 'qui-l1-q1', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es una propiedad física?', options: [{ id: 'a', text: 'La combustibilidad' }, { id: 'b', text: 'La densidad' }, { id: 'c', text: 'La oxidación' }, { id: 'd', text: 'La reactividad' }], correctOptionId: 'b', explanation: 'La densidad se mide sin cambiar la sustancia.', tags: ['propiedades'] },
   { id: 'qui-l1-q2', subjectId: 'quimica', lessonId: 'qui-l1', difficulty: 'basico', prompt: '¿Cuál es un cambio químico?', options: [{ id: 'a', text: 'Fundir hielo' }, { id: 'b', text: 'Rasgar papel' }, { id: 'c', text: 'Quemar madera' }, { id: 'd', text: 'Disolver azúcar' }], correctOptionId: 'c', explanation: 'Quemar madera produce nuevas sustancias (ceniza, CO2).', tags: ['cambios'] },
