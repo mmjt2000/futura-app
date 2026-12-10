@@ -1141,6 +1141,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['atomo', 'isotopos'],
   },
 
+    // --- QUÍMICA L3 ---
+  {
+    id: 'qui-l3-q1', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'basico',
+    prompt: '¿Qué tipo de enlace se forma entre un metal y un no metal?',
+    options: [{ id: 'a', text: 'Covalente' }, { id: 'b', text: 'Iónico' }, { id: 'c', text: 'Metálico' }, { id: 'd', text: 'Puente de hidrógeno' }],
+    correctOptionId: 'b', explanation: 'El enlace iónico se forma por transferencia de electrones entre un metal (cede) y un no metal (gana).',
+    tags: ['enlaces', 'ionico'],
+  },
+  {
+    id: 'qui-l3-q2', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'basico',
+    prompt: 'El agua (H₂O) es un ejemplo de enlace...',
+    options: [{ id: 'a', text: 'Iónico' }, { id: 'b', text: 'Covalente' }, { id: 'c', text: 'Metálico' }, { id: 'd', text: 'Iónico y covalente' }],
+    correctOptionId: 'b', explanation: 'El agua está formada por no metales (H y O) que comparten electrones, lo que es un enlace covalente.',
+    tags: ['enlaces', 'covalente'],
+  },
+  {
+    id: 'qui-l3-q3', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'intermedio',
+    prompt: 'Clasifica la reacción: AB → A + B.',
+    options: [{ id: 'a', text: 'Síntesis' }, { id: 'b', text: 'Descomposición' }, { id: 'c', text: 'Sustitución simple' }, { id: 'd', text: 'Combustión' }],
+    correctOptionId: 'b', explanation: 'Una sustancia (AB) se separa en dos o más productos (A y B), lo que es una descomposición.',
+    tags: ['reacciones', 'descomposicion'],
+  },
+  {
+    id: 'qui-l3-q4', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'intermedio',
+    prompt: '¿Qué tipo de enlace se da en el hierro (Fe)?',
+    options: [{ id: 'a', text: 'Iónico' }, { id: 'b', text: 'Covalente' }, { id: 'c', text: 'Metálico' }, { id: 'd', text: 'Puente de hidrógeno' }],
+    correctOptionId: 'c', explanation: 'El hierro es un metal, por lo que sus átomos se unen mediante enlace metálico (electrones libres).',
+    tags: ['enlaces', 'metalico'],
+  },
+  {
+    id: 'qui-l3-q5', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'avanzado',
+    prompt: 'La reacción CH₄ + 2O₂ → CO₂ + 2H₂O es un ejemplo de:',
+    options: [{ id: 'a', text: 'Síntesis' }, { id: 'b', text: 'Descomposición' }, { id: 'c', text: 'Combustión' }, { id: 'd', text: 'Doble sustitución' }],
+    correctOptionId: 'c', explanation: 'Es una reacción de combustión: un compuesto (metano) reacciona con oxígeno (O₂) liberando energía, produciendo CO₂ y H₂O.',
+    tags: ['reacciones', 'combustion'],
+  },
+
   // --- HISTORIA L1 ---
   { id: 'hist-l1-q1', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Qué cultura es conocida como la "cultura madre" de Mesoamérica?', options: [{ id: 'a', text: 'Maya' }, { id: 'b', text: 'Azteca' }, { id: 'c', text: 'Olmeca' }, { id: 'd', text: 'Tolteca' }], correctOptionId: 'c', explanation: 'Los olmecas influyeron en las culturas posteriores.', tags: ['prehispanico'] },
   { id: 'hist-l1-q2', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Dónde se estableció el imperio azteca?', options: [{ id: 'a', text: 'Tenochtitlan' }, { id: 'b', text: 'Tikal' }, { id: 'c', text: 'Chichén Itzá' }, { id: 'd', text: 'Monte Albán' }], correctOptionId: 'a', explanation: 'Los mexicas fundaron Tenochtitlan en el lago de Texcoco.', tags: ['aztecas'] },
