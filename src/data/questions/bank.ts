@@ -404,6 +404,48 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['logica', 'sistema de ecuaciones'],
   },
 
+    // --- HABILIDAD MATEMÁTICA L3 ---
+  {
+    id: 'habmat-l3-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l3', difficulty: 'basico',
+    prompt: 'Se mezclan 2 litros de jugo de naranja (100% natural) con 3 litros de agua. ¿Qué porcentaje de la mezcla es jugo?',
+    options: [{ id: 'a', text: '40%' }, { id: 'b', text: '60%' }, { id: 'c', text: '50%' }, { id: 'd', text: '20%' }],
+    correctOptionId: 'a', explanation: 'Total = 2 + 3 = 5 litros. Jugo = 2 litros. Porcentaje = 2/5 = 0.40 = 40%.',
+    distractorsExplanation: { b: '60% es el agua.', c: '50% sería si hubiera partes iguales.', d: '20% es un error de cálculo.' },
+    tags: ['mezclas', 'porcentaje'],
+  },
+  {
+    id: 'habmat-l3-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l3', difficulty: 'basico',
+    prompt: 'Un comerciante mezcla 4 kg de arroz de $8/kg con 6 kg de arroz de $12/kg. ¿Cuál es el precio por kg de la mezcla?',
+    options: [{ id: 'a', text: '$10' }, { id: 'b', text: '$10.40' }, { id: 'c', text: '$9.60' }, { id: 'd', text: '$11' }],
+    correctOptionId: 'b', explanation: 'Costo total = (4×8) + (6×12) = 32 + 72 = 104. Cantidad total = 10 kg. Precio medio = 104/10 = $10.40.',
+    distractorsExplanation: { a: '$10 es el promedio simple (8+12)/2, pero no pondera las cantidades.', c: '$9.60 es un error de cálculo.', d: '$11 es un redondeo incorrecto.' },
+    tags: ['mezclas', 'precios'],
+  },
+  {
+    id: 'habmat-l3-q3', subjectId: 'habilidad-matematica', lessonId: 'habmat-l3', difficulty: 'intermedio',
+    prompt: 'Se mezclan 10 litros de una solución al 20% de ácido con 15 litros de otra solución al 40%. ¿Cuál es la concentración final?',
+    options: [{ id: 'a', text: '30%' }, { id: 'b', text: '32%' }, { id: 'c', text: '28%' }, { id: 'd', text: '35%' }],
+    correctOptionId: 'b', explanation: 'Ácido total = (10×0.20) + (15×0.40) = 2 + 6 = 8 litros. Volumen total = 25 litros. Concentración = 8/25 = 0.32 = 32%.',
+    distractorsExplanation: { a: '30% es el promedio simple de 20% y 40%.', c: '28% es un error de cálculo.', d: '35% es un error de cálculo.' },
+    tags: ['mezclas', 'concentracion'],
+  },
+  {
+    id: 'habmat-l3-q4', subjectId: 'habilidad-matematica', lessonId: 'habmat-l3', difficulty: 'intermedio',
+    prompt: '¿Cuántos litros de agua hay que agregar a 5 litros de una solución al 40% de sal para obtener una solución al 20%?',
+    options: [{ id: 'a', text: '5 litros' }, { id: 'b', text: '10 litros' }, { id: 'c', text: '2 litros' }, { id: 'd', text: '4 litros' }],
+    correctOptionId: 'a', explanation: 'Sal actual = 5 × 0.40 = 2 litros. Queremos que 2 litros sean el 20% del total: 2 = 0.20 × Total → Total = 10 litros. Como ya tenemos 5 litros, hay que agregar 10 - 5 = 5 litros de agua.',
+    distractorsExplanation: { b: '10 litros es el volumen total final, no el agua agregada.', c: '2 litros es la cantidad de sal.', d: '4 litros es un error de cálculo.' },
+    tags: ['mezclas', 'concentracion'],
+  },
+  {
+    id: 'habmat-l3-q5', subjectId: 'habilidad-matematica', lessonId: 'habmat-l3', difficulty: 'avanzado',
+    prompt: 'Un comerciante mezcla café de $12/kg con café de $18/kg para obtener 20 kg de mezcla a $15/kg. ¿Cuántos kg de cada tipo debe usar?',
+    options: [{ id: 'a', text: '10 kg de $12 y 10 kg de $18' }, { id: 'b', text: '12 kg de $12 y 8 kg de $18' }, { id: 'c', text: '8 kg de $12 y 12 kg de $18' }, { id: 'd', text: '15 kg de $12 y 5 kg de $18' }],
+    correctOptionId: 'a', explanation: 'Sea x la cantidad de café de $12. Entonces 20-x es la de $18. 12x + 18(20-x) = 15×20 → 12x + 360 - 18x = 300 → -6x = -60 → x = 10. Entonces 10 kg de $12 y 10 kg de $18.',
+    distractorsExplanation: { b: '12 y 8 darían un precio de 12×12 + 18×8 = 144 + 144 = 288, /20 = $14.40, no $15.', c: '8 y 12 darían 8×12 + 12×18 = 96 + 216 = 312, /20 = $15.60.', d: '15 y 5 darían 15×12 + 5×18 = 180 + 90 = 270, /20 = $13.50.' },
+    tags: ['mezclas', 'sistema de ecuaciones'],
+  },
+
   // --- HABILIDAD VERBAL L1 ---
   { id: 'habver-l1-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Pájaro es a volar como pez es a...', options: [{ id: 'a', text: 'comer' }, { id: 'b', text: 'nadar' }, { id: 'c', text: 'respirar' }, { id: 'd', text: 'saltar' }], correctOptionId: 'b', explanation: 'Relación: animal y su acción principal de desplazamiento.', tags: ['analogias'] },
   { id: 'habver-l1-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Médico es a hospital como maestro es a...', options: [{ id: 'a', text: 'libro' }, { id: 'b', text: 'escuela' }, { id: 'c', text: 'alumno' }, { id: 'd', text: 'examen' }], correctOptionId: 'b', explanation: 'Relación: profesional y su lugar de trabajo.', tags: ['analogias'] },
