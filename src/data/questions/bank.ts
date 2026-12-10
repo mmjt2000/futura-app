@@ -79,6 +79,47 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'a', explanation: 'Primero aplicamos propiedad distributiva: 2x - 6 = 10. Sumamos 6: 2x = 16. Dividimos entre 2: x = 8. (También se puede dividir entre 2 primero: x - 3 = 5, entonces x = 8).',
     tags: ['ecuaciones', 'propiedad distributiva'],
   },
+    // --- MATEMÁTICAS L3 ---
+  {
+    id: 'mate-l3-q1', subjectId: 'matematicas', lessonId: 'mate-l3', difficulty: 'basico',
+    prompt: '¿Cuál es el área de un cuadrado cuyo lado mide 6 cm?',
+    options: [{ id: 'a', text: '12 cm²' }, { id: 'b', text: '24 cm²' }, { id: 'c', text: '36 cm²' }, { id: 'd', text: '6 cm²' }],
+    correctOptionId: 'c', explanation: 'Área del cuadrado = lado × lado = 6 × 6 = 36 cm².',
+    distractorsExplanation: { a: '12 es el perímetro (4 × 3), o el doble del lado.', b: '24 es el perímetro (4 × 6).', d: '6 es solo el valor del lado, no el área.' },
+    tags: ['geometria', 'area', 'cuadrado'],
+  },
+  {
+    id: 'mate-l3-q2', subjectId: 'matematicas', lessonId: 'mate-l3', difficulty: 'basico',
+    prompt: '¿Cuál es el perímetro de un rectángulo de 10 m de base y 4 m de altura?',
+    options: [{ id: 'a', text: '40 m' }, { id: 'b', text: '28 m' }, { id: 'c', text: '14 m' }, { id: 'd', text: '20 m' }],
+    correctOptionId: 'b', explanation: 'Perímetro = 2 × (base + altura) = 2 × (10 + 4) = 2 × 14 = 28 m.',
+    distractorsExplanation: { a: '40 es el área (10 × 4).', c: '14 es la suma de un lado y una altura, falta multiplicar por 2.', d: '20 es solo dos veces la base.' },
+    tags: ['geometria', 'perimetro', 'rectangulo'],
+  },
+  {
+    id: 'mate-l3-q3', subjectId: 'matematicas', lessonId: 'mate-l3', difficulty: 'intermedio',
+    prompt: 'Un triángulo tiene una base de 12 cm y una altura de 8 cm. ¿Cuál es su área?',
+    options: [{ id: 'a', text: '96 cm²' }, { id: 'b', text: '48 cm²' }, { id: 'c', text: '20 cm²' }, { id: 'd', text: '24 cm²' }],
+    correctOptionId: 'b', explanation: 'Área del triángulo = (base × altura) / 2 = (12 × 8) / 2 = 96 / 2 = 48 cm².',
+    distractorsExplanation: { a: '96 es el área del rectángulo, olvidaste dividir entre 2.', c: '20 es la suma de base y altura.', d: '24 es la mitad de 48, un error de cálculo.' },
+    tags: ['geometria', 'area', 'triangulo'],
+  },
+  {
+    id: 'mate-l3-q4', subjectId: 'matematicas', lessonId: 'mate-l3', difficulty: 'intermedio',
+    prompt: 'Si el radio de un círculo mide 5 cm, ¿cuál es su circunferencia (perímetro)? (Usa π = 3.14)',
+    options: [{ id: 'a', text: '15.7 cm' }, { id: 'b', text: '31.4 cm' }, { id: 'c', text: '78.5 cm' }, { id: 'd', text: '10 cm' }],
+    correctOptionId: 'b', explanation: 'Circunferencia = 2 × π × r = 2 × 3.14 × 5 = 31.4 cm.',
+    distractorsExplanation: { a: '15.7 es π × r (solo medio perímetro).', c: '78.5 es el área (π × r² = 3.14 × 25).', d: '10 es el diámetro.' },
+    tags: ['geometria', 'perimetro', 'circulo'],
+  },
+  {
+    id: 'mate-l3-q5', subjectId: 'matematicas', lessonId: 'mate-l3', difficulty: 'avanzado',
+    prompt: 'Un terreno rectangular mide 15 m de largo y 8 m de ancho. Se quiere poner una cerca alrededor y sembrar pasto en el interior. ¿Qué cantidad de cerca (perímetro) y qué cantidad de pasto (área) se necesitan?',
+    options: [{ id: 'a', text: 'Cerca: 46 m, Pasto: 120 m²' }, { id: 'b', text: 'Cerca: 120 m, Pasto: 46 m²' }, { id: 'c', text: 'Cerca: 23 m, Pasto: 120 m²' }, { id: 'd', text: 'Cerca: 46 m, Pasto: 60 m²' }],
+    correctOptionId: 'a', explanation: 'Perímetro (cerca) = 2 × (15 + 8) = 46 m. Área (pasto) = 15 × 8 = 120 m².',
+    distractorsExplanation: { b: 'Intercambiaste las fórmulas de perímetro y área.', c: '23 es la mitad del perímetro (olvidaste multiplicar por 2).', d: '60 es la mitad del área.' },
+    tags: ['geometria', 'area', 'perimetro', 'problema'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',

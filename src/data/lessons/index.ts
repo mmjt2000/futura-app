@@ -1,6 +1,7 @@
 import type { Lesson } from '../types';
 import { mateL1 } from './matematicas/l1-fracciones';
 import { mateL2 } from './matematicas/l2-ecuaciones';
+import { mateL3 } from './matematicas/l3-geometria';
 import { espL1 } from './espanol/l1-comprension';
 import { bioL1 } from './biologia/l1-celula';
 import { fisL1 } from './fisica/l1-mru';
@@ -12,7 +13,7 @@ import { geoL1 } from './geografia/l1-clima';
 import { civL1 } from './formacion-civica/l1-derechos';
 
 export const ALL_LESSONS: Lesson[] = [
-  mateL1, mateL2, espL1, bioL1, fisL1, // ... le reste
+  mateL1, mateL2, mateL3, espL1, bioL1, fisL1,
   habMatL1, habVerL1, quiL1, histL1, geoL1, civL1
 ];
 
