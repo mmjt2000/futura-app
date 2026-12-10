@@ -1222,6 +1222,43 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'hist-l1-q4', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'intermedio', prompt: '¿Cuál es un rasgo común de las culturas mesoamericanas?', options: [{ id: 'a', text: 'Uso del caballo' }, { id: 'b', text: 'Agricultura del maíz' }, { id: 'c', text: 'Escritura alfabética' }, { id: 'd', text: 'Religión monoteísta' }], correctOptionId: 'b', explanation: 'El maíz era la base alimenticia y cultural de Mesoamérica.', tags: ['mesoamerica'] },
   { id: 'hist-l1-q5', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'avanzado', prompt: '¿Qué significa que Mesoamérica fuera una "región cultural"?', options: [{ id: 'a', text: 'Que todos hablaban el mismo idioma.' }, { id: 'b', text: 'Que compartían rasgos culturales como el juego de pelota.' }, { id: 'c', text: 'Que estaban unidos bajo un solo imperio.' }, { id: 'd', text: 'Que no tenían diferencias entre sí.' }], correctOptionId: 'b', explanation: 'Compartían prácticas como el calendario, pirámides y el juego de pelota.', tags: ['mesoamerica'] },
 
+    // --- HISTORIA L2 ---
+  {
+    id: 'hist-l2-q1', subjectId: 'historia', lessonId: 'hist-l2', difficulty: 'basico',
+    prompt: '¿En qué año cayó Tenochtitlan, marcando el fin del Imperio Mexica?',
+    options: [{ id: 'a', text: '1492' }, { id: 'b', text: '1521' }, { id: 'c', text: '1810' }, { id: 'd', text: '1821' }],
+    correctOptionId: 'b', explanation: 'La caída de Tenochtitlan ocurrió en 1521, tras el sitio de la ciudad por los españoles y sus aliados indígenas.',
+    tags: ['conquista', 'fechas'],
+  },
+  {
+    id: 'hist-l2-q2', subjectId: 'historia', lessonId: 'hist-l2', difficulty: 'basico',
+    prompt: '¿Quién lideró la expedición española que conquistó el Imperio Mexica?',
+    options: [{ id: 'a', text: 'Cristóbal Colón' }, { id: 'b', text: 'Hernán Cortés' }, { id: 'c', text: 'Francisco Pizarro' }, { id: 'd', text: 'Miguel Hidalgo' }],
+    correctOptionId: 'b', explanation: 'Hernán Cortés lideró la expedición que conquistó el Imperio Mexica entre 1519 y 1521.',
+    tags: ['conquista', 'personajes'],
+  },
+  {
+    id: 'hist-l2-q3', subjectId: 'historia', lessonId: 'hist-l2', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes factores facilitó la conquista de México por los españoles?',
+    options: [{ id: 'a', text: 'La superioridad numérica de los españoles.' }, { id: 'b', text: 'Las alianzas con pueblos indígenas sometidos por los mexicas.' }, { id: 'c', text: 'El conocimiento del territorio por parte de los españoles.' }, { id: 'd', text: 'La paz con los mexicas.' }],
+    correctOptionId: 'b', explanation: 'Los españoles se aliaron con pueblos como los tlaxcaltecas, descontentos con el dominio mexica.',
+    tags: ['conquista', 'factores'],
+  },
+  {
+    id: 'hist-l2-q4', subjectId: 'historia', lessonId: 'hist-l2', difficulty: 'intermedio',
+    prompt: '¿Cómo se organizaba socialmente la Nueva España?',
+    options: [{ id: 'a', text: 'En clases sociales igualitarias.' }, { id: 'b', text: 'En un sistema de castas basado en el origen étnico.' }, { id: 'c', text: 'En tribus nómadas.' }, { id: 'd', text: 'En un sistema democrático.' }],
+    correctOptionId: 'b', explanation: 'La sociedad colonial se organizaba en un sistema de castas basado en el origen étnico, con los peninsulares en la cúspide.',
+    tags: ['colonia', 'sociedad'],
+  },
+  {
+    id: 'hist-l2-q5', subjectId: 'historia', lessonId: 'hist-l2', difficulty: 'avanzado',
+    prompt: '¿Qué recurso natural fue la principal fuente de riqueza de la Nueva España?',
+    options: [{ id: 'a', text: 'El petróleo' }, { id: 'b', text: 'La plata' }, { id: 'c', text: 'El oro' }, { id: 'd', text: 'El cacao' }],
+    correctOptionId: 'b', explanation: 'La minería de la plata fue la principal actividad económica de la Nueva España (ej. Zacatecas, San Luis Potosí).',
+    tags: ['colonia', 'economia'],
+  },
+
   // --- GEOGRAFÍA L1 ---
   { id: 'geo-l1-q1', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Cuál es el factor climático que depende de la distancia al ecuador?', options: [{ id: 'a', text: 'Altitud' }, { id: 'b', text: 'Latitud' }, { id: 'c', text: 'Cercanía al mar' }, { id: 'd', text: 'Corrientes marinas' }], correctOptionId: 'b', explanation: 'La latitud determina la inclinación de los rayos solares.', tags: ['clima'] },
   { id: 'geo-l1-q2', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Qué diferencia hay entre clima y tiempo atmosférico?', options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'El clima es a corto plazo y el tiempo a largo plazo.' }, { id: 'c', text: 'El tiempo es a corto plazo y el clima a largo plazo.' }, { id: 'd', text: 'El clima solo existe en la costa.' }], correctOptionId: 'c', explanation: 'El tiempo es el estado actual; el clima es el promedio histórico.', tags: ['clima'] },
