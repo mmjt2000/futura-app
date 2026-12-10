@@ -1259,6 +1259,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['colonia', 'economia'],
   },
 
+    // --- HISTORIA L3 ---
+  {
+    id: 'hist-l3-q1', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'basico',
+    prompt: '¿Quién inició la lucha de Independencia de México con el "Grito de Dolores" en 1810?',
+    options: [{ id: 'a', text: 'Vicente Guerrero' }, { id: 'b', text: 'Miguel Hidalgo' }, { id: 'c', text: 'José María Morelos' }, { id: 'd', text: 'Agustín de Iturbide' }],
+    correctOptionId: 'b', explanation: 'El cura Miguel Hidalgo dio el Grito de Dolores el 16 de septiembre de 1810, iniciando la lucha independentista.',
+    tags: ['independencia', 'personajes'],
+  },
+  {
+    id: 'hist-l3-q2', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'basico',
+    prompt: '¿En qué año se consumó la Independencia de México?',
+    options: [{ id: 'a', text: '1810' }, { id: 'b', text: '1821' }, { id: 'c', text: '1815' }, { id: 'd', text: '1521' }],
+    correctOptionId: 'b', explanation: 'La Independencia se consumó en 1821 con la entrada del Ejército Trigarante a la Ciudad de México.',
+    tags: ['independencia', 'fechas'],
+  },
+  {
+    id: 'hist-l3-q3', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'intermedio',
+    prompt: '¿Qué documento firmaron Vicente Guerrero y Agustín de Iturbide en 1821?',
+    options: [{ id: 'a', text: 'La Constitución de Apatzingán' }, { id: 'b', text: 'El Plan de Iguala' }, { id: 'c', text: 'El Acta de Independencia' }, { id: 'd', text: 'El Grito de Dolores' }],
+    correctOptionId: 'b', explanation: 'El Plan de Iguala (1821) declaró la independencia y las Tres Garantías: religión, independencia y unión.',
+    tags: ['independencia', 'documentos'],
+  },
+  {
+    id: 'hist-l3-q4', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'intermedio',
+    prompt: '¿Quién continuó la lucha de Independencia tras la muerte de Hidalgo?',
+    options: [{ id: 'a', text: 'Agustín de Iturbide' }, { id: 'b', text: 'José María Morelos' }, { id: 'c', text: 'Benito Juárez' }, { id: 'd', text: 'Porfirio Díaz' }],
+    correctOptionId: 'b', explanation: 'José María Morelos y Pavón continuó la lucha, convocó el Congreso de Chilpancingo y promulgó la Constitución de Apatzingán.',
+    tags: ['independencia', 'personajes'],
+  },
+  {
+    id: 'hist-l3-q5', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'avanzado',
+    prompt: '¿Cuál de los siguientes fue un factor externo que influyó en la Independencia de México?',
+    options: [{ id: 'a', text: 'El sistema de castas.' }, { id: 'b', text: 'La invasión de Napoleón a España en 1808.' }, { id: 'c', text: 'La riqueza de la plata.' }, { id: 'd', text: 'La evangelización.' }],
+    correctOptionId: 'b', explanation: 'La invasión napoleónica de 1808 creó un vacío de poder en España, lo que influyó en el movimiento independentista en América.',
+    tags: ['independencia', 'causas'],
+  },
+
   // --- GEOGRAFÍA L1 ---
   { id: 'geo-l1-q1', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Cuál es el factor climático que depende de la distancia al ecuador?', options: [{ id: 'a', text: 'Altitud' }, { id: 'b', text: 'Latitud' }, { id: 'c', text: 'Cercanía al mar' }, { id: 'd', text: 'Corrientes marinas' }], correctOptionId: 'b', explanation: 'La latitud determina la inclinación de los rayos solares.', tags: ['clima'] },
   { id: 'geo-l1-q2', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Qué diferencia hay entre clima y tiempo atmosférico?', options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'El clima es a corto plazo y el tiempo a largo plazo.' }, { id: 'c', text: 'El tiempo es a corto plazo y el clima a largo plazo.' }, { id: 'd', text: 'El clima solo existe en la costa.' }], correctOptionId: 'c', explanation: 'El tiempo es el estado actual; el clima es el promedio histórico.', tags: ['clima'] },

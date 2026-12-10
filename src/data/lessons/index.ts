@@ -35,6 +35,7 @@ import { quiL3 } from './quimica/l3-enlaces';
 import { quiL4 } from './quimica/l4-acidos';
 import { histL1 } from './historia/l1-prehispanico';
 import { histL2 } from './historia/l2-colonia';
+import { histL3 } from './historia/l3-independencia';
 import { geoL1 } from './geografia/l1-clima';
 import { civL1 } from './formacion-civica/l1-derechos';
 
@@ -46,7 +47,7 @@ export const ALL_LESSONS: Lesson[] = [
   bioL1, bioL2, bioL3, bioL4,
   fisL1, fisL2, fisL3, fisL4,
   quiL1, quiL2, quiL3, quiL4,
-  histL1, histL2, geoL1, civL1
+  histL1, histL2, histL3, geoL1, civL1
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
