@@ -1495,6 +1495,43 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'La participación ciudadana incluye exigir transparencia, involucrarse en organizaciones sociales y respetar las leyes.',
     tags: ['participacion', 'ciudadania'],
   },
+
+    // --- FORMACIÓN CÍVICA L3 ---
+  {
+    id: 'civ-l3-q1', subjectId: 'formacion-civica', lessonId: 'civ-l3', difficulty: 'basico',
+    prompt: '¿Qué valor implica tratar a los demás con dignidad y reconocer sus derechos?',
+    options: [{ id: 'a', text: 'Solidaridad' }, { id: 'b', text: 'Respeto' }, { id: 'c', text: 'Honestidad' }, { id: 'd', text: 'Tolerancia' }],
+    correctOptionId: 'b', explanation: 'El respeto es reconocer y valorar los derechos y opiniones de los demás.',
+    tags: ['valores', 'respeto'],
+  },
+  {
+    id: 'civ-l3-q2', subjectId: 'formacion-civica', lessonId: 'civ-l3', difficulty: 'basico',
+    prompt: '¿Qué valor se demuestra al ayudar a alguien sin esperar nada a cambio?',
+    options: [{ id: 'a', text: 'Justicia' }, { id: 'b', text: 'Solidaridad' }, { id: 'c', text: 'Responsabilidad' }, { id: 'd', text: 'Tolerancia' }],
+    correctOptionId: 'b', explanation: 'La solidaridad es ayudar a los demás sin esperar recompensa.',
+    tags: ['valores', 'solidaridad'],
+  },
+  {
+    id: 'civ-l3-q3', subjectId: 'formacion-civica', lessonId: 'civ-l3', difficulty: 'intermedio',
+    prompt: 'Un estudiante ve que un compañero hace trampa en un examen. ¿Qué valor le exige denunciarlo?',
+    options: [{ id: 'a', text: 'Solidaridad' }, { id: 'b', text: 'Honestidad y justicia' }, { id: 'c', text: 'Tolerancia' }, { id: 'd', text: 'Respeto' }],
+    correctOptionId: 'b', explanation: 'La honestidad y la justicia exigen rechazar las trampas y actuar con transparencia.',
+    tags: ['valores', 'honestidad'],
+  },
+  {
+    id: 'civ-l3-q4', subjectId: 'formacion-civica', lessonId: 'civ-l3', difficulty: 'intermedio',
+    prompt: '¿Qué es la ética ciudadana?',
+    options: [{ id: 'a', text: 'La aplicación de valores en la vida pública.' }, { id: 'b', text: 'Una ley que prohíbe ayudar a otros.' }, { id: 'c', text: 'Un conjunto de normas de tránsito.' }, { id: 'd', text: 'Una moda pasajera.' }],
+    correctOptionId: 'a', explanation: 'La ética ciudadana es la aplicación de valores como la justicia y la responsabilidad en la vida pública.',
+    tags: ['etica', 'ciudadania'],
+  },
+  {
+    id: 'civ-l3-q5', subjectId: 'formacion-civica', lessonId: 'civ-l3', difficulty: 'avanzado',
+    prompt: 'Si presencias un acto de corrupción en tu escuela, ¿cuál sería una acción ética?',
+    options: [{ id: 'a', text: 'Ignorarlo para no tener problemas.' }, { id: 'b', text: 'Denunciarlo a las autoridades correspondientes.' }, { id: 'c', text: 'Participar en el acto de corrupción.' }, { id: 'd', text: 'Burlarte de los implicados.' }],
+    correctOptionId: 'b', explanation: 'La ética ciudadana exige denunciar la corrupción y promover la transparencia.',
+    tags: ['etica', 'corrupcion'],
+  },
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {

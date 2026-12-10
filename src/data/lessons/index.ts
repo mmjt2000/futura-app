@@ -43,6 +43,7 @@ import { geoL3 } from './geografia/l3-poblacion';
 import { geoL4 } from './geografia/l4-recursos';
 import { civL1 } from './formacion-civica/l1-derechos';
 import { civL2 } from './formacion-civica/l2-democracia';
+import { civL3 } from './formacion-civica/l3-valores';
 
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6,
@@ -53,7 +54,8 @@ export const ALL_LESSONS: Lesson[] = [
   fisL1, fisL2, fisL3, fisL4,
   quiL1, quiL2, quiL3, quiL4,
   histL1, histL2, histL3, histL4,
-  geoL1, geoL2, geoL3, geoL4, civL1, civL2
+  geoL1, geoL2, geoL3, geoL4,
+  civL1, civL2, civL3
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
