@@ -580,6 +580,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['ecologia', 'cadena alimenticia'],
   },
 
+    // --- BIOLOGÍA L4 ---
+  {
+    id: 'bio-l4-q1', subjectId: 'biologia', lessonId: 'bio-l4', difficulty: 'basico',
+    prompt: '¿Cuál es la función principal del sistema respiratorio?',
+    options: [{ id: 'a', text: 'Transportar nutrientes.' }, { id: 'b', text: 'Intercambiar oxígeno y dióxido de carbono.' }, { id: 'c', text: 'Digerir los alimentos.' }, { id: 'd', text: 'Producir hormonas.' }],
+    correctOptionId: 'b', explanation: 'El sistema respiratorio se encarga del intercambio gaseoso: toma oxígeno y elimina dióxido de carbono.',
+    tags: ['cuerpo humano', 'sistema respiratorio'],
+  },
+  {
+    id: 'bio-l4-q2', subjectId: 'biologia', lessonId: 'bio-l4', difficulty: 'basico',
+    prompt: '¿Qué órgano bombea la sangre a todo el cuerpo?',
+    options: [{ id: 'a', text: 'El hígado' }, { id: 'b', text: 'Los pulmones' }, { id: 'c', text: 'El corazón' }, { id: 'd', text: 'El estómago' }],
+    correctOptionId: 'c', explanation: 'El corazón es el órgano principal del sistema circulatorio y bombea la sangre.',
+    tags: ['cuerpo humano', 'sistema circulatorio'],
+  },
+  {
+    id: 'bio-l4-q3', subjectId: 'biologia', lessonId: 'bio-l4', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes nutrientes es la principal fuente de energía rápida para el cuerpo?',
+    options: [{ id: 'a', text: 'Proteínas' }, { id: 'b', text: 'Carbohidratos' }, { id: 'c', text: 'Vitaminas' }, { id: 'd', text: 'Minerales' }],
+    correctOptionId: 'b', explanation: 'Los carbohidratos (azúcares y almidones) son la principal fuente de energía inmediata.',
+    tags: ['nutricion', 'carbohidratos'],
+  },
+  {
+    id: 'bio-l4-q4', subjectId: 'biologia', lessonId: 'bio-l4', difficulty: 'intermedio',
+    prompt: '¿Qué sistema se encarga de absorber los nutrientes de los alimentos?',
+    options: [{ id: 'a', text: 'Sistema respiratorio' }, { id: 'b', text: 'Sistema digestivo' }, { id: 'c', text: 'Sistema circulatorio' }, { id: 'd', text: 'Sistema nervioso' }],
+    correctOptionId: 'b', explanation: 'El sistema digestivo descompone los alimentos y absorbe los nutrientes en el intestino delgado.',
+    tags: ['cuerpo humano', 'sistema digestivo'],
+  },
+  {
+    id: 'bio-l4-q5', subjectId: 'biologia', lessonId: 'bio-l4', difficulty: 'avanzado',
+    prompt: 'Una persona tiene una dieta rica en grasas saturadas y azúcares, y no hace ejercicio. ¿Qué enfermedad es más probable que desarrolle?',
+    options: [{ id: 'a', text: 'Anemia' }, { id: 'b', text: 'Obesidad y diabetes tipo 2' }, { id: 'c', text: 'Escorbuto' }, { id: 'd', text: 'Raquitismo' }],
+    correctOptionId: 'b', explanation: 'El exceso de grasas y azúcares, junto con la falta de ejercicio, aumenta el riesgo de obesidad y diabetes tipo 2.',
+    tags: ['salud', 'nutricion'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
