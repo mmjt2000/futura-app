@@ -356,6 +356,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['proposito', 'persuasion'],
   },
 
+    // --- ESPAÑOL L4 ---
+  {
+    id: 'esp-l4-q1', subjectId: 'espanol', lessonId: 'esp-l4', difficulty: 'basico',
+    prompt: '¿Qué es la tesis en un texto argumentativo?',
+    options: [{ id: 'a', text: 'La conclusión final.' }, { id: 'b', text: 'La idea central que se defiende.' }, { id: 'c', text: 'Un ejemplo del texto.' }, { id: 'd', text: 'El título del texto.' }],
+    correctOptionId: 'b', explanation: 'La tesis es la postura u opinión que el autor quiere defender.',
+    tags: ['argumentacion', 'tesis'],
+  },
+  {
+    id: 'esp-l4-q2', subjectId: 'espanol', lessonId: 'esp-l4', difficulty: 'basico',
+    prompt: '¿Cuál de los siguientes es un argumento de autoridad?',
+    options: [{ id: 'a', text: 'Mi vecino dice que...' }, { id: 'b', text: 'Un estudio de la UNAM afirma que...' }, { id: 'c', text: 'Yo creo que...' }, { id: 'd', text: 'Todo el mundo piensa que...' }],
+    correctOptionId: 'b', explanation: 'Un argumento de autoridad se apoya en una institución o experto reconocido, como la UNAM.',
+    tags: ['argumentacion', 'autoridad'],
+  },
+  {
+    id: 'esp-l4-q3', subjectId: 'espanol', lessonId: 'esp-l4', difficulty: 'intermedio',
+    prompt: 'Texto: "Las redes sociales pueden ser adictivas. Los expertos comparan su uso con el de sustancias que generan dependencia. Por lo tanto, es importante educar a los jóvenes sobre su uso responsable." ¿Cuál es el argumento principal?',
+    options: [{ id: 'a', text: 'Las redes sociales son divertidas.' }, { id: 'b', text: 'Los expertos comparan su uso con sustancias adictivas.' }, { id: 'c', text: 'Los jóvenes deben usar redes sociales.' }, { id: 'd', text: 'Las redes sociales son inútiles.' }],
+    correctOptionId: 'b', explanation: 'El argumento de autoridad (expertos) es el que sostiene la tesis sobre la adicción.',
+    tags: ['argumentacion', 'argumento'],
+  },
+  {
+    id: 'esp-l4-q4', subjectId: 'espanol', lessonId: 'esp-l4', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes textos es argumentativo?',
+    options: [{ id: 'a', text: 'Una noticia sobre el clima.' }, { id: 'b', text: 'Un artículo que opina sobre la educación y da razones.' }, { id: 'c', text: 'Un cuento de hadas.' }, { id: 'd', text: 'Una receta de cocina.' }],
+    correctOptionId: 'b', explanation: 'El artículo de opinión con razones es argumentativo. Los demás son informativos, narrativos o instructivos.',
+    tags: ['tipos de texto', 'argumentativo'],
+  },
+  {
+    id: 'esp-l4-q5', subjectId: 'espanol', lessonId: 'esp-l4', difficulty: 'avanzado',
+    prompt: 'Texto: "El deporte no solo mejora la salud física, sino también la mental. Estudios demuestran que reduce el estrés y la ansiedad. Por ello, debería ser obligatorio en todas las escuelas." ¿Cuál es la conclusión?',
+    options: [{ id: 'a', text: 'El deporte mejora la salud física.' }, { id: 'b', text: 'El deporte reduce el estrés.' }, { id: 'c', text: 'El deporte debería ser obligatorio en las escuelas.' }, { id: 'd', text: 'Los estudios demuestran beneficios.' }],
+    correctOptionId: 'c', explanation: 'La conclusión es la propuesta o cierre del texto, que en este caso es la obligatoriedad del deporte.',
+    tags: ['argumentacion', 'conclusion'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
