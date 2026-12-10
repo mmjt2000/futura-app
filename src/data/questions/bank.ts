@@ -1296,6 +1296,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['independencia', 'causas'],
   },
 
+    // --- HISTORIA L4 ---
+  {
+    id: 'hist-l4-q1', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'basico',
+    prompt: '¿En qué año se promulgó la Constitución que rige actualmente a México?',
+    options: [{ id: 'a', text: '1810' }, { id: 'b', text: '1917' }, { id: 'c', text: '1821' }, { id: 'd', text: '2000' }],
+    correctOptionId: 'b', explanation: 'La Constitución Política de los Estados Unidos Mexicanos fue promulgada en 1917, durante la Revolución.',
+    tags: ['mexico moderno', 'constitucion'],
+  },
+  {
+    id: 'hist-l4-q2', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'basico',
+    prompt: '¿Quién fue el presidente que expropió el petróleo en 1938?',
+    options: [{ id: 'a', text: 'Porfirio Díaz' }, { id: 'b', text: 'Lázaro Cárdenas' }, { id: 'c', text: 'Benito Juárez' }, { id: 'd', text: 'Francisco I. Madero' }],
+    correctOptionId: 'b', explanation: 'El presidente Lázaro Cárdenas nacionalizó la industria petrolera en 1938.',
+    tags: ['mexico moderno', 'expropiacion'],
+  },
+  {
+    id: 'hist-l4-q3', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'intermedio',
+    prompt: '¿Qué partido político gobernó México durante más de 70 años en el siglo XX?',
+    options: [{ id: 'a', text: 'PAN' }, { id: 'b', text: 'PRI' }, { id: 'c', text: 'PRD' }, { id: 'd', text: 'Morena' }],
+    correctOptionId: 'b', explanation: 'El Partido Revolucionario Institucional (PRI) gobernó México desde 1929 hasta el año 2000.',
+    tags: ['mexico moderno', 'politica'],
+  },
+  {
+    id: 'hist-l4-q4', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'intermedio',
+    prompt: '¿Qué movimiento revolucionario exigía "Tierra y Libertad"?',
+    options: [{ id: 'a', text: 'El movimiento zapatista' }, { id: 'b', text: 'El movimiento porfirista' }, { id: 'c', text: 'La Revolución Francesa' }, { id: 'd', text: 'La Independencia de México' }],
+    correctOptionId: 'a', explanation: 'Emiliano Zapata lideró el movimiento agrarista que exigía "Tierra y Libertad" durante la Revolución Mexicana.',
+    tags: ['mexico moderno', 'revolucion'],
+  },
+  {
+    id: 'hist-l4-q5', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'avanzado',
+    prompt: '¿Qué evento marcó la alternancia política en México en el año 2000?',
+    options: [{ id: 'a', text: 'La victoria del PAN en la presidencia.' }, { id: 'b', text: 'La creación del PRI.' }, { id: 'c', text: 'La expropiación petrolera.' }, { id: 'd', text: 'La Revolución Mexicana.' }],
+    correctOptionId: 'a', explanation: 'En el año 2000, el Partido Acción Nacional (PAN) ganó la presidencia, terminando con la hegemonía del PRI.',
+    tags: ['mexico moderno', 'alternancia'],
+  },
+
   // --- GEOGRAFÍA L1 ---
   { id: 'geo-l1-q1', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Cuál es el factor climático que depende de la distancia al ecuador?', options: [{ id: 'a', text: 'Altitud' }, { id: 'b', text: 'Latitud' }, { id: 'c', text: 'Cercanía al mar' }, { id: 'd', text: 'Corrientes marinas' }], correctOptionId: 'b', explanation: 'La latitud determina la inclinación de los rayos solares.', tags: ['clima'] },
   { id: 'geo-l1-q2', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Qué diferencia hay entre clima y tiempo atmosférico?', options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'El clima es a corto plazo y el tiempo a largo plazo.' }, { id: 'c', text: 'El tiempo es a corto plazo y el clima a largo plazo.' }, { id: 'd', text: 'El clima solo existe en la costa.' }], correctOptionId: 'c', explanation: 'El tiempo es el estado actual; el clima es el promedio histórico.', tags: ['clima'] },
