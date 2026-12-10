@@ -1377,6 +1377,44 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['tectonica', 'transformante'],
   },
 
+    // --- GEOGRAFÍA L3 ---
+  {
+    id: 'geo-l3-q1', subjectId: 'geografia', lessonId: 'geo-l3', difficulty: 'basico',
+    prompt: '¿Qué es la densidad de población?',
+    options: [{ id: 'a', text: 'El número total de habitantes de un país.' }, { id: 'b', text: 'El número de habitantes por unidad de superficie (km²).' }, { id: 'c', text: 'La cantidad de nacimientos por año.' }, { id: 'd', text: 'El número de personas que emigran.' }],
+    correctOptionId: 'b', explanation: 'La densidad de población es el número de habitantes por km².',
+    tags: ['poblacion', 'densidad'],
+  },
+  {
+    id: 'geo-l3-q2', subjectId: 'geografia', lessonId: 'geo-l3', difficulty: 'basico',
+    prompt: '¿Cómo se llama el desplazamiento de personas que salen de un lugar para ir a otro?',
+    options: [{ id: 'a', text: 'Inmigración' }, { id: 'b', text: 'Emigración' }, { id: 'c', text: 'Natalidad' }, { id: 'd', text: 'Densidad' }],
+    correctOptionId: 'b', explanation: 'La emigración es la salida de personas de un lugar para establecerse en otro.',
+    tags: ['migracion', 'emigracion'],
+  },
+  {
+    id: 'geo-l3-q3', subjectId: 'geografia', lessonId: 'geo-l3', difficulty: 'intermedio',
+    prompt: 'Una ciudad tiene 1,000,000 de habitantes y una superficie de 500 km². ¿Cuál es su densidad de población?',
+    options: [{ id: 'a', text: '2,000 hab/km²' }, { id: 'b', text: '500 hab/km²' }, { id: 'c', text: '1,000 hab/km²' }, { id: 'd', text: '5,000 hab/km²' }],
+    correctOptionId: 'a', explanation: 'Densidad = 1,000,000 / 500 = 2,000 hab/km².',
+    distractorsExplanation: { b: '500 es la superficie.', c: '1,000 es un error de cálculo.', d: '5,000 es un error de cálculo.' },
+    tags: ['poblacion', 'densidad'],
+  },
+  {
+    id: 'geo-l3-q4', subjectId: 'geografia', lessonId: 'geo-l3', difficulty: 'intermedio',
+    prompt: '¿Cuál es una causa común de la migración?',
+    options: [{ id: 'a', text: 'La búsqueda de mejores condiciones económicas.' }, { id: 'b', text: 'La falta de transporte público.' }, { id: 'c', text: 'El exceso de población en el campo.' }, { id: 'd', text: 'La abundancia de recursos naturales.' }],
+    correctOptionId: 'a', explanation: 'La búsqueda de empleo y mejores condiciones de vida es una de las principales causas de migración.',
+    tags: ['migracion', 'causas'],
+  },
+  {
+    id: 'geo-l3-q5', subjectId: 'geografia', lessonId: 'geo-l3', difficulty: 'avanzado',
+    prompt: '¿Qué tipo de migración ocurre cuando una persona se muda del campo a la ciudad dentro del mismo país?',
+    options: [{ id: 'a', text: 'Migración externa' }, { id: 'b', text: 'Migración interna' }, { id: 'c', text: 'Emigración internacional' }, { id: 'd', text: 'Inmigración' }],
+    correctOptionId: 'b', explanation: 'La migración interna es el desplazamiento dentro del mismo país (por ejemplo, del campo a la ciudad).',
+    tags: ['migracion', 'interna'],
+  },
+
   // --- FORMACIÓN CÍVICA L1 ---
   { id: 'civ-l1-q1', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué es un derecho humano?', options: [{ id: 'a', text: 'Una regla de tránsito.' }, { id: 'b', text: 'Una garantía inherente a todas las personas.' }, { id: 'c', text: 'Un premio por buen comportamiento.' }, { id: 'd', text: 'Una ley que solo aplica a adultos.' }], correctOptionId: 'b', explanation: 'Los derechos humanos son universales e inalienables.', tags: ['derechos'] },
   { id: 'civ-l1-q2', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué derecho se ejerce al asistir a la escuela?', options: [{ id: 'a', text: 'Derecho a la salud.' }, { id: 'b', text: 'Derecho a la educación.' }, { id: 'c', text: 'Derecho al trabajo.' }, { id: 'd', text: 'Derecho a la vivienda.' }], correctOptionId: 'b', explanation: 'La educación es un derecho fundamental.', tags: ['derechos'] },
