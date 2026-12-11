@@ -3,7 +3,21 @@ import { Link } from 'react-router-dom';
 import { ALL_QUESTIONS } from '../../data/questions/bank';
 import { useProgress } from '../../store/progressStore';
 import { Button } from '../../design/components/Button';
-import type { Question } from '../../data/types';
+import type { Question, SubjectId } from '../../data/types';
+
+// Répartition officielle ECOEMS 2026
+const DISTRIBUTION: { subjectId: SubjectId, count: number }[] = [
+  { subjectId: 'habilidad-verbal', count: 16 },
+  { subjectId: 'habilidad-matematica', count: 16 },
+  { subjectId: 'espanol', count: 12 },
+  { subjectId: 'matematicas', count: 12 },
+  { subjectId: 'biologia', count: 12 },
+  { subjectId: 'fisica', count: 12 },
+  { subjectId: 'quimica', count: 12 },
+  { subjectId: 'historia', count: 12 },
+  { subjectId: 'geografia', count: 12 },
+  { subjectId: 'formacion-civica', count: 12 },
+];
 
 export function SimulacroPage() {
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -13,13 +27,23 @@ export function SimulacroPage() {
   const [submitted, setSubmitted] = useState(false);
   const registerErrors = useProgress((s) => s.registerErrors);
 
-  const config = { questionCount: 128, durationSeconds: 3 * 60 * 60 };
+  const config = { durationSeconds: 3 * 60 * 60 };
   
-  // Utilisation de useMemo pour ne mélanger qu'une seule fois par examen
+  // Sélectionne les questions en respectant la répartition
   const questions = useMemo(() => {
-    const shuffled = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, config.questionCount);
-  }, [startedAt]); // Se recalcule quand on clique sur "Nuevo simulacro"
+    if (!startedAt) return [];
+    
+    const selected: Question[] = [];
+    
+    DISTRIBUTION.forEach(({ subjectId, count }) => {
+      const pool = ALL_QUESTIONS.filter(q => q.subjectId === subjectId);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      selected.push(...shuffled.slice(0, count));
+    });
+    
+    // Mélange final
+    return selected.sort(() => Math.random() - 0.5);
+  }, [startedAt]);
 
   useEffect(() => {
     if (!startedAt) return;
@@ -62,24 +86,23 @@ export function SimulacroPage() {
         <div className="text-center mt-6">
           <div className="text-5xl mb-4">📝</div>
           <h1 className="text-3xl font-bold text-ink-900">Simulacro ECOEMS</h1>
-          <p className="text-sm text-ink-500 mt-2">Pon a prueba tus conocimientos</p>
+          <p className="text-sm text-ink-500 mt-2">Examen cronometrado con la estructura oficial</p>
         </div>
         
         <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
-          <ul className="text-sm text-ink-700 space-y-3">
-            <li className="flex items-center gap-3">
-              <span className="bg-emerald-100 text-emerald-800 p-2 rounded-full font-bold w-8 h-8 flex items-center justify-center">1</span>
-              <span><strong>{config.questionCount}</strong> preguntas de todas las materias.</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="bg-emerald-100 text-emerald-800 p-2 rounded-full font-bold w-8 h-8 flex items-center justify-center">2</span>
-              <span><strong>{config.durationSeconds / 3600} horas</strong> de tiempo límite.</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="bg-emerald-100 text-emerald-800 p-2 rounded-full font-bold w-8 h-8 flex items-center justify-center">3</span>
-              <span>Puedes cambiar tus respuestas antes de terminar.</span>
-            </li>
-          </ul>
+          <div className="space-y-2 text-sm text-ink-700">
+            <p className="font-bold text-ink-900 mb-2">Distribución de preguntas:</p>
+            {DISTRIBUTION.map(d => (
+              <div key={d.subjectId} className="flex justify-between">
+                <span className="capitalize">{d.subjectId.replace('-', ' ')}</span>
+                <span className="font-bold">{d.count}</span>
+              </div>
+            ))}
+            <div className="border-t border-slate-200 pt-2 flex justify-between font-bold">
+              <span>Total</span>
+              <span>128</span>
+            </div>
+          </div>
           <div className="bg-amber-50 text-amber-800 text-xs p-4 rounded-xl border border-amber-200">
             ⚠️ Este es un ejercicio de práctica. No reproduce el formato oficial ECOEMS 2027.
           </div>
