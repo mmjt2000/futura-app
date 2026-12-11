@@ -22,11 +22,18 @@ export function Dashboard() {
 
   return (
     <div className="p-4 space-y-6 pb-6">
-      <header className="pt-2">
-        <p className="text-emerald-700 text-sm font-medium">Hola,</p>
-        <h1 className="text-3xl font-bold text-ink-900">{studentName} ✨</h1>
-        <p className="text-ink-500 text-sm mt-1">Mi objetivo: ingresar a la UNAM.</p>
-      </header>
+      <header className="pt-2 flex items-center gap-4">
+  <img 
+    src="/maryse.jpg" 
+    alt="Maryse" 
+    className="w-16 h-16 rounded-full object-cover border-4 border-emerald-100 shadow-sm"
+  />
+  <div>
+    <p className="text-emerald-700 text-sm font-medium">Hola,</p>
+    <h1 className="text-3xl font-bold text-ink-900">{studentName} ✨</h1>
+    <p className="text-ink-500 text-sm mt-1">Mi objetivo: ingresar a la UNAM.</p>
+  </div>
+</header>
 
       {/* BOUTON POUR AFFICHER LE GUIDE */}
       <button 
