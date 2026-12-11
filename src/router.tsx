@@ -8,6 +8,8 @@ import { LabsPage } from './features/labs/LabsPage';
 import { MathLab } from './features/labs/MathLab';
 import { PhysicsLab } from './features/labs/PhysicsLab';
 import { ChemLab } from './features/labs/ChemLab';
+import { BioLab } from './features/labs/BioLab';
+import { PhysLab } from './features/labs/PhysLab';
 
 function BottomNav() {
   const { pathname } = useLocation();
@@ -57,6 +59,8 @@ export function AppRouter() {
           <Route path="/labs/math" element={<MathLab />} /> {/* NOUVEAU */}
           <Route path="/labs/physics" element={<PhysicsLab />} /> {/* NOUVEAU */}
           <Route path="/labs/chem" element={<ChemLab />} /> {/* NOUVEAU */}
+          <Route path="/labs/bio" element={<BioLab />} />
+          <Route path="/labs/phys2" element={<PhysLab />} />
           <Route path="/simulacro" element={<SimulacroPage />} />
           <Route path="/progreso" element={<ProgressPage />} />
         </Routes>

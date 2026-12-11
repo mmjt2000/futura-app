@@ -4,7 +4,9 @@ export function LabsPage() {
   const labs = [
     { id: 'math', title: 'Plano Cartesiano', desc: 'Visualiza funciones y gráficas.', icon: '📐', color: 'bg-blue-100 text-blue-600' },
     { id: 'physics', title: 'Caída Libre', desc: 'Experimentos con gravedad.', icon: '🍎', color: 'bg-emerald-100 text-emerald-600' },
-    { id: 'chem', title: 'Tabla Periódica', desc: 'Explora los átomos y sus reacciones.', icon: '⚛️', color: 'bg-purple-100 text-purple-600' }, // NOUVEAU
+    { id: 'chem', title: 'Familias de Elementos', desc: 'Explora los átomos y sus tendencias.', icon: '⚛️', color: 'bg-purple-100 text-purple-600' },
+    { id: 'bio', title: 'Cuadro de Punnett', desc: 'Cruza genes y observa proporciones.', icon: '🧬', color: 'bg-pink-100 text-pink-600' },
+    { id: 'phys2', title: 'Plano Inclinado', desc: 'Fuerzas y aceleración en una rampa.', icon: '📉', color: 'bg-orange-100 text-orange-600' },
   ];
 
   return (
