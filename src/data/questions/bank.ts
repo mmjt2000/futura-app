@@ -2010,6 +2010,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['desarrollo sustentable', 'acciones'],
   },
 
+    // --- GEOGRAFÍA L5 ---
+  {
+    id: 'geo-l5-q1', subjectId: 'geografia', lessonId: 'geo-l5', difficulty: 'basico',
+    prompt: '¿Cuántos husos horarios hay en la Tierra?',
+    options: [{ id: 'a', text: '12' }, { id: 'b', text: '24' }, { id: 'c', text: '36' }, { id: 'd', text: '48' }],
+    correctOptionId: 'b', explanation: 'La Tierra se divide en 24 husos horarios, uno por cada hora del día.',
+    tags: ['husos horarios'],
+  },
+  {
+    id: 'geo-l5-q2', subjectId: 'geografia', lessonId: 'geo-l5', difficulty: 'basico',
+    prompt: '¿Cuál es el meridiano de referencia para los husos horarios?',
+    options: [{ id: 'a', text: 'El ecuador' }, { id: 'b', text: 'El Trópico de Cáncer' }, { id: 'c', text: 'El meridiano de Greenwich' }, { id: 'd', text: 'El meridiano de París' }],
+    correctOptionId: 'c', explanation: 'El meridiano de Greenwich (0° de longitud) es la referencia para calcular los husos horarios.',
+    tags: ['husos horarios', 'greenwich'],
+  },
+  {
+    id: 'geo-l5-q3', subjectId: 'geografia', lessonId: 'geo-l5', difficulty: 'intermedio',
+    prompt: 'Si en México (UTC-6) son las 12:00, ¿qué hora es en España (UTC+1)?',
+    options: [{ id: 'a', text: '5:00' }, { id: 'b', text: '18:00' }, { id: 'c', text: '19:00' }, { id: 'd', text: '7:00' }],
+    correctOptionId: 'c', explanation: 'Diferencia: 1 - (-6) = 7 horas. Como España está al este, se suma: 12 + 7 = 19:00.',
+    tags: ['husos horarios', 'calculo'],
+  },
+  {
+    id: 'geo-l5-q4', subjectId: 'geografia', lessonId: 'geo-l5', difficulty: 'intermedio',
+    prompt: 'Si en Tokio (UTC+9) son las 20:00, ¿qué hora es en México (UTC-6)?',
+    options: [{ id: 'a', text: '5:00 del mismo día' }, { id: 'b', text: '5:00 del día siguiente' }, { id: 'c', text: '11:00' }, { id: 'd', text: '23:00' }],
+    correctOptionId: 'a', explanation: 'Diferencia: -6 - 9 = -15 horas. 20:00 - 15 = 5:00. Como México está al oeste, es el mismo día.',
+    tags: ['husos horarios', 'calculo'],
+  },
+  {
+    id: 'geo-l5-q5', subjectId: 'geografia', lessonId: 'geo-l5', difficulty: 'avanzado',
+    prompt: 'Si en Greenwich (UTC+0) son las 15:00, ¿qué hora es en una ciudad en UTC-3?',
+    options: [{ id: 'a', text: '12:00' }, { id: 'b', text: '18:00' }, { id: 'c', text: '15:00' }, { id: 'd', text: '9:00' }],
+    correctOptionId: 'a', explanation: 'Diferencia: -3 - 0 = -3 horas. 15:00 - 3 = 12:00. La ciudad está al oeste, por lo que tiene 3 horas menos.',
+    tags: ['husos horarios', 'calculo'],
+  },
+
   // --- FORMACIÓN CÍVICA L1 ---
   { id: 'civ-l1-q1', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué es un derecho humano?', options: [{ id: 'a', text: 'Una regla de tránsito.' }, { id: 'b', text: 'Una garantía inherente a todas las personas.' }, { id: 'c', text: 'Un premio por buen comportamiento.' }, { id: 'd', text: 'Una ley que solo aplica a adultos.' }], correctOptionId: 'b', explanation: 'Los derechos humanos son universales e inalienables.', tags: ['derechos'] },
   { id: 'civ-l1-q2', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué derecho se ejerce al asistir a la escuela?', options: [{ id: 'a', text: 'Derecho a la salud.' }, { id: 'b', text: 'Derecho a la educación.' }, { id: 'c', text: 'Derecho al trabajo.' }, { id: 'd', text: 'Derecho a la vivienda.' }], correctOptionId: 'b', explanation: 'La educación es un derecho fundamental.', tags: ['derechos'] },

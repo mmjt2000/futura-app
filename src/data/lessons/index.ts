@@ -56,6 +56,7 @@ import { geoL1 } from './geografia/l1-clima';
 import { geoL2 } from './geografia/l2-relieve';
 import { geoL3 } from './geografia/l3-poblacion';
 import { geoL4 } from './geografia/l4-recursos';
+import { geoL5 } from './geografia/l5-husos-horarios';
 import { civL1 } from './formacion-civica/l1-derechos';
 import { civL2 } from './formacion-civica/l2-democracia';
 import { civL3 } from './formacion-civica/l3-valores';
@@ -70,7 +71,7 @@ export const ALL_LESSONS: Lesson[] = [
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9,
   quiL1, quiL2, quiL3, quiL4, quiL5, quiL6,
   histL1, histL2, histL3, histL4, histL5, histL6, histL7,
-  geoL1, geoL2, geoL3, geoL4,
+  geoL1, geoL2, geoL3, geoL4, geoL5,
   civL1, civL2, civL3, civL4
 ];
 
