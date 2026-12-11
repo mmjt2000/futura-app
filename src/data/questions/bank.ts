@@ -878,6 +878,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['fotosintesis', 'respiracion', 'relacion'],
   },
 
+    // --- BIOLOGÍA L7 ---
+  {
+    id: 'bio-l7-q1', subjectId: 'biologia', lessonId: 'bio-l7', difficulty: 'basico',
+    prompt: '¿Qué tipo de división celular produce células idénticas a la madre?',
+    options: [{ id: 'a', text: 'Meiosis' }, { id: 'b', text: 'Mitosis' }, { id: 'c', text: 'Fisión binaria' }, { id: 'd', text: 'Gemación' }],
+    correctOptionId: 'b', explanation: 'La mitosis produce 2 células hijas idénticas a la célula madre.',
+    tags: ['mitosis', 'division celular'],
+  },
+  {
+    id: 'bio-l7-q2', subjectId: 'biologia', lessonId: 'bio-l7', difficulty: 'basico',
+    prompt: '¿Cuántas células hijas se producen en la meiosis?',
+    options: [{ id: 'a', text: '1' }, { id: 'b', text: '2' }, { id: 'c', text: '4' }, { id: 'd', text: '8' }],
+    correctOptionId: 'c', explanation: 'La meiosis produce 4 células hijas haploides.',
+    tags: ['meiosis', 'division celular'],
+  },
+  {
+    id: 'bio-l7-q3', subjectId: 'biologia', lessonId: 'bio-l7', difficulty: 'intermedio',
+    prompt: '¿Cuál es la función principal de la meiosis?',
+    options: [{ id: 'a', text: 'El crecimiento del cuerpo.' }, { id: 'b', text: 'La reparación de tejidos.' }, { id: 'c', text: 'La producción de gametos y la variabilidad genética.' }, { id: 'd', text: 'La duplicación de células somáticas.' }],
+    correctOptionId: 'c', explanation: 'La meiosis produce gametos (óvulos y espermatozoides) y genera variabilidad genética.',
+    tags: ['meiosis', 'funcion'],
+  },
+  {
+    id: 'bio-l7-q4', subjectId: 'biologia', lessonId: 'bio-l7', difficulty: 'intermedio',
+    prompt: '¿En qué tipo de células ocurre la mitosis?',
+    options: [{ id: 'a', text: 'Solo en células germinales.' }, { id: 'b', text: 'En células somáticas (todas las del cuerpo excepto las reproductoras).' }, { id: 'c', text: 'Solo en células del hígado.' }, { id: 'd', text: 'Solo en células sexuales.' }],
+    correctOptionId: 'b', explanation: 'La mitosis ocurre en las células somáticas para el crecimiento y la reparación de tejidos.',
+    tags: ['mitosis', 'celulas somaticas'],
+  },
+  {
+    id: 'bio-l7-q5', subjectId: 'biologia', lessonId: 'bio-l7', difficulty: 'avanzado',
+    prompt: 'Si una célula diploide (2n = 46) entra en meiosis, ¿cuántos cromosomas tendrá cada célula hija?',
+    options: [{ id: 'a', text: '46' }, { id: 'b', text: '23' }, { id: 'c', text: '92' }, { id: 'd', text: '12' }],
+    correctOptionId: 'b', explanation: 'La meiosis reduce el número de cromosomas a la mitad. Si la célula madre tiene 46, cada célula hija tendrá 23.',
+    tags: ['meiosis', 'cromosomas'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
