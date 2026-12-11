@@ -1483,6 +1483,80 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['mexico moderno', 'alternancia'],
   },
 
+    // --- HISTORIA L5 ---
+  {
+    id: 'hist-l5-q1', subjectId: 'historia', lessonId: 'hist-l5', difficulty: 'basico',
+    prompt: '¿Entre qué ríos se desarrolló la civilización de Mesopotamia?',
+    options: [{ id: 'a', text: 'Nilo y Amazonas' }, { id: 'b', text: 'Tigris y Éufrates' }, { id: 'c', text: 'Rin y Danubio' }, { id: 'd', text: 'Ganges e Indo' }],
+    correctOptionId: 'b', explanation: 'Mesopotamia significa "tierra entre ríos", y se refiere a los ríos Tigris y Éufrates.',
+    tags: ['mesopotamia', 'civilizaciones'],
+  },
+  {
+    id: 'hist-l5-q2', subjectId: 'historia', lessonId: 'hist-l5', difficulty: 'basico',
+    prompt: '¿Qué civilización es conocida como la "cuna de la democracia"?',
+    options: [{ id: 'a', text: 'Roma' }, { id: 'b', text: 'Egipto' }, { id: 'c', text: 'Grecia' }, { id: 'd', text: 'Mesopotamia' }],
+    correctOptionId: 'c', explanation: 'Atenas, en Grecia, desarrolló la democracia directa.',
+    tags: ['grecia', 'democracia'],
+  },
+  {
+    id: 'hist-l5-q3', subjectId: 'historia', lessonId: 'hist-l5', difficulty: 'intermedio',
+    prompt: '¿Cuál fue un aporte importante de la civilización romana?',
+    options: [{ id: 'a', text: 'La escritura cuneiforme' }, { id: 'b', text: 'El derecho romano' }, { id: 'c', text: 'Las pirámides' }, { id: 'd', text: 'La filosofía de Sócrates' }],
+    correctOptionId: 'b', explanation: 'Roma creó el derecho romano, que influyó en los sistemas legales modernos.',
+    tags: ['roma', 'derecho'],
+  },
+  {
+    id: 'hist-l5-q4', subjectId: 'historia', lessonId: 'hist-l5', difficulty: 'intermedio',
+    prompt: '¿Qué civilización construyó las pirámides de Giza?',
+    options: [{ id: 'a', text: 'Grecia' }, { id: 'b', text: 'Roma' }, { id: 'c', text: 'Egipto' }, { id: 'd', text: 'Mesopotamia' }],
+    correctOptionId: 'c', explanation: 'Las pirámides de Giza fueron construidas en el antiguo Egipto como tumbas para los faraones.',
+    tags: ['egipto', 'piramides'],
+  },
+  {
+    id: 'hist-l5-q5', subjectId: 'historia', lessonId: 'hist-l5', difficulty: 'avanzado',
+    prompt: '¿Cuál es una característica común de las civilizaciones antiguas?',
+    options: [{ id: 'a', text: 'Se desarrollaron en zonas montañosas.' }, { id: 'b', text: 'Surgieron a orillas de grandes ríos.' }, { id: 'c', text: 'No tenían escritura.' }, { id: 'd', text: 'Eran nómadas.' }],
+    correctOptionId: 'b', explanation: 'Las civilizaciones antiguas (Egipto, Mesopotamia) surgieron a orillas de ríos porque el agua permitía la agricultura.',
+    tags: ['civilizaciones', 'rios'],
+  },
+
+    // --- HISTORIA L6 ---
+  {
+    id: 'hist-l6-q1', subjectId: 'historia', lessonId: 'hist-l6', difficulty: 'basico',
+    prompt: '¿En qué año inició la Primera Guerra Mundial?',
+    options: [{ id: 'a', text: '1914' }, { id: 'b', text: '1939' }, { id: 'c', text: '1918' }, { id: 'd', text: '1945' }],
+    correctOptionId: 'a', explanation: 'La Primera Guerra Mundial inició en 1914 y terminó en 1918.',
+    tags: ['guerras', 'fechas'],
+  },
+  {
+    id: 'hist-l6-q2', subjectId: 'historia', lessonId: 'hist-l6', difficulty: 'basico',
+    prompt: '¿Qué tratado puso fin a la Primera Guerra Mundial?',
+    options: [{ id: 'a', text: 'Tratado de Paz de París' }, { id: 'b', text: 'Tratado de Versalles' }, { id: 'c', text: 'Tratado de la ONU' }, { id: 'd', text: 'Tratado de Roma' }],
+    correctOptionId: 'b', explanation: 'El Tratado de Versalles (1919) puso fin a la Primera Guerra e impuso duras sanciones a Alemania.',
+    tags: ['guerras', 'tratados'],
+  },
+  {
+    id: 'hist-l6-q3', subjectId: 'historia', lessonId: 'hist-l6', difficulty: 'intermedio',
+    prompt: '¿Qué organización fue creada tras la Segunda Guerra Mundial para mantener la paz?',
+    options: [{ id: 'a', text: 'La Sociedad de Naciones' }, { id: 'b', text: 'La ONU' }, { id: 'c', text: 'La UNESCO' }, { id: 'd', text: 'La OTAN' }],
+    correctOptionId: 'b', explanation: 'La ONU (Organización de las Naciones Unidas) se fundó en 1945 para mantener la paz y la seguridad internacional.',
+    tags: ['guerras', 'onu'],
+  },
+  {
+    id: 'hist-l6-q4', subjectId: 'historia', lessonId: 'hist-l6', difficulty: 'intermedio',
+    prompt: '¿Qué conflicto enfrentó a los Aliados con las Potencias del Eje?',
+    options: [{ id: 'a', text: 'La Primera Guerra Mundial' }, { id: 'b', text: 'La Segunda Guerra Mundial' }, { id: 'c', text: 'La Guerra Fría' }, { id: 'd', text: 'La Revolución Rusa' }],
+    correctOptionId: 'b', explanation: 'La Segunda Guerra Mundial (1939-1945) enfrentó a los Aliados contra las Potencias del Eje (Alemania, Italia, Japón).',
+    tags: ['guerras', 'segunda guerra'],
+  },
+  {
+    id: 'hist-l6-q5', subjectId: 'historia', lessonId: 'hist-l6', difficulty: 'avanzado',
+    prompt: '¿Cuál fue una consecuencia de la Segunda Guerra Mundial?',
+    options: [{ id: 'a', text: 'La creación de la ONU y el inicio de la Guerra Fría.' }, { id: 'b', text: 'La independencia de México.' }, { id: 'c', text: 'El fin del Imperio Romano.' }, { id: 'd', text: 'La Revolución Industrial.' }],
+    correctOptionId: 'a', explanation: 'La Segunda Guerra Mundial dio lugar a la creación de la ONU, la división del mundo en bloques (Guerra Fría) y la descolonización.',
+    tags: ['guerras', 'consecuencias'],
+  },
+
   // --- GEOGRAFÍA L1 ---
   { id: 'geo-l1-q1', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Cuál es el factor climático que depende de la distancia al ecuador?', options: [{ id: 'a', text: 'Altitud' }, { id: 'b', text: 'Latitud' }, { id: 'c', text: 'Cercanía al mar' }, { id: 'd', text: 'Corrientes marinas' }], correctOptionId: 'b', explanation: 'La latitud determina la inclinación de los rayos solares.', tags: ['clima'] },
   { id: 'geo-l1-q2', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Qué diferencia hay entre clima y tiempo atmosférico?', options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'El clima es a corto plazo y el tiempo a largo plazo.' }, { id: 'c', text: 'El tiempo es a corto plazo y el clima a largo plazo.' }, { id: 'd', text: 'El clima solo existe en la costa.' }], correctOptionId: 'c', explanation: 'El tiempo es el estado actual; el clima es el promedio histórico.', tags: ['clima'] },
