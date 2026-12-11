@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { SUBJECTS } from '../../data/subjects';
 import { ECOEMS_2026 } from '../../data/ecoems2026';
 import { useProgress } from '../../store/progressStore';
@@ -17,6 +18,7 @@ export function Dashboard() {
   const completed = Object.values(lessons).filter((l) => l.completed).length;
   const totalLessons = 46;
   const globalPct = Math.round((completed / totalLessons) * 100);
+  const [showGuide, setShowGuide] = useState(false);
 
   return (
     <div className="p-4 space-y-6 pb-6">
@@ -26,6 +28,76 @@ export function Dashboard() {
         <p className="text-ink-500 text-sm mt-1">Mi objetivo: ingresar a la UNAM.</p>
       </header>
 
+      {/* BOUTON POUR AFFICHER LE GUIDE */}
+      <button 
+        onClick={() => setShowGuide(!showGuide)}
+        className="w-full bg-blue-50 text-blue-700 p-4 rounded-2xl border border-blue-100 flex justify-between items-center active:scale-[0.98] transition"
+      >
+        <div className="flex items-center gap-3">
+          <span className="text-2xl">🎓</span>
+          <div className="text-left">
+            <h2 className="font-bold">¿Cómo usar FUTURA?</h2>
+            <p className="text-xs text-blue-600">Tu guía para prepararte para el ECOEMS</p>
+          </div>
+        </div>
+        <span className="text-xl">{showGuide ? '▲' : '▼'}</span>
+      </button>
+
+      {/* CONTENU DU GUIDE (S'affiche au clic) */}
+      {showGuide && (
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4 animate-in fade-in slide-in-from-top-2">
+          <div className="space-y-2">
+            <h3 className="font-bold text-ink-900 text-sm">🎯 El objetivo</h3>
+            <p className="text-xs text-ink-600 leading-relaxed">
+              FUTURA está diseñada para prepararte para el examen de admisión <strong>ECOEMS</strong> (UNAM/IPN). Aquí no solo memorizas: practicas, corriges tus errores y descubres cómo mejorar.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="font-bold text-ink-900 text-sm">🧭 ¿Cómo usar cada sección?</h3>
+            
+            <div className="flex gap-3 items-start">
+              <span className="text-xl">📚</span>
+              <div>
+                <p className="text-xs font-bold text-ink-800">Materias</p>
+                <p className="text-[11px] text-ink-500">Estudia las lecciones a tu ritmo. Cada una tiene un curso corto, ejemplos resueltos y 5 preguntas para practicar.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 items-start">
+              <span className="text-xl">🧪</span>
+              <div>
+                <p className="text-xs font-bold text-ink-800">Laboratorios</p>
+                <p className="text-[11px] text-ink-500">Experimenta con conceptos difíciles (gráficas, fuerzas, genética). Ideal para entender "el porqué" de las cosas.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 items-start">
+              <span className="text-xl">⏱️</span>
+              <div>
+                <p className="text-xs font-bold text-ink-800">Simulacro</p>
+                <p className="text-[11px] text-ink-500">Haz exámenes cronometrados con el formato real (128 preguntas, 3 horas). Úsalo para medir tu tiempo y resistencia.</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3 items-start">
+              <span className="text-xl">📈</span>
+              <div>
+                <p className="text-xs font-bold text-ink-800">Progreso</p>
+                <p className="text-[11px] text-ink-500">Revisa qué materias dominas y cuáles necesitas reforzar. La app guarda tus errores para que sepas dónde enfocarte.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100 mt-2">
+            <p className="text-xs text-emerald-800 font-medium text-center">
+              💡 Consejo: Estudia 45 minutos al día, 5 días a la semana. ¡La constancia es la clave!
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* BLOC PROGRES */}
       <section className="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-5 shadow-sm border border-emerald-100">
         <div className="flex justify-between text-sm mb-3">
           <span className="text-emerald-900 font-semibold">Progreso general</span>
