@@ -1588,6 +1588,80 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['acidos', 'ph'],
   },
 
+    // --- QUÍMICA L5 ---
+  {
+    id: 'qui-l5-q1', subjectId: 'quimica', lessonId: 'qui-l5', difficulty: 'basico',
+    prompt: '¿Qué es un mol?',
+    options: [{ id: 'a', text: 'Una unidad de masa.' }, { id: 'b', text: 'Una unidad de cantidad de sustancia.' }, { id: 'c', text: 'Un tipo de átomo.' }, { id: 'd', text: 'Una molécula de agua.' }],
+    correctOptionId: 'b', explanation: 'El mol es una unidad de cantidad de sustancia que contiene 6.022 × 10²³ partículas.',
+    tags: ['moles', 'definicion'],
+  },
+  {
+    id: 'qui-l5-q2', subjectId: 'quimica', lessonId: 'qui-l5', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula para calcular el número de moles?',
+    options: [{ id: 'a', text: 'n = m · M' }, { id: 'b', text: 'n = M / m' }, { id: 'c', text: 'n = m / M' }, { id: 'd', text: 'n = m + M' }],
+    correctOptionId: 'c', explanation: 'El número de moles se calcula dividiendo la masa entre la masa molar: n = m / M.',
+    tags: ['moles', 'formula'],
+  },
+  {
+    id: 'qui-l5-q3', subjectId: 'quimica', lessonId: 'qui-l5', difficulty: 'intermedio',
+    prompt: '¿Cuántos moles hay en 44 gramos de CO₂? (Masa molar del CO₂ = 44 g/mol)',
+    options: [{ id: 'a', text: '1 mol' }, { id: 'b', text: '2 moles' }, { id: 'c', text: '44 moles' }, { id: 'd', text: '0.5 moles' }],
+    correctOptionId: 'a', explanation: 'n = m / M = 44 / 44 = 1 mol.',
+    tags: ['moles', 'calculo'],
+  },
+  {
+    id: 'qui-l5-q4', subjectId: 'quimica', lessonId: 'qui-l5', difficulty: 'intermedio',
+    prompt: 'En la ecuación 2H₂ + O₂ → 2H₂O, ¿cuántos moles de H₂O se producen si reaccionan 4 moles de H₂?',
+    options: [{ id: 'a', text: '2 moles' }, { id: 'b', text: '4 moles' }, { id: 'c', text: '8 moles' }, { id: 'd', text: '1 mol' }],
+    correctOptionId: 'b', explanation: 'La proporción es 2 moles de H₂ → 2 moles de H₂O. Por lo tanto, 4 moles de H₂ producen 4 moles de H₂O.',
+    tags: ['estequiometria'],
+  },
+  {
+    id: 'qui-l5-q5', subjectId: 'quimica', lessonId: 'qui-l5', difficulty: 'avanzado',
+    prompt: '¿Cuántos gramos hay en 0.5 moles de NaCl? (Masa molar del NaCl = 58.5 g/mol)',
+    options: [{ id: 'a', text: '29.25 g' }, { id: 'b', text: '117 g' }, { id: 'c', text: '58.5 g' }, { id: 'd', text: '0.5 g' }],
+    correctOptionId: 'a', explanation: 'm = n × M = 0.5 × 58.5 = 29.25 g.',
+    tags: ['moles', 'calculo'],
+  },
+
+    // --- QUÍMICA L6 ---
+  {
+    id: 'qui-l6-q1', subjectId: 'quimica', lessonId: 'qui-l6', difficulty: 'basico',
+    prompt: '¿Qué es la oxidación?',
+    options: [{ id: 'a', text: 'Ganancia de electrones.' }, { id: 'b', text: 'Pérdida de electrones.' }, { id: 'c', text: 'Pérdida de protones.' }, { id: 'd', text: 'Ganancia de neutrones.' }],
+    correctOptionId: 'b', explanation: 'La oxidación es la pérdida de electrones por parte de un átomo.',
+    tags: ['redox', 'oxidacion'],
+  },
+  {
+    id: 'qui-l6-q2', subjectId: 'quimica', lessonId: 'qui-l6', difficulty: 'basico',
+    prompt: '¿Qué es la reducción?',
+    options: [{ id: 'a', text: 'Pérdida de electrones.' }, { id: 'b', text: 'Ganancia de electrones.' }, { id: 'c', text: 'Pérdida de masa.' }, { id: 'd', text: 'Ganancia de protones.' }],
+    correctOptionId: 'b', explanation: 'La reducción es la ganancia de electrones por parte de un átomo.',
+    tags: ['redox', 'reduccion'],
+  },
+  {
+    id: 'qui-l6-q3', subjectId: 'quimica', lessonId: 'qui-l6', difficulty: 'intermedio',
+    prompt: 'En la reacción Zn + CuSO₄ → ZnSO₄ + Cu, ¿qué sustancia se oxida?',
+    options: [{ id: 'a', text: 'El Zn' }, { id: 'b', text: 'El Cu' }, { id: 'c', text: 'El SO₄' }, { id: 'd', text: 'Ninguna' }],
+    correctOptionId: 'a', explanation: 'El Zn pasa de estado libre (0) a Zn²⁺ (+2), perdiendo electrones. Se oxida.',
+    tags: ['redox', 'identificacion'],
+  },
+  {
+    id: 'qui-l6-q4', subjectId: 'quimica', lessonId: 'qui-l6', difficulty: 'intermedio',
+    prompt: '¿Qué hace un agente oxidante?',
+    options: [{ id: 'a', text: 'Se oxida y provoca la reducción de otra sustancia.' }, { id: 'b', text: 'Se reduce y provoca la oxidación de otra sustancia.' }, { id: 'c', text: 'No participa en la reacción.' }, { id: 'd', text: 'Gana protones.' }],
+    correctOptionId: 'b', explanation: 'El agente oxidante gana electrones (se reduce) y provoca que otra sustancia se oxide.',
+    tags: ['redox', 'agente oxidante'],
+  },
+  {
+    id: 'qui-l6-q5', subjectId: 'quimica', lessonId: 'qui-l6', difficulty: 'avanzado',
+    prompt: 'En la reacción 2Na + Cl₂ → 2NaCl, ¿cuál es el agente reductor?',
+    options: [{ id: 'a', text: 'El Na' }, { id: 'b', text: 'El Cl₂' }, { id: 'c', text: 'El NaCl' }, { id: 'd', text: 'Ninguno' }],
+    correctOptionId: 'a', explanation: 'El Na pierde electrones (se oxida), por lo que es el agente reductor. El Cl₂ gana electrones (se reduce) y es el agente oxidante.',
+    tags: ['redox', 'agente reductor'],
+  },
+
   // --- HISTORIA L1 ---
   { id: 'hist-l1-q1', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Qué cultura es conocida como la "cultura madre" de Mesoamérica?', options: [{ id: 'a', text: 'Maya' }, { id: 'b', text: 'Azteca' }, { id: 'c', text: 'Olmeca' }, { id: 'd', text: 'Tolteca' }], correctOptionId: 'c', explanation: 'Los olmecas influyeron en las culturas posteriores.', tags: ['prehispanico'] },
   { id: 'hist-l1-q2', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Dónde se estableció el imperio azteca?', options: [{ id: 'a', text: 'Tenochtitlan' }, { id: 'b', text: 'Tikal' }, { id: 'c', text: 'Chichén Itzá' }, { id: 'd', text: 'Monte Albán' }], correctOptionId: 'a', explanation: 'Los mexicas fundaron Tenochtitlan en el lago de Texcoco.', tags: ['aztecas'] },
