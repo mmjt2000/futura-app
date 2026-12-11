@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export function MathLab() {
-  const [func, setFunc] = useState('2x + 1');
+  const [func, setFunc] = useState('x^2 - 5x + 6');
 
+  // Évalue la fonction (pour la courbe)
   const evaluate = (x: number, expression: string): number | null => {
     try {
       let expr = expression.replace(/x/g, `(${x})`).replace(/\^/g, '**').replace(/\s+/g, '');
@@ -16,6 +17,7 @@ export function MathLab() {
     }
   };
 
+  // Génère la courbe SVG
   const generatePath = () => {
     let path = '';
     let firstPoint = true;
@@ -39,66 +41,86 @@ export function MathLab() {
 
   const pathData = generatePath();
 
-  // Analyse de la fonction
-  const cleanFunc = func.replace(/\s/g, '');
-  const isQuadratic = cleanFunc.includes('x^2') || cleanFunc.includes('x²');
-  
+  // Analyse pour le carnet de calcul
+  const cleanFunc = func.replace(/\s/g, '').replace(/\^2/g, '²').replace(/x²/g, 'x²');
+  const isQuadratic = cleanFunc.includes('x²');
+
   let explanation = null;
 
   if (isQuadratic) {
-    // Analyse quadratique (simplifiée pour x^2, x^2+1, etc.)
-    const y0 = evaluate(0, func);
-    const y1 = evaluate(1, func);
-    const yMinus1 = evaluate(-1, func);
+    // Extraction des coefficients a, b, c (regex simple pour ax² + bx + c)
+    // On gère les signes et les coefficients implicites (ex: -x² + 2x - 1)
+    const match = cleanFunc.match(/([+-]?\d*\.?\d*)x²([+-]\d*\.?\d*)x?([+-]\d*\.?\d*)?/);
     
-    explanation = (
-      <div className="space-y-4">
-        <div className="bg-purple-50 p-4 rounded-xl border border-purple-100">
-          <h4 className="font-bold text-purple-900 text-sm mb-2">1. Es una parábola</h4>
-          <p className="text-sm text-purple-800">
-            Tienes una ecuación de <strong>segundo grado</strong> (porque tiene x²). Su gráfica no es una línea recta, sino una curva en forma de U llamada <strong>parábola</strong>.
-          </p>
-        </div>
+    if (match) {
+      const aStr = match[1] || '1';
+      const bStr = match[2] || '0';
+      const cStr = match[3] || '0';
+      
+      const a = aStr === '' || aStr === '+' ? 1 : aStr === '-' ? -1 : parseFloat(aStr);
+      const b = bStr === '' || bStr === '+' ? 1 : bStr === '-' ? -1 : parseFloat(bStr);
+      const c = parseFloat(cStr);
 
-        <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
-          <h4 className="font-bold text-emerald-900 text-sm mb-2">2. Buscamos el vértice (el punto más bajo)</h4>
-          <p className="text-sm text-emerald-800 mb-2">Cuando x = 0, la ecuación se simplifica:</p>
-          <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-emerald-200">
-            <p>y = (0)² ... = {y0?.toFixed(1)}</p>
-          </div>
-          <p className="text-sm text-emerald-800 mt-2">El vértice de esta parábola está en el punto <strong>(0, {y0?.toFixed(1)})</strong>.</p>
-        </div>
+      const delta = b * b - 4 * a * c;
+      
+      let rootsText = '';
+      let rootsPoints: { x: number, y: number }[] = [];
 
-        <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <h4 className="font-bold text-ink-900 text-sm mb-2">3. Calculamos puntos a los lados</h4>
-          <p className="text-sm text-ink-700 mb-2">Para dibujar la parábola, calculamos qué pasa cuando x = 1 y x = -1:</p>
-          
-          <div className="grid grid-cols-2 gap-3">
-            <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-slate-200">
-              <p className="font-bold mb-1 text-xs text-ink-500">Si x = 1:</p>
-              <p>y = (1)² ...</p>
-              <p className="font-bold mt-1">y = {y1?.toFixed(1)}</p>
-            </div>
-            <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-slate-200">
-              <p className="font-bold mb-1 text-xs text-ink-500">Si x = -1:</p>
-              <p>y = (-1)² ...</p>
-              <p className="font-bold mt-1">y = {yMinus1?.toFixed(1)}</p>
+      if (delta > 0) {
+        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+        rootsText = `x₁ = ${x1.toFixed(2)} , x₂ = ${x2.toFixed(2)}`;
+        rootsPoints = [{ x: x1, y: 0 }, { x: x2, y: 0 }];
+      } else if (delta === 0) {
+        const x1 = -b / (2 * a);
+        rootsText = `x₁ = x₂ = ${x1.toFixed(2)}`;
+        rootsPoints = [{ x: x1, y: 0 }];
+      } else {
+        rootsText = 'No tiene soluciones reales (el discriminante es negativo).';
+      }
+
+      explanation = (
+        <div className="space-y-4">
+          <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+            <h4 className="font-bold text-blue-900 text-sm mb-2">1. Identificamos los coeficientes</h4>
+            <p className="text-sm text-blue-800 mb-2">Tu ecuación es de la forma <strong>ax² + bx + c = 0</strong>. En tu caso:</p>
+            <div className="grid grid-cols-3 gap-2 text-center font-mono text-sm">
+              <div className="bg-white p-2 rounded border border-blue-200">a = {a}</div>
+              <div className="bg-white p-2 rounded border border-blue-200">b = {b}</div>
+              <div className="bg-white p-2 rounded border border-blue-200">c = {c}</div>
             </div>
           </div>
-          <p className="text-sm text-ink-600 mt-2">
-            Como (-1)² = 1 y (1)² = 1, los dos lados son iguales. ¡Por eso la curva es simétrica! Los puntos son (-1, {yMinus1?.toFixed(1)}) y (1, {y1?.toFixed(1)}).
-          </p>
+
+          <div className="bg-purple-50 p-4 rounded-xl border border-purple-100">
+            <h4 className="font-bold text-purple-900 text-sm mb-2">2. Calculamos el discriminante (Δ)</h4>
+            <p className="text-sm text-purple-800 mb-2">La fórmula es <strong>Δ = b² - 4ac</strong>.</p>
+            <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-purple-200">
+              <p>Δ = ({b})² - 4({a})({c})</p>
+              <p>Δ = {b*b} - {4*a*c}</p>
+              <p className="font-bold mt-1 text-purple-900">Δ = {delta}</p>
+            </div>
+          </div>
+
+          <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+            <h4 className="font-bold text-emerald-900 text-sm mb-2">3. Encontramos las raíces (x₁ y x₂)</h4>
+            <p className="text-sm text-emerald-800 mb-2">Usamos la fórmula general: <strong>x = (-b ± √Δ) / 2a</strong>.</p>
+            <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-emerald-200">
+              <p className="font-bold text-emerald-900">{rootsText}</p>
+            </div>
+            <p className="text-sm text-emerald-800 mt-2">
+              {delta > 0 ? 'Como Δ > 0, hay dos soluciones y la parábola corta el eje X en dos puntos.' : delta === 0 ? 'Como Δ = 0, hay una sola solución (la parábola toca el eje X).' : 'Como Δ < 0, no hay soluciones reales (la parábola no toca el eje X).'}
+            </p>
+          </div>
         </div>
-      </div>
-    );
+      );
+    }
   } else if (func.match(/^(\-?\d*\.?\d*)x([+-]\d+\.?\d*)?$/)) {
-    // Analyse linéaire
+    // Analyse linéaire (inchangée)
     const matchLine = func.replace(/\s/g, '').match(/^(\-?\d*\.?\d*)x([+-]\d+\.?\d*)?$/)!;
     const aStr = matchLine[1];
     const bStr = matchLine[2] || '0';
     const a = aStr === '' || aStr === '+' ? 1 : aStr === '-' ? -1 : parseFloat(aStr);
     const b = parseFloat(bStr);
-
     const y0 = evaluate(0, func);
     const y1 = evaluate(1, func);
 
@@ -109,43 +131,14 @@ export function MathLab() {
           <p className="text-sm text-blue-800">
             Tu función es de primer grado (la x no está elevada al cuadrado). Su gráfica es una línea recta.
           </p>
-          <p className="text-sm text-blue-800 mt-2">
-            El número <strong>{a}</strong> es la pendiente (indica si sube o baja). El número <strong>{b}</strong> es donde corta el eje Y.
-          </p>
         </div>
-
         <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
           <h4 className="font-bold text-emerald-900 text-sm mb-2">2. Punto de corte (x = 0)</h4>
           <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-emerald-200">
             <p>y = {a}(0) {b >= 0 ? '+' : '-'} {Math.abs(b)}</p>
             <p className="font-bold mt-1">y = {y0?.toFixed(1)}</p>
           </div>
-          <p className="text-sm text-emerald-800 mt-2">El primer punto es <strong>(0, {y0?.toFixed(1)})</strong>.</p>
         </div>
-
-        <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <h4 className="font-bold text-ink-900 text-sm mb-2">3. Calculamos otro punto (x = 1)</h4>
-          <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-slate-200">
-            <p>y = {a}(1) {b >= 0 ? '+' : '-'} {Math.abs(b)}</p>
-            <p className="font-bold mt-1">y = {y1?.toFixed(1)}</p>
-          </div>
-          <p className="text-sm text-ink-600 mt-2">El segundo punto es <strong>(1, {y1?.toFixed(1)})</strong>. Si los unes, ya tienes tu recta.</p>
-        </div>
-      </div>
-    );
-  } else if (!isNaN(parseFloat(func))) {
-    // Fonction constante (ej: 5)
-    explanation = (
-      <div className="bg-amber-50 p-4 rounded-xl border border-amber-100 text-sm text-amber-800">
-        <p className="font-bold mb-1">Función constante</p>
-        <p>Tu función es un número fijo (no tiene x). La gráfica será una línea horizontal que pasa por ese valor en el eje Y. ¡Pruébalo en la gráfica!</p>
-      </div>
-    );
-  } else {
-    explanation = (
-      <div className="bg-amber-50 p-4 rounded-xl border border-amber-100 text-sm text-amber-800">
-        <p className="font-bold mb-1">Función compleja</p>
-        <p>Prueba con una función simple como <strong>2x + 1</strong> (recta) o <strong>x^2</strong> (parábola) para ver el análisis paso a paso.</p>
       </div>
     );
   }
@@ -161,14 +154,14 @@ export function MathLab() {
       <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
         <div>
           <label className="text-xs font-bold text-ink-700 mb-1 block">
-            Función (ej: 2x + 1, x^2, -3x + 2)
+            Función (ej: 2x + 1, x^2 - 5x + 6)
           </label>
           <input 
             type="text" 
             value={func} 
             onChange={(e) => setFunc(e.target.value)}
             className="w-full p-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 bg-slate-50 font-mono"
-            placeholder="2x + 1"
+            placeholder="x^2 - 5x + 6"
           />
         </div>
 
@@ -185,10 +178,6 @@ export function MathLab() {
                 </g>
               );
             })}
-            <text x="285" y="145" fontSize="8" fill="#64748b">10</text>
-            <text x="165" y="12" fontSize="8" fill="#64748b">10</text>
-            <text x="15" y="145" fontSize="8" fill="#64748b">-10</text>
-            <text x="155" y="295" fontSize="8" fill="#64748b">-10</text>
             {pathData && (
               <path d={pathData} fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             )}
@@ -196,7 +185,6 @@ export function MathLab() {
         </div>
       </div>
 
-      {/* Carnet de calcul pédagogique */}
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
         <h3 className="text-sm font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-2">
           📓 Carnet de cálculo
