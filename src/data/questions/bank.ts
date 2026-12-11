@@ -811,6 +811,45 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['electricidad', 'circuito paralelo'],
   },
 
+    // --- FÍSICA L5 ---
+  {
+    id: 'fis-l5-q1', subjectId: 'fisica', lessonId: 'fis-l5', difficulty: 'basico',
+    prompt: '¿Cuál es la aceleración de la gravedad en la Tierra?',
+    options: [{ id: 'a', text: '1.6 m/s²' }, { id: 'b', text: '9.8 m/s²' }, { id: 'c', text: '24.8 m/s²' }, { id: 'd', text: '0 m/s²' }],
+    correctOptionId: 'b', explanation: 'En la Tierra, la gravedad es aproximadamente 9.8 m/s².',
+    tags: ['caida libre', 'gravedad'],
+  },
+  {
+    id: 'fis-l5-q2', subjectId: 'fisica', lessonId: 'fis-l5', difficulty: 'basico',
+    prompt: 'Si se deja caer un objeto desde 45 metros, ¿cuál es la fórmula correcta para calcular el tiempo?',
+    options: [{ id: 'a', text: 't = √(2h/g)' }, { id: 'b', text: 't = h/g' }, { id: 'c', text: 't = g/h' }, { id: 'd', text: 't = h × g' }],
+    correctOptionId: 'a', explanation: 'Despejando t de la fórmula h = ½·g·t², obtenemos t = √(2h/g).',
+    tags: ['caida libre', 'formula'],
+  },
+  {
+    id: 'fis-l5-q3', subjectId: 'fisica', lessonId: 'fis-l5', difficulty: 'intermedio',
+    prompt: 'Un objeto tarda 3 segundos en caer. ¿Qué velocidad alcanza al final? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '9.8 m/s' }, { id: 'b', text: '29.4 m/s' }, { id: 'c', text: '3 m/s' }, { id: 'd', text: '19.6 m/s' }],
+    correctOptionId: 'b', explanation: 'v = g·t = 9.8 m/s² × 3 s = 29.4 m/s.',
+    distractorsExplanation: { a: '9.8 m/s es la velocidad después de 1 segundo.', c: '3 m/s es el tiempo, no la velocidad.', d: '19.6 m/s es la velocidad después de 2 segundos.' },
+    tags: ['caida libre', 'velocidad'],
+  },
+  {
+    id: 'fis-l5-q4', subjectId: 'fisica', lessonId: 'fis-l5', difficulty: 'intermedio',
+    prompt: 'Si un objeto cae desde 80 metros, ¿cuánto tiempo tarda en llegar al suelo? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '4.04 s' }, { id: 'b', text: '8.16 s' }, { id: 'c', text: '2.02 s' }, { id: 'd', text: '5.00 s' }],
+    correctOptionId: 'a', explanation: 't = √(2h/g) = √(2×80/9.8) = √(160/9.8) = √(16.33) ≈ 4.04 s.',
+    distractorsExplanation: { b: '8.16 s es el doble, error común.', c: '2.02 s es para 20 metros.', d: '5.00 s es un redondeo incorrecto.' },
+    tags: ['caida libre', 'tiempo'],
+  },
+  {
+    id: 'fis-l5-q5', subjectId: 'fisica', lessonId: 'fis-l5', difficulty: 'avanzado',
+    prompt: 'En la Luna, la gravedad es 1.6 m/s². Si se deja caer un objeto desde 10 metros, ¿tarda más o menos tiempo que en la Tierra?',
+    options: [{ id: 'a', text: 'Tarda menos, porque la gravedad es menor.' }, { id: 'b', text: 'Tarda más, porque la gravedad es menor.' }, { id: 'c', text: 'Tarda lo mismo, porque la altura es la misma.' }, { id: 'd', text: 'No se puede calcular.' }],
+    correctOptionId: 'b', explanation: 'Con menor gravedad, la aceleración es menor, por lo que el objeto tarda más tiempo en caer la misma distancia. En la Luna, t = √(2×10/1.6) ≈ 3.54 s, mientras que en la Tierra t ≈ 1.43 s.',
+    tags: ['caida libre', 'gravedad'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },

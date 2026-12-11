@@ -20,6 +20,7 @@ import { fisL1 } from './fisica/l1-mru';
 import { fisL2 } from './fisica/l2-newton';
 import { fisL3 } from './fisica/l3-energia';
 import { fisL4 } from './fisica/l4-electricidad';
+import { fisL5 } from './fisica/l5-caida-libre';
 import { habMatL1 } from './habilidad-matematica/l1-sucesiones';
 import { habMatL2 } from './habilidad-matematica/l2-logica';
 import { habMatL3 } from './habilidad-matematica/l3-proporciones';
@@ -53,7 +54,7 @@ export const ALL_LESSONS: Lesson[] = [
   habMatL1, habMatL2, habMatL3, habMatL4,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4, bioL5,
-  fisL1, fisL2, fisL3, fisL4,
+  fisL1, fisL2, fisL3, fisL4, fisL5,
   quiL1, quiL2, quiL3, quiL4,
   histL1, histL2, histL3, histL4,
   geoL1, geoL2, geoL3, geoL4,

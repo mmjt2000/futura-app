@@ -6,8 +6,10 @@ export function PhysicsLab() {
   const [isFalling, setIsFalling] = useState(false);
   const [time, setTime] = useState(0);
   
+  // Calculs de la chute
   const height = 100 - (0.5 * gravity * (time * time) * 5); 
   const currentHeight = Math.max(0, height);
+  const velocity = gravity * time;
 
   useEffect(() => {
     if (!isFalling || currentHeight <= 0) return;
@@ -18,14 +20,23 @@ export function PhysicsLab() {
   function reset() { setTime(0); setIsFalling(false); }
   function start() { reset(); setIsFalling(true); }
 
-  const velocity = gravity * time;
-
   return (
     <div className="p-4 space-y-6 pb-24">
       <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
+      
       <div className="text-center">
         <h1 className="text-2xl font-bold text-ink-900">🍎 Caída Libre</h1>
         <p className="text-sm text-ink-500 mt-1">Observa cómo cae un objeto según la gravedad.</p>
+      </div>
+
+      {/* LIEN VERS LA LEÇON */}
+      <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center mb-4">
+        <p className="text-sm text-blue-900 font-medium mb-1">
+          💡 ¿No recuerdas las fórmulas?
+        </p>
+        <Link to="/leccion/fis-l5" className="text-sm font-bold text-blue-700 underline">
+          Repasa la teoría aquí →
+        </Link>
       </div>
 
       <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
