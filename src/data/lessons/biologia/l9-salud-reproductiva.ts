@@ -1,0 +1,58 @@
+import type { Lesson } from '../../types';
+
+export const bioL9: Lesson = {
+  id: 'bio-l9',
+  subjectId: 'biologia',
+  order: 9,
+  title: 'Salud reproductiva y enfermedades de transmisión sexual',
+  objective: 'Comprender la importancia de la salud reproductiva, los métodos anticonceptivos y la prevención de las ETS.',
+  explanation: [
+    'La salud reproductiva implica el bienestar físico, mental y social en todos los aspectos relacionados con el sistema reproductivo.',
+    'Métodos anticonceptivos:',
+    '• Preservativo (condón): Único método que previene tanto el embarazo como las ETS. Debe usarse correctamente en cada relación sexual.',
+    '• Píldoras anticonceptivas: Hormonas que impiden la ovulación. No previenen ETS.',
+    '• Dispositivo intrauterino (DIU): Pequeño dispositivo colocado en el útero. No previene ETS.',
+    '• Inyecciones, implantes, parches: Métodos hormonales. No previenen ETS.',
+    '• Abstinencia: No tener relaciones sexuales. Es el único método 100% efectivo para prevenir embarazos y ETS.',
+    'Enfermedades de transmisión sexual (ETS):',
+    '• VIH/SIDA: Virus que ataca el sistema inmunológico. Se transmite por sangre, semen, fluidos vaginales y leche materna.',
+    '• Sífilis: Bacteria que causa úlceras. Se transmite por contacto sexual.',
+    '• Gonorrea: Bacteria que causa infección en órganos reproductivos.',
+    '• VPH (Virus del Papiloma Humano): Virus que puede causar cáncer cervical. Se previene con la vacuna.',
+    '• Herpes genital: Virus que causa ampollas dolorosas.',
+    'Prevención:',
+    '• Usar preservativo en cada relación sexual.',
+    '• Vacunarse contra el VPH y la hepatitis B.',
+    '• Realizarse pruebas periódicas si se tiene una vida sexual activa.',
+    '• Mantener una comunicación abierta con la pareja y con profesionales de la salud.',
+    'La educación sexual es fundamental para tomar decisiones informadas y responsables.',
+  ],
+  keyConcepts: [
+    { term: 'Salud reproductiva', definition: 'Bienestar físico, mental y social en aspectos reproductivos.' },
+    { term: 'Preservativo', definition: 'Método anticonceptivo que también previene ETS.' },
+    { term: 'ETS', definition: 'Enfermedades que se transmiten por contacto sexual.' },
+    { term: 'VIH', definition: 'Virus que causa el SIDA y ataca el sistema inmunológico.' },
+    { term: 'VPH', definition: 'Virus que puede causar cáncer cervical; se previene con vacuna.' },
+  ],
+  workedExample: {
+    statement: '¿Cuál es el único método anticonceptivo que previene tanto el embarazo como las ETS?',
+    steps: [
+      'Los métodos hormonales (píldoras, inyecciones) previenen el embarazo pero no las ETS.',
+      'El DIU previene el embarazo pero no las ETS.',
+      'El preservativo (condón) actúa como barrera física, impidiendo el paso de espermatozoides y de microorganismos causantes de ETS.',
+    ],
+    result: 'El preservativo (condón).',
+  },
+  summary: [
+    'Salud reproductiva = bienestar físico, mental y social.',
+    'Preservativo: único método que previene embarazo y ETS.',
+    'ETS: VIH, sífilis, gonorrea, VPH, herpes.',
+    'Prevención: preservativo, vacunas, pruebas periódicas.',
+    'La educación sexual es clave para decisiones responsables.',
+  ],
+  questionIds: ['bio-l9-q1', 'bio-l9-q2', 'bio-l9-q3', 'bio-l9-q4', 'bio-l9-q5'],
+  reviewTips: [
+    'Memoriza los métodos anticonceptivos y sus características.',
+    'Identifica las principales ETS y sus formas de prevención.',
+  ],
+};

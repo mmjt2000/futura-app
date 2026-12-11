@@ -952,6 +952,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['evolucion', 'seleccion natural'],
   },
 
+    // --- BIOLOGÍA L9 ---
+  {
+    id: 'bio-l9-q1', subjectId: 'biologia', lessonId: 'bio-l9', difficulty: 'basico',
+    prompt: '¿Cuál es el único método anticonceptivo que también previene las ETS?',
+    options: [{ id: 'a', text: 'Píldora anticonceptiva' }, { id: 'b', text: 'Preservativo (condón)' }, { id: 'c', text: 'DIU' }, { id: 'd', text: 'Inyección hormonal' }],
+    correctOptionId: 'b', explanation: 'El preservativo es el único método que actúa como barrera física, previniendo tanto el embarazo como las ETS.',
+    tags: ['salud reproductiva', 'anticonceptivos'],
+  },
+  {
+    id: 'bio-l9-q2', subjectId: 'biologia', lessonId: 'bio-l9', difficulty: 'basico',
+    prompt: '¿Qué significa ETS?',
+    options: [{ id: 'a', text: 'Enfermedades de Transmisión Sexual' }, { id: 'b', text: 'Enfermedades del Tracto Sanguíneo' }, { id: 'c', text: 'Estudios de Tecnología Sexual' }, { id: 'd', text: 'Enfermedades del Tejido Subcutáneo' }],
+    correctOptionId: 'a', explanation: 'ETS significa Enfermedades de Transmisión Sexual, que se contagian por contacto sexual.',
+    tags: ['salud reproductiva', 'ets'],
+  },
+  {
+    id: 'bio-l9-q3', subjectId: 'biologia', lessonId: 'bio-l9', difficulty: 'intermedio',
+    prompt: '¿Qué virus puede causar cáncer cervical y se previene con vacuna?',
+    options: [{ id: 'a', text: 'VIH' }, { id: 'b', text: 'VPH (Virus del Papiloma Humano)' }, { id: 'c', text: 'Herpes' }, { id: 'd', text: 'Sífilis' }],
+    correctOptionId: 'b', explanation: 'El VPH (Virus del Papiloma Humano) puede causar cáncer cervical. Existe una vacuna para prevenirlo.',
+    tags: ['salud reproductiva', 'vph'],
+  },
+  {
+    id: 'bio-l9-q4', subjectId: 'biologia', lessonId: 'bio-l9', difficulty: 'intermedio',
+    prompt: '¿Cuál es la forma más efectiva de prevenir las ETS?',
+    options: [{ id: 'a', text: 'Usar píldoras anticonceptivas.' }, { id: 'b', text: 'Usar preservativo en cada relación sexual.' }, { id: 'c', text: 'No hacer ejercicio.' }, { id: 'd', text: 'Comer saludablemente.' }],
+    correctOptionId: 'b', explanation: 'El preservativo es la forma más efectiva de prevenir las ETS, ya que actúa como barrera física.',
+    tags: ['salud reproductiva', 'prevencion'],
+  },
+  {
+    id: 'bio-l9-q5', subjectId: 'biologia', lessonId: 'bio-l9', difficulty: 'avanzado',
+    prompt: '¿Cuál de los siguientes métodos anticonceptivos NO previene las ETS?',
+    options: [{ id: 'a', text: 'Preservativo' }, { id: 'b', text: 'Píldora anticonceptiva' }, { id: 'c', text: 'Preservativo femenino' }, { id: 'd', text: 'Ninguno de los anteriores' }],
+    correctOptionId: 'b', explanation: 'La píldora anticonceptiva previene el embarazo pero no las ETS. Solo los métodos de barrera (preservativo masculino y femenino) previenen las ETS.',
+    tags: ['salud reproductiva', 'anticonceptivos'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
