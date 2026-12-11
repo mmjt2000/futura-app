@@ -314,6 +314,43 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'a', explanation: 'tan 30° = altura / sombra → 0.577 = altura / 20 → altura = 0.577 × 20 = 11.54 m.',
     tags: ['trigonometria', 'problema'],
   },
+
+    // --- MATEMÁTICAS L9 ---
+  {
+    id: 'mate-l9-q1', subjectId: 'matematicas', lessonId: 'mate-l9', difficulty: 'basico',
+    prompt: '¿Cuál es el desarrollo de (x + 5)²?',
+    options: [{ id: 'a', text: 'x² + 25' }, { id: 'b', text: 'x² + 10x + 25' }, { id: 'c', text: 'x² - 10x + 25' }, { id: 'd', text: 'x² + 5x + 25' }],
+    correctOptionId: 'b', explanation: '(a + b)² = a² + 2ab + b². Con a=x, b=5: x² + 2(x)(5) + 5² = x² + 10x + 25.',
+    tags: ['productos notables', 'binomio'],
+  },
+  {
+    id: 'mate-l9-q2', subjectId: 'matematicas', lessonId: 'mate-l9', difficulty: 'basico',
+    prompt: '¿Cuál es el desarrollo de (x - 4)²?',
+    options: [{ id: 'a', text: 'x² - 8x + 16' }, { id: 'b', text: 'x² + 8x + 16' }, { id: 'c', text: 'x² - 16' }, { id: 'd', text: 'x² - 4x + 16' }],
+    correctOptionId: 'a', explanation: '(a - b)² = a² - 2ab + b². Con a=x, b=4: x² - 2(x)(4) + 4² = x² - 8x + 16.',
+    tags: ['productos notables', 'binomio'],
+  },
+  {
+    id: 'mate-l9-q3', subjectId: 'matematicas', lessonId: 'mate-l9', difficulty: 'intermedio',
+    prompt: '¿Cuál es el desarrollo de (x + 7)(x - 7)?',
+    options: [{ id: 'a', text: 'x² - 49' }, { id: 'b', text: 'x² + 49' }, { id: 'c', text: 'x² - 14x + 49' }, { id: 'd', text: 'x² + 14x + 49' }],
+    correctOptionId: 'a', explanation: '(a + b)(a - b) = a² - b². Con a=x, b=7: x² - 7² = x² - 49.',
+    tags: ['productos notables', 'diferencia de cuadrados'],
+  },
+  {
+    id: 'mate-l9-q4', subjectId: 'matematicas', lessonId: 'mate-l9', difficulty: 'intermedio',
+    prompt: 'Factoriza la expresión x² - 16.',
+    options: [{ id: 'a', text: '(x - 4)²' }, { id: 'b', text: '(x + 4)(x - 4)' }, { id: 'c', text: '(x + 4)²' }, { id: 'd', text: '(x - 16)(x + 1)' }],
+    correctOptionId: 'b', explanation: 'x² - 16 es una diferencia de cuadrados: x² - 4² = (x + 4)(x - 4).',
+    tags: ['factorizacion', 'diferencia de cuadrados'],
+  },
+  {
+    id: 'mate-l9-q5', subjectId: 'matematicas', lessonId: 'mate-l9', difficulty: 'avanzado',
+    prompt: 'Factoriza la expresión x² + 6x + 9.',
+    options: [{ id: 'a', text: '(x + 3)(x - 3)' }, { id: 'b', text: '(x + 3)²' }, { id: 'c', text: '(x - 3)²' }, { id: 'd', text: '(x + 9)(x + 1)' }],
+    correctOptionId: 'b', explanation: 'x² + 6x + 9 es un trinomio cuadrado perfecto: x² + 2(3)(x) + 3² = (x + 3)².',
+    tags: ['factorizacion', 'trinomio cuadrado perfecto'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
