@@ -239,6 +239,81 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'c', explanation: 'Si el discriminante es negativo, la raíz cuadrada no es un número real, por lo que no hay soluciones reales.',
     tags: ['ecuacion cuadratica', 'discriminante'],
   },
+
+    // --- MATEMÁTICAS L7 ---
+  {
+    id: 'mate-l7-q1', subjectId: 'matematicas', lessonId: 'mate-l7', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula del Teorema de Pitágoras?',
+    options: [{ id: 'a', text: 'c² = a² + b²' }, { id: 'b', text: 'c = a + b' }, { id: 'c', text: 'a² = c² + b²' }, { id: 'd', text: 'b² = c² + a²' }],
+    correctOptionId: 'a', explanation: 'El Teorema de Pitágoras establece que la hipotenusa al cuadrado es igual a la suma de los cuadrados de los catetos: c² = a² + b².',
+    tags: ['pitagoras', 'formula'],
+  },
+  {
+    id: 'mate-l7-q2', subjectId: 'matematicas', lessonId: 'mate-l7', difficulty: 'basico',
+    prompt: 'Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?',
+    options: [{ id: 'a', text: '10 cm' }, { id: 'b', text: '14 cm' }, { id: 'c', text: '48 cm' }, { id: 'd', text: '12 cm' }],
+    correctOptionId: 'a', explanation: 'c² = 6² + 8² = 36 + 64 = 100 → c = √100 = 10 cm.',
+    distractorsExplanation: { b: '14 es la suma de los catetos.', c: '48 es el producto.', d: '12 es un error de cálculo.' },
+    tags: ['pitagoras', 'hipotenusa'],
+  },
+  {
+    id: 'mate-l7-q3', subjectId: 'matematicas', lessonId: 'mate-l7', difficulty: 'intermedio',
+    prompt: 'Una escalera de 5 m de largo está apoyada contra una pared. Si la base de la escalera está a 3 m de la pared, ¿a qué altura llega la escalera?',
+    options: [{ id: 'a', text: '4 m' }, { id: 'b', text: '2 m' }, { id: 'c', text: '6 m' }, { id: 'd', text: '8 m' }],
+    correctOptionId: 'a', explanation: 'La escalera es la hipotenusa (c = 5), la base es un cateto (b = 3). Altura: a = √(5² - 3²) = √(25 - 9) = √16 = 4 m.',
+    tags: ['pitagoras', 'problema'],
+  },
+  {
+    id: 'mate-l7-q4', subjectId: 'matematicas', lessonId: 'mate-l7', difficulty: 'intermedio',
+    prompt: 'En un triángulo rectángulo, la hipotenusa mide 13 cm y un cateto mide 5 cm. ¿Cuánto mide el otro cateto?',
+    options: [{ id: 'a', text: '12 cm' }, { id: 'b', text: '8 cm' }, { id: 'c', text: '18 cm' }, { id: 'd', text: '10 cm' }],
+    correctOptionId: 'a', explanation: 'a = √(c² - b²) = √(13² - 5²) = √(169 - 25) = √144 = 12 cm.',
+    tags: ['pitagoras', 'cateto'],
+  },
+  {
+    id: 'mate-l7-q5', subjectId: 'matematicas', lessonId: 'mate-l7', difficulty: 'avanzado',
+    prompt: 'Un televisor tiene una pantalla de 40 pulgadas de diagonal. Si el ancho es de 32 pulgadas, ¿cuál es la altura?',
+    options: [{ id: 'a', text: '24 pulgadas' }, { id: 'b', text: '20 pulgadas' }, { id: 'c', text: '28 pulgadas' }, { id: 'd', text: '30 pulgadas' }],
+    correctOptionId: 'a', explanation: 'La diagonal es la hipotenusa (c = 40), el ancho es un cateto (b = 32). Altura: a = √(40² - 32²) = √(1600 - 1024) = √576 = 24 pulgadas.',
+    tags: ['pitagoras', 'problema'],
+  },
+
+    // --- MATEMÁTICAS L8 ---
+  {
+    id: 'mate-l8-q1', subjectId: 'matematicas', lessonId: 'mate-l8', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula del seno?',
+    options: [{ id: 'a', text: 'sen θ = cateto adyacente / hipotenusa' }, { id: 'b', text: 'sen θ = cateto opuesto / hipotenusa' }, { id: 'c', text: 'sen θ = cateto opuesto / cateto adyacente' }, { id: 'd', text: 'sen θ = hipotenusa / cateto opuesto' }],
+    correctOptionId: 'b', explanation: 'El seno es la razón entre el cateto opuesto y la hipotenusa: sen θ = op / hip.',
+    tags: ['trigonometria', 'seno'],
+  },
+  {
+    id: 'mate-l8-q2', subjectId: 'matematicas', lessonId: 'mate-l8', difficulty: 'basico',
+    prompt: 'En un triángulo rectángulo, el cateto adyacente mide 4 y la hipotenusa mide 5. ¿Cuál es el coseno del ángulo?',
+    options: [{ id: 'a', text: '0.8' }, { id: 'b', text: '0.6' }, { id: 'c', text: '1.25' }, { id: 'd', text: '0.5' }],
+    correctOptionId: 'a', explanation: 'cos θ = adyacente / hipotenusa = 4 / 5 = 0.8.',
+    tags: ['trigonometria', 'coseno'],
+  },
+  {
+    id: 'mate-l8-q3', subjectId: 'matematicas', lessonId: 'mate-l8', difficulty: 'intermedio',
+    prompt: 'Si el cateto opuesto mide 6 y el cateto adyacente mide 8, ¿cuál es la tangente del ángulo?',
+    options: [{ id: 'a', text: '0.75' }, { id: 'b', text: '1.33' }, { id: 'c', text: '0.6' }, { id: 'd', text: '1.5' }],
+    correctOptionId: 'a', explanation: 'tan θ = opuesto / adyacente = 6 / 8 = 0.75.',
+    tags: ['trigonometria', 'tangente'],
+  },
+  {
+    id: 'mate-l8-q4', subjectId: 'matematicas', lessonId: 'mate-l8', difficulty: 'intermedio',
+    prompt: '¿Qué significa la regla SOH-CAH-TOA?',
+    options: [{ id: 'a', text: 'Una fórmula para calcular áreas.' }, { id: 'b', text: 'Una regla mnemotécnica para recordar las funciones trigonométricas.' }, { id: 'c', text: 'Un teorema de geometría.' }, { id: 'd', text: 'Una unidad de medida.' }],
+    correctOptionId: 'b', explanation: 'SOH-CAH-TOA es una regla para recordar: Sen=Op/Hip, Cos=Ady/Hip, Tan=Op/Ady.',
+    tags: ['trigonometria', 'regla'],
+  },
+  {
+    id: 'mate-l8-q5', subjectId: 'matematicas', lessonId: 'mate-l8', difficulty: 'avanzado',
+    prompt: 'Un edificio proyecta una sombra de 20 m. Si el ángulo de elevación del sol es de 30°, ¿cuál es la altura del edificio? (Usa tan 30° = 0.577)',
+    options: [{ id: 'a', text: '11.54 m' }, { id: 'b', text: '10 m' }, { id: 'c', text: '34.64 m' }, { id: 'd', text: '20 m' }],
+    correctOptionId: 'a', explanation: 'tan 30° = altura / sombra → 0.577 = altura / 20 → altura = 0.577 × 20 = 11.54 m.',
+    tags: ['trigonometria', 'problema'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
