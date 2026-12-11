@@ -850,6 +850,80 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['caida libre', 'gravedad'],
   },
 
+    // --- FÍSICA L6 ---
+  {
+    id: 'fis-l6-q1', subjectId: 'fisica', lessonId: 'fis-l6', difficulty: 'basico',
+    prompt: '¿Qué componente del peso actúa a lo largo del plano inclinado?',
+    options: [{ id: 'a', text: 'La fuerza normal' }, { id: 'b', text: 'La fuerza paralela' }, { id: 'c', text: 'La fuerza centrípeta' }, { id: 'd', text: 'La fuerza de rozamiento' }],
+    correctOptionId: 'b', explanation: 'La fuerza paralela (F∥ = P·senθ) es la componente que actúa a lo largo del plano.',
+    tags: ['plano inclinado', 'fuerzas'],
+  },
+  {
+    id: 'fis-l6-q2', subjectId: 'fisica', lessonId: 'fis-l6', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la fuerza normal en un plano inclinado?',
+    options: [{ id: 'a', text: 'N = P · sen(θ)' }, { id: 'b', text: 'N = P · cos(θ)' }, { id: 'c', text: 'N = P · tan(θ)' }, { id: 'd', text: 'N = P + θ' }],
+    correctOptionId: 'b', explanation: 'La fuerza normal es perpendicular al plano y se calcula como N = P · cos(θ).',
+    tags: ['plano inclinado', 'normal'],
+  },
+  {
+    id: 'fis-l6-q3', subjectId: 'fisica', lessonId: 'fis-l6', difficulty: 'intermedio',
+    prompt: 'Un objeto de 5 kg está en un plano inclinado a 45°. ¿Cuál es la fuerza paralela? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '34.6 N' }, { id: 'b', text: '49 N' }, { id: 'c', text: '24.5 N' }, { id: 'd', text: '10 N' }],
+    correctOptionId: 'a', explanation: 'P = 5 × 9.8 = 49 N. F∥ = 49 × sen(45°) = 49 × 0.707 ≈ 34.6 N.',
+    tags: ['plano inclinado', 'fuerza paralela'],
+  },
+  {
+    id: 'fis-l6-q4', subjectId: 'fisica', lessonId: 'fis-l6', difficulty: 'intermedio',
+    prompt: 'Si el ángulo de un plano inclinado aumenta, ¿qué pasa con la fuerza normal?',
+    options: [{ id: 'a', text: 'Aumenta.' }, { id: 'b', text: 'Disminuye.' }, { id: 'c', text: 'Se mantiene igual.' }, { id: 'd', text: 'Se vuelve cero.' }],
+    correctOptionId: 'b', explanation: 'N = P·cos(θ). A mayor ángulo, el coseno disminuye, por lo que la fuerza normal disminuye.',
+    tags: ['plano inclinado', 'normal'],
+  },
+  {
+    id: 'fis-l6-q5', subjectId: 'fisica', lessonId: 'fis-l6', difficulty: 'avanzado',
+    prompt: 'Un objeto de 2 kg está en un plano inclinado a 60°. ¿Cuál es la aceleración del objeto? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '8.49 m/s²' }, { id: 'b', text: '4.9 m/s²' }, { id: 'c', text: '9.8 m/s²' }, { id: 'd', text: '2.45 m/s²' }],
+    correctOptionId: 'a', explanation: 'a = g · sen(θ) = 9.8 × sen(60°) = 9.8 × 0.866 ≈ 8.49 m/s².',
+    tags: ['plano inclinado', 'aceleracion'],
+  },
+
+    // --- FÍSICA L7 ---
+  {
+    id: 'fis-l7-q1', subjectId: 'fisica', lessonId: 'fis-l7', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la Ley de Ohm?',
+    options: [{ id: 'a', text: 'I = V / R' }, { id: 'b', text: 'I = V · R' }, { id: 'c', text: 'I = R / V' }, { id: 'd', text: 'I = V + R' }],
+    correctOptionId: 'a', explanation: 'La Ley de Ohm establece que la corriente es igual al voltaje dividido por la resistencia: I = V / R.',
+    tags: ['ley de ohm'],
+  },
+  {
+    id: 'fis-l7-q2', subjectId: 'fisica', lessonId: 'fis-l7', difficulty: 'basico',
+    prompt: 'En un circuito en serie, ¿qué magnitud es la misma en todos los componentes?',
+    options: [{ id: 'a', text: 'El voltaje' }, { id: 'b', text: 'La corriente' }, { id: 'c', text: 'La resistencia' }, { id: 'd', text: 'La potencia' }],
+    correctOptionId: 'b', explanation: 'En un circuito en serie, la corriente es la misma en todos los componentes, porque solo hay un camino para los electrones.',
+    tags: ['circuitos', 'serie'],
+  },
+  {
+    id: 'fis-l7-q3', subjectId: 'fisica', lessonId: 'fis-l7', difficulty: 'intermedio',
+    prompt: 'Un circuito tiene un voltaje de 24 V y una resistencia de 6 Ω. ¿Cuál es la corriente?',
+    options: [{ id: 'a', text: '4 A' }, { id: 'b', text: '144 A' }, { id: 'c', text: '0.25 A' }, { id: 'd', text: '30 A' }],
+    correctOptionId: 'a', explanation: 'I = V / R = 24 / 6 = 4 A.',
+    tags: ['ley de ohm', 'calculo'],
+  },
+  {
+    id: 'fis-l7-q4', subjectId: 'fisica', lessonId: 'fis-l7', difficulty: 'intermedio',
+    prompt: 'En un circuito en paralelo, ¿qué magnitud es la misma en todas las ramas?',
+    options: [{ id: 'a', text: 'La corriente' }, { id: 'b', text: 'La resistencia' }, { id: 'c', text: 'El voltaje' }, { id: 'd', text: 'La potencia' }],
+    correctOptionId: 'c', explanation: 'En un circuito en paralelo, el voltaje es el mismo en todas las ramas, porque están conectadas a los mismos puntos de la fuente.',
+    tags: ['circuitos', 'paralelo'],
+  },
+  {
+    id: 'fis-l7-q5', subjectId: 'fisica', lessonId: 'fis-l7', difficulty: 'avanzado',
+    prompt: 'Si en un circuito en serie se funde una bombilla, ¿qué pasa con las demás?',
+    options: [{ id: 'a', text: 'Siguen funcionando normalmente.' }, { id: 'b', text: 'Se apagan todas, porque se interrumpe el circuito.' }, { id: 'c', text: 'Brillan más.' }, { id: 'd', text: 'Se queman también.' }],
+    correctOptionId: 'b', explanation: 'En un circuito en serie, si un componente falla, se interrumpe el único camino de la corriente, por lo que todo el circuito se apaga.',
+    tags: ['circuitos', 'serie'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },

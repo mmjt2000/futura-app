@@ -19,6 +19,14 @@ export function OhmLab() {
         <h1 className="text-2xl font-bold text-ink-900">⚡ Electricidad</h1>
         <p className="text-sm text-ink-500 mt-1">Ley de Ohm y tipos de circuitos.</p>
       </div>
+    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center mb-4">
+  <p className="text-sm text-blue-900 font-medium mb-1">
+    💡 ¿No recuerdas las fórmulas?
+  </p>
+  <Link to="/leccion/fis-l7" className="text-sm font-bold text-blue-700 underline">
+    Repasa la teoría aquí →
+  </Link>
+</div>
 
       {/* SECTION 1 : Ley de Ohm */}
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-6">

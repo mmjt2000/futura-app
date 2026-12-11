@@ -26,6 +26,15 @@ export function PhysLab() {
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+
+    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center mb-4">
+  <p className="text-sm text-blue-900 font-medium mb-1">
+    💡 ¿No recuerdas las fórmulas?
+  </p>
+  <Link to="/leccion/fis-l6" className="text-sm font-bold text-blue-700 underline">
+    Repasa la teoría aquí →
+  </Link>
+</div>
         
         {/* Visuel */}
         <div className="relative h-56 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
