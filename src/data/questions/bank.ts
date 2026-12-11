@@ -1557,6 +1557,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['guerras', 'consecuencias'],
   },
 
+    // --- HISTORIA L7 ---
+  {
+    id: 'hist-l7-q1', subjectId: 'historia', lessonId: 'hist-l7', difficulty: 'basico',
+    prompt: '¿Qué es la globalización?',
+    options: [{ id: 'a', text: 'El aislamiento de los países.' }, { id: 'b', text: 'La interconexión económica, política y cultural entre países.' }, { id: 'c', text: 'Una guerra mundial.' }, { id: 'd', text: 'Un tipo de gobierno.' }],
+    correctOptionId: 'b', explanation: 'La globalización es el proceso de interconexión entre países en aspectos económicos, políticos, sociales y culturales.',
+    tags: ['globalizacion'],
+  },
+  {
+    id: 'hist-l7-q2', subjectId: 'historia', lessonId: 'hist-l7', difficulty: 'basico',
+    prompt: '¿Qué evento aceleró la globalización en la segunda mitad del siglo XX?',
+    options: [{ id: 'a', text: 'La caída del Muro de Berlín (1989).' }, { id: 'b', text: 'La Revolución Industrial.' }, { id: 'c', text: 'La Primera Guerra Mundial.' }, { id: 'd', text: 'El descubrimiento de América.' }],
+    correctOptionId: 'a', explanation: 'La caída del Muro de Berlín y el fin de la Guerra Fría aceleraron la globalización.',
+    tags: ['globalizacion', 'historia'],
+  },
+  {
+    id: 'hist-l7-q3', subjectId: 'historia', lessonId: 'hist-l7', difficulty: 'intermedio',
+    prompt: '¿Cuál es una desventaja de la globalización?',
+    options: [{ id: 'a', text: 'Mayor acceso a la tecnología.' }, { id: 'b', text: 'Aumento de la desigualdad económica.' }, { id: 'c', text: 'Comunicación instantánea.' }, { id: 'd', text: 'Intercambio cultural.' }],
+    correctOptionId: 'b', explanation: 'La globalización puede aumentar la desigualdad entre países ricos y pobres, y dentro de ellos.',
+    tags: ['globalizacion', 'desventajas'],
+  },
+  {
+    id: 'hist-l7-q4', subjectId: 'historia', lessonId: 'hist-l7', difficulty: 'intermedio',
+    prompt: '¿Qué organización internacional fue creada para mantener la paz tras la Segunda Guerra Mundial?',
+    options: [{ id: 'a', text: 'La OMC' }, { id: 'b', text: 'La ONU' }, { id: 'c', text: 'La OTAN' }, { id: 'd', text: 'El FMI' }],
+    correctOptionId: 'b', explanation: 'La ONU fue creada en 1945 para mantener la paz y la seguridad internacional.',
+    tags: ['globalizacion', 'onu'],
+  },
+  {
+    id: 'hist-l7-q5', subjectId: 'historia', lessonId: 'hist-l7', difficulty: 'avanzado',
+    prompt: '¿Cuál de los siguientes es un desafío del siglo XXI relacionado con la globalización?',
+    options: [{ id: 'a', text: 'La esclavitud en Roma.' }, { id: 'b', text: 'El cambio climático y la brecha digital.' }, { id: 'c', text: 'La caída del Imperio Romano.' }, { id: 'd', text: 'La Revolución Francesa.' }],
+    correctOptionId: 'b', explanation: 'El cambio climático y la brecha digital son desafíos actuales vinculados a la globalización.',
+    tags: ['globalizacion', 'desafios'],
+  },
+
   // --- GEOGRAFÍA L1 ---
   { id: 'geo-l1-q1', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Cuál es el factor climático que depende de la distancia al ecuador?', options: [{ id: 'a', text: 'Altitud' }, { id: 'b', text: 'Latitud' }, { id: 'c', text: 'Cercanía al mar' }, { id: 'd', text: 'Corrientes marinas' }], correctOptionId: 'b', explanation: 'La latitud determina la inclinación de los rayos solares.', tags: ['clima'] },
   { id: 'geo-l1-q2', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Qué diferencia hay entre clima y tiempo atmosférico?', options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'El clima es a corto plazo y el tiempo a largo plazo.' }, { id: 'c', text: 'El tiempo es a corto plazo y el clima a largo plazo.' }, { id: 'd', text: 'El clima solo existe en la costa.' }], correctOptionId: 'c', explanation: 'El tiempo es el estado actual; el clima es el promedio histórico.', tags: ['clima'] },
