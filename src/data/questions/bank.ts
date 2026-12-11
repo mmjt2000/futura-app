@@ -1129,6 +1129,80 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['velocidad', 'conversion', 'problema'],
   },
 
+    // --- HABILIDAD MATEMÁTICA L5 ---
+  {
+    id: 'habmat-l5-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'basico',
+    prompt: 'Si giras la letra "T" 180°, ¿cómo se ve?',
+    options: [{ id: 'a', text: 'Igual que la T original.' }, { id: 'b', text: 'Como una T invertida.' }, { id: 'c', text: 'Como una L.' }, { id: 'd', text: 'Como una T acostada.' }],
+    correctOptionId: 'b', explanation: 'Al girar 180°, la T se invierte verticalmente (la barra horizontal queda abajo).',
+    tags: ['series espaciales', 'rotacion'],
+  },
+  {
+    id: 'habmat-l5-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'basico',
+    prompt: '¿Cuál es el reflejo en un espejo de la letra "b"?',
+    options: [{ id: 'a', text: 'b' }, { id: 'b', text: 'd' }, { id: 'c', text: 'p' }, { id: 'd', text: 'q' }],
+    correctOptionId: 'b', explanation: 'El reflejo de "b" en un espejo vertical es "d" (se invierte horizontalmente).',
+    tags: ['series espaciales', 'reflexion'],
+  },
+  {
+    id: 'habmat-l5-q3', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+    prompt: 'Si tienes un cubo y lo giras 90° hacia la derecha, ¿qué pasa con la cara superior?',
+    options: [{ id: 'a', text: 'Sigue siendo la cara superior.' }, { id: 'b', text: 'Se convierte en la cara lateral derecha.' }, { id: 'c', text: 'Se convierte en la cara inferior.' }, { id: 'd', text: 'Desaparece.' }],
+    correctOptionId: 'b', explanation: 'Al girar el cubo 90° hacia la derecha, la cara superior se mueve a la posición lateral derecha.',
+    tags: ['series espaciales', 'cubo'],
+  },
+  {
+    id: 'habmat-l5-q4', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+    prompt: '¿Qué tipo de transformación convierte una "p" en una "q"?',
+    options: [{ id: 'a', text: 'Rotación de 180°' }, { id: 'b', text: 'Reflexión vertical (espejo)' }, { id: 'c', text: 'Reflexión horizontal (eje X)' }, { id: 'd', text: 'Traslación' }],
+    correctOptionId: 'a', explanation: 'Al girar la letra "p" 180°, se convierte en "q".',
+    tags: ['series espaciales', 'transformaciones'],
+  },
+  {
+    id: 'habmat-l5-q5', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'avanzado',
+    prompt: 'Tienes un dado normal (caras opuestas suman 7). Si la cara superior es 2 y la frontal es 3, ¿qué número está en la cara inferior?',
+    options: [{ id: 'a', text: '5' }, { id: 'b', text: '4' }, { id: 'c', text: '6' }, { id: 'd', text: '1' }],
+    correctOptionId: 'a', explanation: 'En un dado normal, las caras opuestas suman 7. Si la superior es 2, la inferior es 7 - 2 = 5.',
+    tags: ['series espaciales', 'dado'],
+  },
+
+    // --- HABILIDAD MATEMÁTICA L6 ---
+  {
+    id: 'habmat-l6-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l6', difficulty: 'basico',
+    prompt: '¿Qué es un silogismo?',
+    options: [{ id: 'a', text: 'Una operación matemática.' }, { id: 'b', text: 'Un argumento con dos premisas y una conclusión.' }, { id: 'c', text: 'Un tipo de número.' }, { id: 'd', text: 'Una figura geométrica.' }],
+    correctOptionId: 'b', explanation: 'Un silogismo es un argumento lógico con dos premisas que llevan a una conclusión.',
+    tags: ['logica', 'silogismo'],
+  },
+  {
+    id: 'habmat-l6-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l6', difficulty: 'basico',
+    prompt: 'Si "todos los gatos son felinos" y "todos los felinos son mamíferos", ¿qué se concluye?',
+    options: [{ id: 'a', text: 'Todos los gatos son mamíferos.' }, { id: 'b', text: 'Algunos gatos son mamíferos.' }, { id: 'c', text: 'Ningún gato es mamífero.' }, { id: 'd', text: 'No se puede concluir nada.' }],
+    correctOptionId: 'a', explanation: 'Si todos los gatos son felinos y todos los felinos son mamíferos, entonces todos los gatos son mamíferos (silogismo válido).',
+    tags: ['logica', 'silogismo'],
+  },
+  {
+    id: 'habmat-l6-q3', subjectId: 'habilidad-matematica', lessonId: 'habmat-l6', difficulty: 'intermedio',
+    prompt: 'Analiza: "Si estudias, apruebas. Aprobaste, entonces estudiaste." ¿Es un razonamiento válido?',
+    options: [{ id: 'a', text: 'Sí, es válido.' }, { id: 'b', text: 'No, porque podrías haber aprobado por otra razón (copia, suerte, etc.).' }, { id: 'c', text: 'No, porque estudiar no sirve.' }, { id: 'd', text: 'Sí, porque es una regla matemática.' }],
+    correctOptionId: 'b', explanation: 'Es un error lógico llamado "afirmar el consecuente". Aprobar no implica necesariamente haber estudiado (podrías haber copiado).',
+    tags: ['logica', 'falacias'],
+  },
+  {
+    id: 'habmat-l6-q4', subjectId: 'habilidad-matematica', lessonId: 'habmat-l6', difficulty: 'intermedio',
+    prompt: 'Si "ningún reptil tiene plumas" y "algunas aves no vuelan", ¿qué se puede concluir?',
+    options: [{ id: 'a', text: 'Ningún reptil es ave.' }, { id: 'b', text: 'Algunos reptiles vuelan.' }, { id: 'c', text: 'Todas las aves tienen plumas.' }, { id: 'd', text: 'No hay relación entre reptiles y aves.' }],
+    correctOptionId: 'a', explanation: 'Si ningún reptil tiene plumas y las aves tienen plumas (implícito en "aves"), entonces ningún reptil es ave.',
+    tags: ['logica', 'silogismo'],
+  },
+  {
+    id: 'habmat-l6-q5', subjectId: 'habilidad-matematica', lessonId: 'habmat-l6', difficulty: 'avanzado',
+    prompt: 'En un pueblo hay dos tipos de personas: los que siempre dicen la verdad y los que siempre mienten. Un habitante dice: "Yo soy mentiroso". ¿Qué tipo es?',
+    options: [{ id: 'a', text: 'Es un mentiroso.' }, { id: 'b', text: 'Es un veraz.' }, { id: 'c', text: 'Es imposible de determinar.' }, { id: 'd', text: 'Es una paradoja sin solución.' }],
+    correctOptionId: 'd', explanation: 'Si dice la verdad, entonces es mentiroso (contradicción). Si miente, entonces dice la verdad (contradicción). Es una paradoja clásica.',
+    tags: ['logica', 'paradojas'],
+  },
+
   // --- HABILIDAD VERBAL L1 ---
   { id: 'habver-l1-q1', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Pájaro es a volar como pez es a...', options: [{ id: 'a', text: 'comer' }, { id: 'b', text: 'nadar' }, { id: 'c', text: 'respirar' }, { id: 'd', text: 'saltar' }], correctOptionId: 'b', explanation: 'Relación: animal y su acción principal de desplazamiento.', tags: ['analogias'] },
   { id: 'habver-l1-q2', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'basico', prompt: 'Médico es a hospital como maestro es a...', options: [{ id: 'a', text: 'libro' }, { id: 'b', text: 'escuela' }, { id: 'c', text: 'alumno' }, { id: 'd', text: 'examen' }], correctOptionId: 'b', explanation: 'Relación: profesional y su lugar de trabajo.', tags: ['analogias'] },

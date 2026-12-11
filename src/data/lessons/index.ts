@@ -29,6 +29,8 @@ import { habMatL1 } from './habilidad-matematica/l1-sucesiones';
 import { habMatL2 } from './habilidad-matematica/l2-logica';
 import { habMatL3 } from './habilidad-matematica/l3-proporciones';
 import { habMatL4 } from './habilidad-matematica/l4-velocidad';
+import { habMatL5 } from './habilidad-matematica/l5-espacial';
+import { habMatL6 } from './habilidad-matematica/l6-logica-avanzada';
 import { habVerL1 } from './habilidad-verbal/l1-analogias';
 import { habVerL2 } from './habilidad-verbal/l2-vocabulario';
 import { habVerL3 } from './habilidad-verbal/l3-sinonimos';
@@ -58,7 +60,7 @@ import { civL4 } from './formacion-civica/l4-paz';
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8,
   espL1, espL2, espL3, espL4, espL5, espL6,
-  habMatL1, habMatL2, habMatL3, habMatL4,
+  habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4, bioL5,
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7,
