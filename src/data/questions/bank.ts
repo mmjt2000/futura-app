@@ -729,6 +729,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['adn', 'secuencia'],
   },
 
+    // --- BIOLOGÍA L6 ---
+  {
+    id: 'bio-l6-q1', subjectId: 'biologia', lessonId: 'bio-l6', difficulty: 'basico',
+    prompt: '¿Qué organelo es responsable de la fotosíntesis?',
+    options: [{ id: 'a', text: 'Mitocondria' }, { id: 'b', text: 'Cloroplasto' }, { id: 'c', text: 'Núcleo' }, { id: 'd', text: 'Ribosoma' }],
+    correctOptionId: 'b', explanation: 'La fotosíntesis ocurre en los cloroplastos, que contienen clorofila.',
+    tags: ['fotosintesis', 'cloroplasto'],
+  },
+  {
+    id: 'bio-l6-q2', subjectId: 'biologia', lessonId: 'bio-l6', difficulty: 'basico',
+    prompt: '¿Qué organelo es responsable de la respiración celular?',
+    options: [{ id: 'a', text: 'Cloroplasto' }, { id: 'b', text: 'Mitocondria' }, { id: 'c', text: 'Lisosoma' }, { id: 'd', text: 'Vacuola' }],
+    correctOptionId: 'b', explanation: 'La respiración celular ocurre en las mitocondrias, donde se produce ATP.',
+    tags: ['respiracion', 'mitocondria'],
+  },
+  {
+    id: 'bio-l6-q3', subjectId: 'biologia', lessonId: 'bio-l6', difficulty: 'intermedio',
+    prompt: '¿Cuál es la ecuación general de la fotosíntesis?',
+    options: [{ id: 'a', text: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O' }, { id: 'b', text: '6CO₂ + 6H₂O + luz → C₆H₁₂O₆ + 6O₂' }, { id: 'c', text: 'CO₂ + H₂O → glucosa' }, { id: 'd', text: '6O₂ + glucosa → energía' }],
+    correctOptionId: 'b', explanation: 'La fotosíntesis produce glucosa y oxígeno a partir de CO₂, agua y luz solar.',
+    tags: ['fotosintesis', 'ecuacion'],
+  },
+  {
+    id: 'bio-l6-q4', subjectId: 'biologia', lessonId: 'bio-l6', difficulty: 'intermedio',
+    prompt: '¿Qué pigmento captura la luz solar en la fotosíntesis?',
+    options: [{ id: 'a', text: 'Hemoglobina' }, { id: 'b', text: 'Clorofila' }, { id: 'c', text: 'Melanina' }, { id: 'd', text: 'Caroteno' }],
+    correctOptionId: 'b', explanation: 'La clorofila es el pigmento verde que captura la energía de la luz solar.',
+    tags: ['fotosintesis', 'clorofila'],
+  },
+  {
+    id: 'bio-l6-q5', subjectId: 'biologia', lessonId: 'bio-l6', difficulty: 'avanzado',
+    prompt: '¿Cómo se relacionan la fotosíntesis y la respiración celular?',
+    options: [{ id: 'a', text: 'Son procesos independientes.' }, { id: 'b', text: 'Los productos de uno son los reactivos del otro.' }, { id: 'c', text: 'La respiración produce glucosa.' }, { id: 'd', text: 'La fotosíntesis produce CO₂.' }],
+    correctOptionId: 'b', explanation: 'La fotosíntesis produce glucosa y O₂, que son utilizados por la respiración celular; esta produce CO₂ y H₂O, que son utilizados por la fotosíntesis.',
+    tags: ['fotosintesis', 'respiracion', 'relacion'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
