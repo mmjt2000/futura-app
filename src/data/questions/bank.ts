@@ -999,6 +999,80 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['circuitos', 'serie'],
   },
 
+    // --- FÍSICA L8 ---
+  {
+    id: 'fis-l8-q1', subjectId: 'fisica', lessonId: 'fis-l8', difficulty: 'basico',
+    prompt: '¿Qué tipo de onda es el sonido?',
+    options: [{ id: 'a', text: 'Electromagnética' }, { id: 'b', text: 'Mecánica' }, { id: 'c', text: 'Luminosa' }, { id: 'd', text: 'Nuclear' }],
+    correctOptionId: 'b', explanation: 'El sonido es una onda mecánica, necesita un medio (aire, agua, sólido) para propagarse.',
+    tags: ['ondas', 'sonido'],
+  },
+  {
+    id: 'fis-l8-q2', subjectId: 'fisica', lessonId: 'fis-l8', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la velocidad de una onda?',
+    options: [{ id: 'a', text: 'v = λ / f' }, { id: 'b', text: 'v = λ · f' }, { id: 'c', text: 'v = f / λ' }, { id: 'd', text: 'v = λ + f' }],
+    correctOptionId: 'b', explanation: 'La velocidad de una onda es igual a la longitud de onda multiplicada por la frecuencia: v = λ · f.',
+    tags: ['ondas', 'formula'],
+  },
+  {
+    id: 'fis-l8-q3', subjectId: 'fisica', lessonId: 'fis-l8', difficulty: 'intermedio',
+    prompt: 'Una onda tiene una frecuencia de 10 Hz y una longitud de onda de 5 m. ¿Cuál es su velocidad?',
+    options: [{ id: 'a', text: '50 m/s' }, { id: 'b', text: '2 m/s' }, { id: 'c', text: '15 m/s' }, { id: 'd', text: '0.5 m/s' }],
+    correctOptionId: 'a', explanation: 'v = λ · f = 5 × 10 = 50 m/s.',
+    tags: ['ondas', 'calculo'],
+  },
+  {
+    id: 'fis-l8-q4', subjectId: 'fisica', lessonId: 'fis-l8', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes es una onda electromagnética?',
+    options: [{ id: 'a', text: 'El sonido' }, { id: 'b', text: 'Las olas del mar' }, { id: 'c', text: 'La luz' }, { id: 'd', text: 'Una cuerda vibrante' }],
+    correctOptionId: 'c', explanation: 'La luz es una onda electromagnética, no necesita medio para propagarse.',
+    tags: ['ondas', 'electromagnetica'],
+  },
+  {
+    id: 'fis-l8-q5', subjectId: 'fisica', lessonId: 'fis-l8', difficulty: 'avanzado',
+    prompt: '¿Por qué no podemos escuchar el sonido en el espacio (vacío)?',
+    options: [{ id: 'a', text: 'Porque el sonido es demasiado rápido.' }, { id: 'b', text: 'Porque el sonido necesita un medio material para propagarse.' }, { id: 'c', text: 'Porque el espacio es muy frío.' }, { id: 'd', text: 'Porque no hay gravedad.' }],
+    correctOptionId: 'b', explanation: 'El sonido es una onda mecánica que necesita un medio (aire, agua, sólido). En el vacío no hay medio, por lo que no se propaga.',
+    tags: ['ondas', 'sonido'],
+  },
+
+    // --- FÍSICA L9 ---
+  {
+    id: 'fis-l9-q1', subjectId: 'fisica', lessonId: 'fis-l9', difficulty: 'basico',
+    prompt: '¿Qué es la temperatura?',
+    options: [{ id: 'a', text: 'La energía transferida entre cuerpos.' }, { id: 'b', text: 'La medida de la energía cinética promedio de las partículas.' }, { id: 'c', text: 'El calor de un cuerpo.' }, { id: 'd', text: 'La masa de un cuerpo.' }],
+    correctOptionId: 'b', explanation: 'La temperatura mide la energía cinética promedio de las partículas de un cuerpo.',
+    tags: ['calor', 'temperatura'],
+  },
+  {
+    id: 'fis-l9-q2', subjectId: 'fisica', lessonId: 'fis-l9', difficulty: 'basico',
+    prompt: '¿Cuál es la forma de transferencia de calor por contacto directo?',
+    options: [{ id: 'a', text: 'Convección' }, { id: 'b', text: 'Radiación' }, { id: 'c', text: 'Conducción' }, { id: 'd', text: 'Evaporación' }],
+    correctOptionId: 'c', explanation: 'La conducción es la transferencia de calor por contacto directo entre cuerpos.',
+    tags: ['calor', 'conduccion'],
+  },
+  {
+    id: 'fis-l9-q3', subjectId: 'fisica', lessonId: 'fis-l9', difficulty: 'intermedio',
+    prompt: '¿En qué escala el agua hierve a 212 °F?',
+    options: [{ id: 'a', text: 'Celsius' }, { id: 'b', text: 'Kelvin' }, { id: 'c', text: 'Fahrenheit' }, { id: 'd', text: 'Rankine' }],
+    correctOptionId: 'c', explanation: 'En la escala Fahrenheit, el agua hierve a 212 °F (y se congela a 32 °F).',
+    tags: ['calor', 'escalas'],
+  },
+  {
+    id: 'fis-l9-q4', subjectId: 'fisica', lessonId: 'fis-l9', difficulty: 'intermedio',
+    prompt: '¿Cómo se llama la transferencia de calor por ondas electromagnéticas?',
+    options: [{ id: 'a', text: 'Conducción' }, { id: 'b', text: 'Convección' }, { id: 'c', text: 'Radiación' }, { id: 'd', text: 'Sublimación' }],
+    correctOptionId: 'c', explanation: 'La radiación es la transferencia de calor mediante ondas electromagnéticas (como el calor del Sol).',
+    tags: ['calor', 'radiacion'],
+  },
+  {
+    id: 'fis-l9-q5', subjectId: 'fisica', lessonId: 'fis-l9', difficulty: 'avanzado',
+    prompt: 'Si calientas un gas, ¿qué pasa con la velocidad de sus partículas?',
+    options: [{ id: 'a', text: 'Disminuye.' }, { id: 'b', text: 'Aumenta.' }, { id: 'c', text: 'Se mantiene igual.' }, { id: 'd', text: 'Se vuelve cero.' }],
+    correctOptionId: 'b', explanation: 'Según el modelo cinético, al aumentar la temperatura, las partículas se mueven más rápido.',
+    tags: ['calor', 'modelo cinetico'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },
