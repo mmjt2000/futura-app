@@ -8,6 +8,7 @@ import { mateL6 } from './matematicas/l6-algebra';
 import { mateL7 } from './matematicas/l7-pitagoras';
 import { mateL8 } from './matematicas/l8-trigonometria';
 import { mateL9 } from './matematicas/l9-productos-notables';
+import { mateL10 } from './matematicas/l10-semejanza';
 import { espL1 } from './espanol/l1-comprension';
 import { espL2 } from './espanol/l2-gramatica';
 import { espL3 } from './espanol/l3-inferencias';
@@ -65,7 +66,7 @@ import { civL3 } from './formacion-civica/l3-valores';
 import { civL4 } from './formacion-civica/l4-paz';
 
 export const ALL_LESSONS: Lesson[] = [
-  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9,
+  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10,
   espL1, espL2, espL3, espL4, espL5, espL6,
   habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,

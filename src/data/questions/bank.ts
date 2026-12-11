@@ -351,6 +351,44 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'x² + 6x + 9 es un trinomio cuadrado perfecto: x² + 2(3)(x) + 3² = (x + 3)².',
     tags: ['factorizacion', 'trinomio cuadrado perfecto'],
   },
+
+    // --- MATEMÁTICAS L10 ---
+  {
+    id: 'mate-l10-q1', subjectId: 'matematicas', lessonId: 'mate-l10', difficulty: 'basico',
+    prompt: '¿Qué significa que dos triángulos sean semejantes?',
+    options: [{ id: 'a', text: 'Que tienen la misma área.' }, { id: 'b', text: 'Que tienen la misma forma pero diferente tamaño.' }, { id: 'c', text: 'Que son iguales.' }, { id: 'd', text: 'Que tienen el mismo perímetro.' }],
+    correctOptionId: 'b', explanation: 'La semejanza implica misma forma (ángulos iguales) pero diferente tamaño (lados proporcionales).',
+    tags: ['semejanza', 'definicion'],
+  },
+  {
+    id: 'mate-l10-q2', subjectId: 'matematicas', lessonId: 'mate-l10', difficulty: 'basico',
+    prompt: '¿Cuál es un criterio de semejanza de triángulos?',
+    options: [{ id: 'a', text: 'AA (Ángulo-Ángulo)' }, { id: 'b', text: 'AAA (Ángulo-Ángulo-Ángulo)' }, { id: 'c', text: 'SSS (Lado-Lado-Lado)' }, { id: 'd', text: 'Todas las anteriores' }],
+    correctOptionId: 'd', explanation: 'AA, LAL y LLL son criterios de semejanza. AAA también implica semejanza (si dos ángulos son iguales, el tercero también).',
+    tags: ['semejanza', 'criterios'],
+  },
+  {
+    id: 'mate-l10-q3', subjectId: 'matematicas', lessonId: 'mate-l10', difficulty: 'intermedio',
+    prompt: 'Dos triángulos semejantes tienen lados correspondientes de 4 cm y 12 cm. ¿Cuál es la razón de semejanza?',
+    options: [{ id: 'a', text: '3' }, { id: 'b', text: '1/3' }, { id: 'c', text: '8' }, { id: 'd', text: '16' }],
+    correctOptionId: 'a', explanation: 'La razón de semejanza es k = 12 / 4 = 3. El segundo triángulo es 3 veces más grande.',
+    tags: ['semejanza', 'razon'],
+  },
+  {
+    id: 'mate-l10-q4', subjectId: 'matematicas', lessonId: 'mate-l10', difficulty: 'intermedio',
+    prompt: 'Si dos triángulos son semejantes con razón k = 2, y un lado del primer triángulo mide 5 cm, ¿cuánto mide el lado correspondiente del segundo?',
+    options: [{ id: 'a', text: '10 cm' }, { id: 'b', text: '2.5 cm' }, { id: 'c', text: '7 cm' }, { id: 'd', text: '5 cm' }],
+    correctOptionId: 'a', explanation: 'El lado correspondiente mide 5 × 2 = 10 cm.',
+    tags: ['semejanza', 'calculo'],
+  },
+  {
+    id: 'mate-l10-q5', subjectId: 'matematicas', lessonId: 'mate-l10', difficulty: 'avanzado',
+    prompt: 'Un poste de 2 m de altura proyecta una sombra de 3 m. Si al mismo tiempo un edificio proyecta una sombra de 15 m, ¿cuál es la altura del edificio?',
+    options: [{ id: 'a', text: '10 m' }, { id: 'b', text: '7.5 m' }, { id: 'c', text: '30 m' }, { id: 'd', text: '22.5 m' }],
+    correctOptionId: 'a', explanation: 'Los triángulos son semejantes (misma inclinación del sol). Planteamos: 2/3 = x/15. Resolvemos: 2 × 15 / 3 = 10 m.',
+    distractorsExplanation: { b: '7.5 es un error de cálculo.', c: '30 es 2 × 15.', d: '22.5 es un error.' },
+    tags: ['semejanza', 'problema'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
