@@ -1,0 +1,55 @@
+import type { Lesson } from '../../types';
+
+export const espL7: Lesson = {
+  id: 'esp-l7',
+  subjectId: 'espanol',
+  order: 7,
+  title: 'Textos periodísticos y publicitarios',
+  objective: 'Identificar las características y propósitos de las noticias, reportajes, artículos de opinión y anuncios publicitarios.',
+  explanation: [
+    'Los textos periodísticos tienen como objetivo informar sobre hechos de actualidad. Se dividen en:',
+    '• Noticia: Relato breve y objetivo de un hecho reciente. Responde a las preguntas: qué, quién, cuándo, dónde, por qué y cómo.',
+    '• Reportaje: Investigación más profunda sobre un tema, con entrevistas y datos adicionales.',
+    '• Artículo de opinión: Texto donde el autor expresa su punto de vista sobre un tema. Incluye opiniones y argumentos, no solo hechos.',
+    'Los textos publicitarios tienen como objetivo persuadir al receptor para que comprenda o adquiera un producto o servicio.',
+    'Características de la publicidad:',
+    '• Uso de lenguaje persuasivo (imperativos, exageraciones, comparaciones).',
+    '• Apelación a las emociones (felicidad, éxito, belleza).',
+    '• Exageración de las cualidades del producto ("el mejor", "único", "increíble").',
+    '• Uso de imágenes llamativas y eslóganes fáciles de recordar.',
+    'Diferencias clave:',
+    '• La noticia es objetiva (hechos); el artículo de opinión es subjetivo (opiniones).',
+    '• La publicidad busca vender; el periodismo busca informar.',
+    'Es importante distinguir entre hechos (comprobables) y opiniones (juicios personales) para no ser engañado por la publicidad o la desinformación.',
+  ],
+  keyConcepts: [
+    { term: 'Noticia', definition: 'Relato objetivo de un hecho reciente.' },
+    { term: 'Reportaje', definition: 'Investigación profunda sobre un tema.' },
+    { term: 'Artículo de opinión', definition: 'Texto subjetivo donde el autor expresa su punto de vista.' },
+    { term: 'Publicidad', definition: 'Mensaje persuasivo para promover un producto o servicio.' },
+    { term: 'Hecho', definition: 'Afirmación comprobable objetivamente.' },
+    { term: 'Opinión', definition: 'Juicio personal no verificable.' },
+  ],
+  workedExample: {
+    statement: 'Clasifica el siguiente texto: "El nuevo celular XYZ tiene la mejor cámara del mercado y te hará feliz."',
+    steps: [
+      'El texto usa lenguaje persuasivo ("la mejor", "te hará feliz").',
+      'No presenta datos objetivos ni fuentes verificables.',
+      'Su objetivo es vender un producto.',
+      'Por lo tanto, es un texto publicitario.',
+    ],
+    result: 'Texto publicitario.',
+  },
+  summary: [
+    'Noticia: objetiva, responde a qué, quién, cuándo, dónde.',
+    'Reportaje: investigación profunda.',
+    'Artículo de opinión: subjetivo, incluye opiniones.',
+    'Publicidad: persuasiva, exagera cualidades, apela a emociones.',
+    'Distingue hechos (comprobables) de opiniones (personales).',
+  ],
+  questionIds: ['esp-l7-q1', 'esp-l7-q2', 'esp-l7-q3', 'esp-l7-q4', 'esp-l7-q5'],
+  reviewTips: [
+    'Lee noticias y artículos de opinión y compara su lenguaje.',
+    'Identifica exageraciones en anuncios publicitarios.',
+  ],
+};

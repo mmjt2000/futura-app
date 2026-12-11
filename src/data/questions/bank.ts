@@ -617,6 +617,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['redaccion', 'tipos de texto'],
   },
 
+    // --- ESPAÑOL L7 ---
+  {
+    id: 'esp-l7-q1', subjectId: 'espanol', lessonId: 'esp-l7', difficulty: 'basico',
+    prompt: '¿Cuál es el propósito principal de una noticia?',
+    options: [{ id: 'a', text: 'Vender un producto.' }, { id: 'b', text: 'Informar sobre un hecho reciente de forma objetiva.' }, { id: 'c', text: 'Expresar una opinión personal.' }, { id: 'd', text: 'Entretener con una historia ficticia.' }],
+    correctOptionId: 'b', explanation: 'La noticia busca informar objetivamente sobre un hecho de actualidad.',
+    tags: ['periodismo', 'noticia'],
+  },
+  {
+    id: 'esp-l7-q2', subjectId: 'espanol', lessonId: 'esp-l7', difficulty: 'basico',
+    prompt: '¿Cuál es el propósito principal de un anuncio publicitario?',
+    options: [{ id: 'a', text: 'Informar sobre un hecho histórico.' }, { id: 'b', text: 'Persuadir al receptor para comprar o usar un producto.' }, { id: 'c', text: 'Enseñar gramática.' }, { id: 'd', text: 'Narrar una historia.' }],
+    correctOptionId: 'b', explanation: 'La publicidad busca persuadir al receptor para que compre o use un producto o servicio.',
+    tags: ['publicidad', 'proposito'],
+  },
+  {
+    id: 'esp-l7-q3', subjectId: 'espanol', lessonId: 'esp-l7', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes es una característica de los textos publicitarios?',
+    options: [{ id: 'a', text: 'Uso de datos verificables.' }, { id: 'b', text: 'Exageración de las cualidades del producto.' }, { id: 'c', text: 'Lenguaje objetivo y neutral.' }, { id: 'd', text: 'Citas de fuentes oficiales.' }],
+    correctOptionId: 'b', explanation: 'La publicidad exagera las cualidades del producto para persuadir al consumidor.',
+    tags: ['publicidad', 'caracteristicas'],
+  },
+  {
+    id: 'esp-l7-q4', subjectId: 'espanol', lessonId: 'esp-l7', difficulty: 'intermedio',
+    prompt: '¿Cuál es la diferencia entre un hecho y una opinión?',
+    options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'Un hecho es comprobable; una opinión es un juicio personal.' }, { id: 'c', text: 'Un hecho es falso; una opinión es verdadera.' }, { id: 'd', text: 'Un hecho es subjetivo; una opinión es objetiva.' }],
+    correctOptionId: 'b', explanation: 'Los hechos son verificables objetivamente; las opiniones son juicios personales no comprobables.',
+    tags: ['periodismo', 'hechos vs opiniones'],
+  },
+  {
+    id: 'esp-l7-q5', subjectId: 'espanol', lessonId: 'esp-l7', difficulty: 'avanzado',
+    prompt: 'Texto: "Según el INEGI, el desempleo aumentó un 2% en el último trimestre. En mi opinión, el gobierno no está haciendo lo suficiente." ¿Qué parte del texto es una opinión?',
+    options: [{ id: 'a', text: 'El dato del INEGI.' }, { id: 'b', text: 'La frase "el desempleo aumentó un 2%".' }, { id: 'c', text: 'La frase "En mi opinión, el gobierno no está haciendo lo suficiente".' }, { id: 'd', text: 'Todo el texto es una opinión.' }],
+    correctOptionId: 'c', explanation: 'La frase "En mi opinión..." introduce un juicio personal, que es una opinión. El dato del INEGI es un hecho verificable.',
+    tags: ['periodismo', 'hechos vs opiniones'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
