@@ -617,6 +617,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['salud', 'nutricion'],
   },
 
+    // --- BIOLOGÍA L5 ---
+  {
+    id: 'bio-l5-q1', subjectId: 'biologia', lessonId: 'bio-l5', difficulty: 'basico',
+    prompt: 'En el ADN, ¿con qué base nitrogenada se une la Adenina (A)?',
+    options: [{ id: 'a', text: 'Citosina (C)' }, { id: 'b', text: 'Guanina (G)' }, { id: 'c', text: 'Timina (T)' }, { id: 'd', text: 'Uracilo (U)' }],
+    correctOptionId: 'c', explanation: 'La Adenina (A) siempre se une con la Timina (T) mediante dos puentes de hidrógeno.',
+    tags: ['adn', 'complementariedad'],
+  },
+  {
+    id: 'bio-l5-q2', subjectId: 'biologia', lessonId: 'bio-l5', difficulty: 'basico',
+    prompt: 'Si una cadena de ADN tiene la secuencia C-G-A-T, ¿cuál es la cadena complementaria?',
+    options: [{ id: 'a', text: 'G-C-T-A' }, { id: 'b', text: 'A-T-C-G' }, { id: 'c', text: 'C-G-A-T' }, { id: 'd', text: 'T-A-G-C' }],
+    correctOptionId: 'a', explanation: 'C→G, G→C, A→T, T→A. Por lo tanto, la secuencia complementaria es G-C-T-A.',
+    tags: ['adn', 'secuencia'],
+  },
+  {
+    id: 'bio-l5-q3', subjectId: 'biologia', lessonId: 'bio-l5', difficulty: 'intermedio',
+    prompt: '¿Qué estructura tiene el ADN?',
+    options: [{ id: 'a', text: 'Una sola cadena recta.' }, { id: 'b', text: 'Una doble hélice.' }, { id: 'c', text: 'Una esfera.' }, { id: 'd', text: 'Una red plana.' }],
+    correctOptionId: 'b', explanation: 'El ADN tiene una estructura de doble hélice, como una escalera retorcida.',
+    tags: ['adn', 'estructura'],
+  },
+  {
+    id: 'bio-l5-q4', subjectId: 'biologia', lessonId: 'bio-l5', difficulty: 'intermedio',
+    prompt: '¿Con qué base se une la Citosina (C)?',
+    options: [{ id: 'a', text: 'Adenina (A)' }, { id: 'b', text: 'Timina (T)' }, { id: 'c', text: 'Guanina (G)' }, { id: 'd', text: 'Uracilo (U)' }],
+    correctOptionId: 'c', explanation: 'La Citosina (C) siempre se une con la Guanina (G) mediante tres puentes de hidrógeno.',
+    tags: ['adn', 'complementariedad'],
+  },
+  {
+    id: 'bio-l5-q5', subjectId: 'biologia', lessonId: 'bio-l5', difficulty: 'avanzado',
+    prompt: 'Si una cadena de ADN tiene la secuencia A-T-G-C-A-T, ¿cuál es la secuencia de la cadena complementaria?',
+    options: [{ id: 'a', text: 'T-A-C-G-T-A' }, { id: 'b', text: 'A-T-G-C-A-T' }, { id: 'c', text: 'C-G-T-A-C-G' }, { id: 'd', text: 'G-C-A-T-G-C' }],
+    correctOptionId: 'a', explanation: 'Aplicando la regla: A→T, T→A, G→C, C→G. La secuencia complementaria es T-A-C-G-T-A.',
+    tags: ['adn', 'secuencia'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
