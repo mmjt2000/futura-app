@@ -1,0 +1,36 @@
+import { Link } from 'react-router-dom';
+
+export function LabsPage() {
+  const labs = [
+    { id: 'math', title: 'Plano Cartesiano', desc: 'Visualiza funciones y gráficas.', icon: '📐', color: 'bg-blue-100 text-blue-600' },
+    { id: 'physics', title: 'Caída Libre', desc: 'Experimentos con gravedad.', icon: '🍎', color: 'bg-emerald-100 text-emerald-600' },
+    { id: 'chem', title: 'Tabla Periódica', desc: 'Explora los átomos y sus reacciones.', icon: '⚛️', color: 'bg-purple-100 text-purple-600' }, // NOUVEAU
+  ];
+
+  return (
+    <div className="p-4 space-y-6 pb-24">
+      <div className="pt-2">
+        <h1 className="text-2xl font-bold text-ink-900">Laboratorios</h1>
+        <p className="text-sm text-ink-500 mt-1">Aprende experimentando</p>
+      </div>
+      
+      <div className="space-y-4">
+        {labs.map((lab) => (
+          <Link
+            key={lab.id}
+            to={`/labs/${lab.id}`}
+            className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100 active:scale-95 transition"
+          >
+            <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl ${lab.color}`}>
+              {lab.icon}
+            </div>
+            <div>
+              <h2 className="font-bold text-ink-900">{lab.title}</h2>
+              <p className="text-xs text-ink-500">{lab.desc}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
