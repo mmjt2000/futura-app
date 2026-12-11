@@ -7,6 +7,7 @@ export function LabsPage() {
     { id: 'chem', title: 'Familias de Elementos', desc: 'Explora los átomos y sus tendencias.', icon: '⚛️', color: 'bg-purple-100 text-purple-600' },
     { id: 'bio', title: 'Cuadro de Punnett', desc: 'Cruza genes y observa proporciones.', icon: '🧬', color: 'bg-pink-100 text-pink-600' },
     { id: 'phys2', title: 'Plano Inclinado', desc: 'Fuerzas y aceleración en una rampa.', icon: '📉', color: 'bg-orange-100 text-orange-600' },
+    { id: 'balance', title: 'Balanceo Químico', desc: 'Ajusta coeficientes para igualar átomos.', icon: '⚖️', color: 'bg-teal-100 text-teal-600' },
   ];
 
   return (
