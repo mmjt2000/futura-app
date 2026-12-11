@@ -915,6 +915,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['meiosis', 'cromosomas'],
   },
 
+    // --- BIOLOGÍA L8 ---
+  {
+    id: 'bio-l8-q1', subjectId: 'biologia', lessonId: 'bio-l8', difficulty: 'basico',
+    prompt: '¿Quién propuso la teoría de la evolución por selección natural?',
+    options: [{ id: 'a', text: 'Gregor Mendel' }, { id: 'b', text: 'Charles Darwin' }, { id: 'c', text: 'Louis Pasteur' }, { id: 'd', text: 'Robert Hooke' }],
+    correctOptionId: 'b', explanation: 'Charles Darwin propuso la teoría de la evolución por selección natural en su libro "El origen de las especies" (1859).',
+    tags: ['evolucion', 'darwin'],
+  },
+  {
+    id: 'bio-l8-q2', subjectId: 'biologia', lessonId: 'bio-l8', difficulty: 'basico',
+    prompt: '¿Qué es la selección natural?',
+    options: [{ id: 'a', text: 'La creación de nuevas especies por intervención divina.' }, { id: 'b', text: 'El proceso por el cual los individuos mejor adaptados sobreviven y se reproducen.' }, { id: 'c', text: 'La extinción de todas las especies.' }, { id: 'd', text: 'La modificación genética por el ser humano.' }],
+    correctOptionId: 'b', explanation: 'La selección natural es el mecanismo por el cual los individuos con características favorables sobreviven y transmiten esas características a sus descendientes.',
+    tags: ['evolucion', 'seleccion natural'],
+  },
+  {
+    id: 'bio-l8-q3', subjectId: 'biologia', lessonId: 'bio-l8', difficulty: 'intermedio',
+    prompt: '¿Cuáles son los tres principios de la selección natural?',
+    options: [{ id: 'a', text: 'Variación, herencia y selección.' }, { id: 'b', text: 'Mutación, migración y deriva genética.' }, { id: 'c', text: 'Competencia, cooperación y simbiosis.' }, { id: 'd', text: 'Fotosíntesis, respiración y reproducción.' }],
+    correctOptionId: 'a', explanation: 'La selección natural se basa en la variación entre individuos, la herencia de características y la selección de las más favorables.',
+    tags: ['evolucion', 'principios'],
+  },
+  {
+    id: 'bio-l8-q4', subjectId: 'biologia', lessonId: 'bio-l8', difficulty: 'intermedio',
+    prompt: '¿Qué es una adaptación?',
+    options: [{ id: 'a', text: 'Un cambio repentino en el ADN.' }, { id: 'b', text: 'Una característica que mejora la supervivencia en un ambiente.' }, { id: 'c', text: 'La migración de una especie.' }, { id: 'd', text: 'La extinción de una especie.' }],
+    correctOptionId: 'b', explanation: 'Una adaptación es una característica que ayuda a un organismo a sobrevivir y reproducirse en su entorno.',
+    tags: ['evolucion', 'adaptacion'],
+  },
+  {
+    id: 'bio-l8-q5', subjectId: 'biologia', lessonId: 'bio-l8', difficulty: 'avanzado',
+    prompt: 'En una población de escarabajos, algunos son verdes y otros marrones. Los pájaros se comen a los que más destacan en el entorno. Si el entorno es verde, ¿qué escarabajos sobrevivirán más?',
+    options: [{ id: 'a', text: 'Los marrones, porque se camuflan mejor.' }, { id: 'b', text: 'Los verdes, porque se camuflan mejor en el entorno verde.' }, { id: 'c', text: 'Ambos por igual, porque el color no importa.' }, { id: 'd', text: 'Ninguno, porque todos serán comidos.' }],
+    correctOptionId: 'b', explanation: 'En un entorno verde, los escarabajos verdes se camuflan mejor y tienen más probabilidades de sobrevivir. Este es un ejemplo de selección natural.',
+    tags: ['evolucion', 'seleccion natural'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',

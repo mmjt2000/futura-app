@@ -23,6 +23,7 @@ import { bioL4 } from './biologia/l4-cuerpo-humano';
 import { bioL5 } from './biologia/l5-adn';
 import { bioL6 } from './biologia/l6-fotosintesis';
 import { bioL7 } from './biologia/l7-mitosis-meiosis';
+import { bioL8 } from './biologia/l8-evolucion';
 import { fisL1 } from './fisica/l1-mru';
 import { fisL2 } from './fisica/l2-newton';
 import { fisL3 } from './fisica/l3-energia';
@@ -72,7 +73,7 @@ export const ALL_LESSONS: Lesson[] = [
   espL1, espL2, espL3, espL4, espL5, espL6, espL7,
   habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
-  bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7,
+  bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8,
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9,
   quiL1, quiL2, quiL3, quiL4, quiL5, quiL6,
   histL1, histL2, histL3, histL4, histL5, histL6, histL7,
