@@ -8,6 +8,7 @@ export function LabsPage() {
     { id: 'bio', title: 'Cuadro de Punnett', desc: 'Cruza genes y observa proporciones.', icon: '🧬', color: 'bg-pink-100 text-pink-600' },
     { id: 'phys2', title: 'Plano Inclinado', desc: 'Fuerzas y aceleración en una rampa.', icon: '📉', color: 'bg-orange-100 text-orange-600' },
     { id: 'balance', title: 'Balanceo Químico', desc: 'Ajusta coeficientes para igualar átomos.', icon: '⚖️', color: 'bg-teal-100 text-teal-600' },
+    { id: 'ohm', title: 'Ley de Ohm', desc: 'Voltaje, corriente y resistencia.', icon: '⚡', color: 'bg-yellow-100 text-yellow-600' },
   ];
 
   return (
