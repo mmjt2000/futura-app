@@ -1,111 +1,279 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+interface Equation {
+  id: number;
+  reactants: { coef: number, formula: string, atoms: Record<string, number> }[];
+  products: { coef: number, formula: string, atoms: Record<string, number> }[];
+  hint: string;
+}
+
+const equations: Equation[] = [
+  {
+    id: 1,
+    reactants: [
+      { coef: 2, formula: 'H₂', atoms: { H: 2 } },
+      { coef: 1, formula: 'O₂', atoms: { O: 2 } }
+    ],
+    products: [{ coef: 2, formula: 'H₂O', atoms: { H: 2, O: 1 } }],
+    hint: 'Empieza por el oxígeno: necesitas 2 átomos a la derecha, así que pon un 2 delante del H₂O.'
+  },
+  {
+    id: 2,
+    reactants: [
+      { coef: 1, formula: 'N₂', atoms: { N: 2 } },
+      { coef: 3, formula: 'H₂', atoms: { H: 2 } }
+    ],
+    products: [{ coef: 2, formula: 'NH₃', atoms: { N: 1, H: 3 } }],
+    hint: 'El nitrógeno ya está balanceado (2 a cada lado). Ajusta el hidrógeno: necesitas 6 H a la izquierda (3×2) y 6 H a la derecha (2×3).'
+  },
+  {
+    id: 3,
+    reactants: [{ coef: 2, formula: 'KClO₃', atoms: { K: 1, Cl: 1, O: 3 } }],
+    products: [
+      { coef: 2, formula: 'KCl', atoms: { K: 1, Cl: 1 } },
+      { coef: 3, formula: 'O₂', atoms: { O: 2 } }
+    ],
+    hint: 'Empieza por el oxígeno: necesitas un múltiplo de 2 y 3 (mcm = 6). Pon un 2 delante de KClO₃ y un 3 delante de O₂. Luego ajusta el KCl.'
+  },
+  {
+    id: 4,
+    reactants: [{ coef: 2, formula: 'H₂O₂', atoms: { H: 2, O: 2 } }],
+    products: [
+      { coef: 2, formula: 'H₂O', atoms: { H: 2, O: 1 } },
+      { coef: 1, formula: 'O₂', atoms: { O: 2 } }
+    ],
+    hint: 'El hidrógeno ya está equilibrado. Ajusta el oxígeno: a la izquierda tienes 4 O (2×2), a la derecha necesitas 4 O (2 H₂O + 1 O₂).'
+  },
+  {
+    id: 5,
+    reactants: [
+      { coef: 1, formula: 'Zn', atoms: { Zn: 1 } },
+      { coef: 2, formula: 'HCl', atoms: { H: 1, Cl: 1 } }
+    ],
+    products: [
+      { coef: 1, formula: 'ZnCl₂', atoms: { Zn: 1, Cl: 2 } },
+      { coef: 1, formula: 'H₂', atoms: { H: 2 } }
+    ],
+    hint: 'El zinc ya está equilibrado. Ajusta el cloro: necesitas 2 Cl a la izquierda (2 HCl). Luego el hidrógeno queda igualado (2 H a cada lado).'
+  },
+  {
+    id: 6,
+    reactants: [
+      { coef: 1, formula: 'Fe', atoms: { Fe: 1 } },
+      { coef: 1, formula: 'CuSO₄', atoms: { Cu: 1, S: 1, O: 4 } }
+    ],
+    products: [
+      { coef: 1, formula: 'FeSO₄', atoms: { Fe: 1, S: 1, O: 4 } },
+      { coef: 1, formula: 'Cu', atoms: { Cu: 1 } }
+    ],
+    hint: 'Esta ecuación ya está balanceada. Todos los coeficientes son 1. ¡Escribe un 1 en cada casilla!'
+  },
+  {
+    id: 7,
+    reactants: [
+      { coef: 1, formula: 'AgNO₃', atoms: { Ag: 1, N: 1, O: 3 } },
+      { coef: 1, formula: 'NaCl', atoms: { Na: 1, Cl: 1 } }
+    ],
+    products: [
+      { coef: 1, formula: 'AgCl', atoms: { Ag: 1, Cl: 1 } },
+      { coef: 1, formula: 'NaNO₃', atoms: { Na: 1, N: 1, O: 3 } }
+    ],
+    hint: 'Es una doble sustitución. Si cuentas los átomos, verás que ya está balanceada con coeficientes 1.'
+  },
+  {
+    id: 8,
+    reactants: [
+      { coef: 1, formula: 'CH₄', atoms: { C: 1, H: 4 } },
+      { coef: 2, formula: 'O₂', atoms: { O: 2 } }
+    ],
+    products: [
+      { coef: 1, formula: 'CO₂', atoms: { C: 1, O: 2 } },
+      { coef: 2, formula: 'H₂O', atoms: { H: 2, O: 1 } }
+    ],
+    hint: 'El carbono ya está equilibrado. Ajusta el hidrógeno (4 a la izquierda → 2 H₂O) y luego el oxígeno (4 O a la derecha → 2 O₂ a la izquierda).'
+  },
+  {
+    id: 9,
+    reactants: [
+      { coef: 1, formula: 'C₃H₈', atoms: { C: 3, H: 8 } },
+      { coef: 5, formula: 'O₂', atoms: { O: 2 } }
+    ],
+    products: [
+      { coef: 3, formula: 'CO₂', atoms: { C: 1, O: 2 } },
+      { coef: 4, formula: 'H₂O', atoms: { H: 2, O: 1 } }
+    ],
+    hint: 'Combustión del propano. Empieza por el carbono (3 CO₂), luego el hidrógeno (4 H₂O) y finalmente el oxígeno (10 O a la derecha → 5 O₂).'
+  },
+  {
+    id: 10,
+    reactants: [
+      { coef: 1, formula: 'HCl', atoms: { H: 1, Cl: 1 } },
+      { coef: 1, formula: 'NaOH', atoms: { Na: 1, O: 1, H: 1 } }
+    ],
+    products: [
+      { coef: 1, formula: 'NaCl', atoms: { Na: 1, Cl: 1 } },
+      { coef: 1, formula: 'H₂O', atoms: { H: 2, O: 1 } }
+    ],
+    hint: 'Neutralización. Ácido + Base → Sal + Agua. Cuenta los átomos: H (2 a la izquierda, 2 a la derecha), Cl (1 a cada lado), Na (1 a cada lado), O (1 a cada lado). ¡Ya está balanceada!'
+  }
+];
+
 export function BalanceLab() {
-  const [coefs, setCoefs] = useState({ a: '', b: '', c: '' });
+  const [currentEqIndex, setCurrentEqIndex] = useState(0);
+  const [userCoefs, setUserCoefs] = useState<string[]>(['', '', '', '']);
+  const [showHint, setShowHint] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
 
-  // Équation : a H₂ + b O₂ → c H₂O
-  const h_left = (parseInt(coefs.a) || 0) * 2;
-  const o_left = (parseInt(coefs.b) || 0) * 2;
-  const h_right = (parseInt(coefs.c) || 0) * 2;
-  const o_right = (parseInt(coefs.c) || 0) * 1;
+  const eq = equations[currentEqIndex];
+  const totalReactants = eq.reactants.length;
+  const totalProducts = eq.products.length;
 
-  const isBalanced = h_left === h_right && o_left === o_right && h_left > 0;
-  const isSimplified = isBalanced && coefs.a === '2' && coefs.b === '1' && coefs.c === '2';
+  const leftAtoms: Record<string, number> = {};
+  eq.reactants.forEach((r, i) => {
+    const c = parseInt(userCoefs[i]) || 0;
+    Object.entries(r.atoms).forEach(([atom, count]) => {
+      leftAtoms[atom] = (leftAtoms[atom] || 0) + c * count;
+    });
+  });
+
+  const rightAtoms: Record<string, number> = {};
+  eq.products.forEach((p, i) => {
+    const c = parseInt(userCoefs[totalReactants + i]) || 0;
+    Object.entries(p.atoms).forEach(([atom, count]) => {
+      rightAtoms[atom] = (rightAtoms[atom] || 0) + c * count;
+    });
+  });
+
+  const allAtoms = [...new Set([...Object.keys(leftAtoms), ...Object.keys(rightAtoms)])].sort();
+  const isBalanced = allAtoms.every(atom => leftAtoms[atom] === rightAtoms[atom]) && userCoefs.every(c => parseInt(c) > 0);
+
+  function handleNext() {
+    if (currentEqIndex < equations.length - 1) {
+      setCurrentEqIndex(currentEqIndex + 1);
+      setUserCoefs(['', '', '', '']);
+      setShowHint(false);
+      setShowSolution(false);
+    } else {
+      alert('¡Has completado todas las ecuaciones! 🎉');
+    }
+  }
+
+  function reset() {
+    setUserCoefs(['', '', '', '']);
+    setShowHint(false);
+    setShowSolution(false);
+  }
 
   return (
     <div className="p-4 space-y-6 pb-24">
       <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
       <div className="text-center">
         <h1 className="text-2xl font-bold text-ink-900">⚖️ Balanceo de Ecuaciones</h1>
-        <p className="text-sm text-ink-500 mt-1">Ajusta los coeficientes para igualar los átomos.</p>
+        <p className="text-sm text-ink-500 mt-1">Ecuación {currentEqIndex + 1} de {equations.length}</p>
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-6">
         
-        {/* Équation visuelle */}
-        <div className="flex items-center justify-center gap-2 text-xl font-bold font-mono">
-          <input 
-            type="number" 
-            value={coefs.a} 
-            onChange={e => setCoefs({...coefs, a: e.target.value})} 
-            className="w-12 text-center p-2 rounded-lg border-2 border-slate-200 focus:border-emerald-500 bg-slate-50" 
-            min="1" max="9" placeholder="?"
-          />
-          <span className="text-ink-700">H₂</span>
-          <span className="text-ink-400">+</span>
-          <input 
-            type="number" 
-            value={coefs.b} 
-            onChange={e => setCoefs({...coefs, b: e.target.value})} 
-            className="w-12 text-center p-2 rounded-lg border-2 border-slate-200 focus:border-emerald-500 bg-slate-50" 
-            min="1" max="9" placeholder="?"
-          />
-          <span className="text-ink-700">O₂</span>
-          <span className="text-emerald-500">→</span>
-          <input 
-            type="number" 
-            value={coefs.c} 
-            onChange={e => setCoefs({...coefs, c: e.target.value})} 
-            className="w-12 text-center p-2 rounded-lg border-2 border-slate-200 focus:border-emerald-500 bg-slate-50" 
-            min="1" max="9" placeholder="?"
-          />
-          <span className="text-ink-700">H₂O</span>
-        </div>
-
-        {/* Tableau de comptage */}
-        <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-          <h3 className="text-xs font-bold text-ink-500 uppercase tracking-wider mb-2">Conteo de Átomos</h3>
+        <div className="flex items-center justify-center gap-2 text-lg font-bold font-mono flex-wrap">
+          {eq.reactants.map((r, i) => (
+            <div key={`r-${i}`} className="flex items-center gap-1">
+              <input 
+                type="number" 
+                value={userCoefs[i]} 
+                onChange={e => {
+                  const newCoefs = [...userCoefs];
+                  newCoefs[i] = e.target.value;
+                  setUserCoefs(newCoefs);
+                }} 
+                className="w-10 text-center p-1 rounded-lg border-2 border-slate-200 focus:border-emerald-500 bg-slate-50" 
+                min="1" max="9" placeholder="?"
+              />
+              <span className="text-ink-700">{r.formula}</span>
+              {i < eq.reactants.length - 1 && <span className="text-ink-400 mx-1">+</span>}
+            </div>
+          ))}
           
-          <div className="flex justify-between items-center text-sm">
-            <span className="font-bold text-ink-700">Hidrógeno (H)</span>
-            <div className="flex items-center gap-4">
-              <span className={`px-3 py-1 rounded-lg ${h_left === h_right && h_left > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                Izq: {h_left}
-              </span>
-              <span className={`px-3 py-1 rounded-lg ${h_left === h_right && h_left > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                Der: {h_right}
-              </span>
+          <span className="text-emerald-500 mx-2">→</span>
+          
+          {eq.products.map((p, i) => (
+            <div key={`p-${i}`} className="flex items-center gap-1">
+              <input 
+                type="number" 
+                value={userCoefs[totalReactants + i]} 
+                onChange={e => {
+                  const newCoefs = [...userCoefs];
+                  newCoefs[totalReactants + i] = e.target.value;
+                  setUserCoefs(newCoefs);
+                }} 
+                className="w-10 text-center p-1 rounded-lg border-2 border-slate-200 focus:border-emerald-500 bg-slate-50" 
+                min="1" max="9" placeholder="?"
+              />
+              <span className="text-ink-700">{p.formula}</span>
+              {i < eq.products.length - 1 && <span className="text-ink-400 mx-1">+</span>}
             </div>
-          </div>
-
-          <div className="flex justify-between items-center text-sm">
-            <span className="font-bold text-ink-700">Oxígeno (O)</span>
-            <div className="flex items-center gap-4">
-              <span className={`px-3 py-1 rounded-lg ${o_left === o_right && o_left > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                Izq: {o_left}
-              </span>
-              <span className={`px-3 py-1 rounded-lg ${o_left === o_right && o_left > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                Der: {o_right}
-              </span>
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Message de succès */}
-        {isBalanced && (
-          <div className={`p-4 rounded-xl text-center font-bold ${isSimplified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-            {isSimplified ? (
-              <p>🎉 ¡Excelente! La ecuación está balanceada y simplificada.</p>
-            ) : (
-              <p>👍 ¡Está balanceada! Pero se puede simplificar dividiendo entre {parseInt(coefs.a)}.</p>
-            )}
+        <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <h3 className="text-xs font-bold text-ink-500 uppercase tracking-wider mb-2">Conteo de Átomos</h3>
+          {allAtoms.map(atom => {
+            const l = leftAtoms[atom] || 0;
+            const r = rightAtoms[atom] || 0;
+            const ok = l === r && l > 0;
+            return (
+              <div key={atom} className="flex justify-between items-center text-sm">
+                <span className="font-bold text-ink-700">{atom}</span>
+                <div className="flex items-center gap-3">
+                  <span className={`px-3 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                    Izq: {l}
+                  </span>
+                  <span className={`px-3 py-1 rounded-lg text-xs font-bold ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                    Der: {r}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex gap-2">
+          <button 
+            onClick={() => setShowHint(!showHint)}
+            className="flex-1 py-3 bg-amber-100 text-amber-800 font-bold rounded-xl text-sm"
+          >
+            💡 Pista
+          </button>
+          <button 
+            onClick={reset}
+            className="flex-1 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-sm"
+          >
+            🔄 Reiniciar
+          </button>
+        </div>
+
+        {showHint && (
+          <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
+            <p className="font-bold mb-1">Pista:</p>
+            <p>{eq.hint}</p>
           </div>
         )}
 
-        {/* Carnet de calcul */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-3 mt-4">
-          <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-2">
-            📓 Carnet de cálculo
-          </h3>
-          <p className="text-sm text-ink-600">
-            Para balancear, cuenta los átomos en ambos lados. Busca los coeficientes más pequeños (números enteros) que igualen el número de cada elemento.
-          </p>
-          <div className="font-mono text-sm bg-slate-50 p-3 rounded-lg border border-slate-200">
-            <p>2 H₂ + 1 O₂ → 2 H₂O</p>
-            <p className="text-xs text-ink-500 mt-2">Comprobación: 4 H (2×2) = 4 H (2×2). 2 O (1×2) = 2 O (2×1).</p>
-          </div>
+        {/* Bouton toujours visible pour continuer */}
+        <div className="flex gap-2 pt-2 border-t border-slate-100">
+          <button 
+            onClick={handleNext}
+            className="w-full py-3 bg-emerald-500 text-white font-bold rounded-xl text-sm"
+          >
+            {currentEqIndex < equations.length - 1 ? 'Siguiente ecuación →' : '¡Terminar!'}
+          </button>
         </div>
+
+        {isBalanced && (
+          <div className="p-4 rounded-xl text-center bg-emerald-100 text-emerald-800 text-sm font-bold">
+            🎉 ¡Excelente! La ecuación está balanceada.
+          </div>
+        )}
 
       </div>
     </div>
