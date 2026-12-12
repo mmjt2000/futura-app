@@ -27,7 +27,7 @@ export function LabsPage() {
       subject: 'Habilidad Verbal',
       icon: '💬',
       items: [
-        { id: 'reading-verbal', title: 'Refranes y Modismos', desc: 'Aprende expresiones populares.', icon: '🗣️' },
+        { id: 'habver-l7', title: 'Refranes y Modismos', desc: 'Aprende expresiones populares.', icon: '🗣️' },
       ]
     },
     {
