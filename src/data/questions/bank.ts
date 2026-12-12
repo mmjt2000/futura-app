@@ -2645,6 +2645,43 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'La cultura de paz promueve el diálogo, la tolerancia y la resolución pacífica de conflictos.',
     tags: ['cultura de paz'],
   },
+
+    // --- FORMACIÓN CÍVICA L5 ---
+  {
+    id: 'civ-l5-q1', subjectId: 'formacion-civica', lessonId: 'civ-l5', difficulty: 'basico',
+    prompt: '¿Qué es la equidad de género?',
+    options: [{ id: 'a', text: 'Que hombres y mujeres sean idénticos.' }, { id: 'b', text: 'La justicia en el trato de mujeres y hombres, considerando sus necesidades específicas.' }, { id: 'c', text: 'Que solo las mujeres tengan derechos.' }, { id: 'd', text: 'Un sistema económico.' }],
+    correctOptionId: 'b', explanation: 'La equidad de género busca compensar las desventajas históricas para lograr una igualdad real de oportunidades, no necesariamente un trato idéntico.',
+    tags: ['equidad', 'genero'],
+  },
+  {
+    id: 'civ-l5-q2', subjectId: 'formacion-civica', lessonId: 'civ-l5', difficulty: 'intermedio',
+    prompt: '¿Cuál de las siguientes es una acción que promueve la equidad de género en la escuela?',
+    options: [{ id: 'a', text: 'Asignar tareas de limpieza solo a las niñas.' }, { id: 'b', text: 'Fomentar que tanto niños como niñas participen en todas las materias y deportes por igual.' }, { id: 'c', text: 'Crear grupos separados por sexo para todas las actividades.' }, { id: 'd', text: 'Ignorar los comentarios sexistas.' }],
+    correctOptionId: 'b', explanation: 'Romper con los estereotipos de género permite que todos los estudiantes desarrollen sus capacidades sin limitaciones impuestas.',
+    tags: ['equidad', 'educacion'],
+  },
+  {
+    id: 'civ-l5-q3', subjectId: 'formacion-civica', lessonId: 'civ-l5', difficulty: 'intermedio',
+    prompt: '¿Qué es un estereotipo de género?',
+    options: [{ id: 'a', text: 'Una ley que protege a las mujeres.' }, { id: 'b', text: 'Una idea preconcebida sobre cómo deben ser o comportarse hombres y mujeres.' }, { id: 'c', text: 'Un tipo de gobierno.' }, { id: 'd', text: 'Una enfermedad.' }],
+    correctOptionId: 'b', explanation: 'Los estereotipos de género son ideas preconcebidas que pueden limitar las oportunidades de las personas.',
+    tags: ['equidad', 'estereotipos'],
+  },
+  {
+    id: 'civ-l5-q4', subjectId: 'formacion-civica', lessonId: 'civ-l5', difficulty: 'avanzado',
+    prompt: '¿Cuál es la diferencia entre igualdad y equidad de género?',
+    options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'La igualdad es dar los mismos derechos a todos; la equidad es dar un trato justo según las necesidades.' }, { id: 'c', text: 'La equidad es solo para mujeres.' }, { id: 'd', text: 'La igualdad es un concepto económico.' }],
+    correctOptionId: 'b', explanation: 'La igualdad busca los mismos derechos para todos; la equidad reconoce que algunos grupos necesitan un trato diferenciado para alcanzar esa igualdad.',
+    tags: ['equidad', 'igualdad'],
+  },
+  {
+    id: 'civ-l5-q5', subjectId: 'formacion-civica', lessonId: 'civ-l5', difficulty: 'avanzado',
+    prompt: '¿Cuál de las siguientes situaciones es un ejemplo de desigualdad de género?',
+    options: [{ id: 'a', text: 'Que una niña y un niño reciban las mismas oportunidades educativas.' }, { id: 'b', text: 'Que a las niñas se les prohíba jugar fútbol por ser niñas.' }, { id: 'c', text: 'Que ambos participen en clase.' }, { id: 'd', text: 'Que ambos tengan los mismos derechos.' }],
+    correctOptionId: 'b', explanation: 'Prohibir una actividad a alguien por su género es una clara discriminación y desigualdad de género.',
+    tags: ['equidad', 'desigualdad'],
+  },
     // --- NUEVAS PREGUNTAS PARA MÁS VARIEDAD EN EL SIMULACRO ---
   {
     id: 'mate-l1-q6', subjectId: 'matematicas', lessonId: 'mate-l1', difficulty: 'intermedio',

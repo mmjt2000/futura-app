@@ -74,6 +74,7 @@ import { civL1 } from './formacion-civica/l1-derechos';
 import { civL2 } from './formacion-civica/l2-democracia';
 import { civL3 } from './formacion-civica/l3-valores';
 import { civL4 } from './formacion-civica/l4-paz';
+import { civL5 } from './formacion-civica/l5-equidad-genero';
 
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10, mateL11,
@@ -85,7 +86,7 @@ export const ALL_LESSONS: Lesson[] = [
   quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7,
   histL1, histL2, histL3, histL4, histL5, histL6, histL7,
   geoL1, geoL2, geoL3, geoL4, geoL5,
-  civL1, civL2, civL3, civL4
+  civL1, civL2, civL3, civL4, civL5,
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
