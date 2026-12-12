@@ -19,6 +19,7 @@ import { MixtureLab } from './features/labs/MixtureLab';
 import { GeoLab } from './features/labs/GeoLab';
 import { TimelineLab } from './features/labs/TimelineLab';
 import { RightsLab } from './features/labs/RightsLab';
+import { GeometryLab } from './features/labs/GeometryLab';
 
 function BottomNav() {
   const { pathname } = useLocation();
@@ -81,6 +82,7 @@ export function AppRouter() {
           <Route path="/labs/geo" element={<GeoLab />} />
           <Route path="/labs/timeline" element={<TimelineLab />} />
           <Route path="/labs/rights" element={<RightsLab />} />
+          <Route path="/labs/geometry" element={<GeometryLab />} />
         </Routes>
       </main>
       <BottomNav />

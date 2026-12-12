@@ -7,6 +7,7 @@ export function LabsPage() {
       icon: '📐',
       items: [
         { id: 'math', title: 'Plano Cartesiano', desc: 'Visualiza funciones y gráficas.', icon: '📈' },
+        { id: 'geometry', title: 'Calculadora de Geometría', desc: 'Áreas, perímetros y volúmenes.', icon: '📐' },
       ]
     },
     {
