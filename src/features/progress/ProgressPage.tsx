@@ -1,9 +1,11 @@
 import { useProgress } from '../../store/progressStore';
 import { SUBJECTS } from '../../data/subjects';
+import { ALL_LESSONS } from '../../data/lessons';
 
 export function ProgressPage() {
   const { lessons, errors, reset } = useProgress();
   const completed = Object.values(lessons).filter((l) => l.completed);
+  const totalLessons = ALL_LESSONS.length; // Calcul dynamique (90)
   
   // Trouver les concepts avec le plus d'erreurs
   const errorList = Object.values(errors);
@@ -29,7 +31,7 @@ export function ProgressPage() {
       <section className="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-6 shadow-sm border border-emerald-100 text-center">
         <h2 className="font-semibold text-emerald-900 mb-2">Lecciones completadas</h2>
         <div className="text-5xl font-bold text-emerald-600 mb-1">{completed.length}</div>
-        <p className="text-xs text-emerald-700/70 font-medium">de 46 lecciones totales</p>
+        <p className="text-xs text-emerald-700/70 font-medium">de {totalLessons} lecciones totales</p>
       </section>
 
       <section className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
@@ -60,8 +62,9 @@ export function ProgressPage() {
         <div className="space-y-3">
           {SUBJECTS.map((s) => {
             const count = completed.filter((l) => l.subjectId === s.id).length;
-            const total = 6; // Approximation, à ajuster si besoin
-            const pct = Math.round((count / total) * 100);
+            // Calcule le nombre total de leçons pour cette matière dynamiquement
+            const total = ALL_LESSONS.filter((l) => l.subjectId === s.id).length;
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
             
             return (
               <div key={s.id} className="space-y-1">
