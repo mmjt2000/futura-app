@@ -426,6 +426,45 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'Una pendiente negativa indica que la recta desciende de izquierda a derecha.',
     tags: ['funciones', 'pendiente'],
   },
+
+    // --- MATEMÁTICAS L12 ---
+  {
+    id: 'mate-l12-q1', subjectId: 'matematicas', lessonId: 'mate-l12', difficulty: 'intermedio',
+    prompt: 'Dada la función cuadrática f(x) = x² - 4x + 3, ¿cuáles son sus raíces (ceros de la función)?',
+    options: [{ id: 'a', text: 'x = 1 y x = 3' }, { id: 'b', text: 'x = -1 y x = -3' }, { id: 'c', text: 'x = 2 y x = 2' }, { id: 'd', text: 'x = 4 y x = 3' }],
+    correctOptionId: 'a', explanation: 'Igualamos a cero: x² - 4x + 3 = 0. Factorizamos: (x - 1)(x - 3) = 0. Por lo tanto, x = 1 y x = 3.',
+    distractorsExplanation: { b: 'Errores de signo al factorizar.', c: 'Confunde el vértice de la parábola (x=2) con las raíces.', d: 'Error aritmético al buscar los factores.' },
+    tags: ['funciones', 'cuadratica', 'raices'],
+  },
+  {
+    id: 'mate-l12-q2', subjectId: 'matematicas', lessonId: 'mate-l12', difficulty: 'avanzado',
+    prompt: '¿Cuál es el vértice de la parábola dada por la función f(x) = x² - 6x + 5?',
+    options: [{ id: 'a', text: '(3, -4)' }, { id: 'b', text: '(-3, 4)' }, { id: 'c', text: '(6, 5)' }, { id: 'd', text: '(3, 4)' }],
+    correctOptionId: 'a', explanation: 'La coordenada x del vértice es x = -b/(2a) = -(-6)/(2*1) = 3. Sustituyendo x=3: f(3) = (3)² - 6(3) + 5 = 9 - 18 + 5 = -4. El vértice es (3, -4).',
+    distractorsExplanation: { b: 'Errores de signo en la fórmula del vértice.', c: 'Confunde los coeficientes con las coordenadas.', d: 'Error aritmético al evaluar f(3).' },
+    tags: ['funciones', 'cuadratica', 'vertice'],
+  },
+  {
+    id: 'mate-l12-q3', subjectId: 'matematicas', lessonId: 'mate-l12', difficulty: 'basico',
+    prompt: 'En la función f(x) = 2x² + 3x - 1, ¿cuál es el valor de "a"?',
+    options: [{ id: 'a', text: '2' }, { id: 'b', text: '3' }, { id: 'c', text: '-1' }, { id: 'd', text: '1' }],
+    correctOptionId: 'a', explanation: 'En la forma f(x) = ax² + bx + c, "a" es el coeficiente de x². Aquí, a = 2.',
+    tags: ['funciones', 'cuadratica', 'coeficientes'],
+  },
+  {
+    id: 'mate-l12-q4', subjectId: 'matematicas', lessonId: 'mate-l12', difficulty: 'intermedio',
+    prompt: 'Si una parábola abre hacia abajo, ¿qué signo tiene el coeficiente "a"?',
+    options: [{ id: 'a', text: 'Positivo' }, { id: 'b', text: 'Negativo' }, { id: 'c', text: 'Cero' }, { id: 'd', text: 'No se puede determinar' }],
+    correctOptionId: 'b', explanation: 'Si a < 0, la parábola abre hacia abajo (forma de ∩). Si a > 0, abre hacia arriba (forma de U).',
+    tags: ['funciones', 'cuadratica', 'parabola'],
+  },
+  {
+    id: 'mate-l12-q5', subjectId: 'matematicas', lessonId: 'mate-l12', difficulty: 'avanzado',
+    prompt: '¿Cuál es la coordenada x del vértice de la función f(x) = -x² + 4x - 3?',
+    options: [{ id: 'a', text: '2' }, { id: 'b', text: '-2' }, { id: 'c', text: '4' }, { id: 'd', text: '-4' }],
+    correctOptionId: 'a', explanation: 'x_v = -b/(2a) = -4 / (2·(-1)) = -4 / -2 = 2.',
+    tags: ['funciones', 'cuadratica', 'vertice'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',

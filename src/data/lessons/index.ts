@@ -10,6 +10,7 @@ import { mateL8 } from './matematicas/l8-trigonometria';
 import { mateL9 } from './matematicas/l9-productos-notables';
 import { mateL10 } from './matematicas/l10-semejanza';
 import { mateL11 } from './matematicas/l11-funciones';
+import { mateL12 } from './matematicas/l12-cuadraticas';
 import { espL1 } from './espanol/l1-comprension';
 import { espL2 } from './espanol/l2-gramatica';
 import { espL3 } from './espanol/l3-inferencias';
@@ -78,7 +79,7 @@ import { civL4 } from './formacion-civica/l4-paz';
 import { civL5 } from './formacion-civica/l5-equidad-genero';
 
 export const ALL_LESSONS: Lesson[] = [
-  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10, mateL11,
+  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10, mateL11, mateL12,
   espL1, espL2, espL3, espL4, espL5, espL6, espL7, espL8, espL9,
   habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
