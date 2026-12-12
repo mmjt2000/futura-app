@@ -13,6 +13,7 @@ export function LabsPage() {
     { id: 'spatial', title: 'Series Espaciales', desc: 'Desarrolla tu imaginación 3D.', icon: '🧠', color: 'bg-indigo-100 text-indigo-600' },
     { id: 'reading', title: 'Comprensión Lectora', desc: 'Lee textos y responde preguntas.', icon: '📖', color: 'bg-cyan-100 text-cyan-600' },
     { id: 'mixture', title: 'Separación de Mezclas', desc: 'Elige el método correcto.', icon: '🧪', color: 'bg-teal-100 text-teal-600' },
+    { id: 'geo', title: 'Husos Horarios', desc: 'Calcula la hora en diferentes ciudades.', icon: '🗺️', color: 'bg-green-100 text-green-600' },
   ];
 
   return (
