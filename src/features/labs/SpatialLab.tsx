@@ -10,48 +10,32 @@ interface SpatialSeries {
 }
 
 const series: SpatialSeries[] = [
-  {
-    id: 1,
-    sequence: ['⬆️', '➡️', '⬇️'],
-    options: ['⬅️', '⬆️', '➡️', '⬇️'],
-    correct: '⬅️',
-    hint: 'La flecha gira 90° en sentido horario en cada paso.',
-  },
-  {
-    id: 2,
-    sequence: ['🔴', '🔵', '🔴'],
-    options: ['🔵', '🔴', '🟢', '🟡'],
-    correct: '🔵',
-    hint: 'Los colores alternan: rojo, azul, rojo, azul...',
-  },
-  {
-    id: 3,
-    sequence: ['⬛', '⬜', '⬛'],
-    options: ['⬜', '⬛', '🟥', '🟦'],
-    correct: '⬜',
-    hint: 'Los cuadros alternan: negro, blanco, negro, blanco...',
-  },
-  {
-    id: 4,
-    sequence: ['🔺', '🔻', '🔺'],
-    options: ['🔻', '🔺', '⭕', '⭐'],
-    correct: '🔻',
-    hint: 'Los triángulos alternan: arriba, abajo, arriba, abajo...',
-  },
-  {
-    id: 5,
-    sequence: ['1️⃣', '2️⃣', '3️⃣'],
-    options: ['4️⃣', '5️⃣', '1️⃣', '2️⃣'],
-    correct: '4️⃣',
-    hint: 'Es una secuencia numérica: 1, 2, 3, 4...',
-  },
-  {
-    id: 6,
-    sequence: ['🌑', '🌓', '🌕'],
-    options: ['🌗', '🌑', '🌕', '🌓'],
-    correct: '🌗',
-    hint: 'La luna crece: nueva, cuarto creciente, llena, cuarto menguante...',
-  },
+  // Rotations de flèches
+  { id: 1, sequence: ['⬆️', '➡️', '⬇️'], options: ['⬅️', '⬆️', '➡️', '⬇️'], correct: '⬅️', hint: 'La flecha gira 90° en sentido horario.' },
+  { id: 2, sequence: ['⬅️', '⬆️', '➡️'], options: ['⬇️', '⬅️', '⬆️', '➡️'], correct: '⬇️', hint: 'La flecha gira 90° en sentido horario.' },
+  { id: 3, sequence: ['⬆️', '⬇️', '⬆️'], options: ['⬇️', '⬆️', '➡️', '⬅️'], correct: '⬇️', hint: 'La flecha alterna arriba/abajo.' },
+  
+  // Alternances de couleurs
+  { id: 4, sequence: ['🔴', '🔵', '🔴'], options: ['🔵', '🔴', '🟢', '🟡'], correct: '🔵', hint: 'Los colores alternan: rojo, azul, rojo, azul...' },
+  { id: 5, sequence: ['🟢', '🟡', '🟢'], options: ['🟡', '🟢', '🔴', '🔵'], correct: '🟡', hint: 'Los colores alternan: verde, amarillo, verde, amarillo...' },
+  
+  // Alternances de formes
+  { id: 6, sequence: ['⬛', '⬜', '⬛'], options: ['⬜', '⬛', '🟥', '🟦'], correct: '⬜', hint: 'Los cuadros alternan: negro, blanco, negro, blanco...' },
+  { id: 7, sequence: ['🔺', '🔻', '🔺'], options: ['🔻', '🔺', '⭕', '⭐'], correct: '🔻', hint: 'Los triángulos alternan: arriba, abajo, arriba, abajo...' },
+  { id: 8, sequence: ['⭕', '🔺', '⭕'], options: ['🔺', '⭕', '⬛', '⭐'], correct: '🔺', hint: 'Las formas alternan: círculo, triángulo, círculo, triángulo...' },
+  
+  // Suites numériques
+  { id: 9, sequence: ['1️⃣', '2️⃣', '3️⃣'], options: ['4️⃣', '5️⃣', '1️⃣', '2️⃣'], correct: '4️⃣', hint: 'Secuencia numérica: 1, 2, 3, 4...' },
+  { id: 10, sequence: ['2️⃣', '4️⃣', '6️⃣'], options: ['8️⃣', '7️⃣', '9️⃣', '1️⃣'], correct: '8️⃣', hint: 'Números pares: 2, 4, 6, 8...' },
+  { id: 11, sequence: ['1️⃣', '3️⃣', '5️⃣'], options: ['7️⃣', '6️⃣', '8️⃣', '9️⃣'], correct: '7️⃣', hint: 'Números impares: 1, 3, 5, 7...' },
+  
+  // Phases de la lune
+  { id: 12, sequence: ['🌑', '🌓', '🌕'], options: ['🌗', '🌑', '🌕', '🌓'], correct: '🌗', hint: 'La luna crece: nueva, cuarto creciente, llena, cuarto menguante...' },
+  { id: 13, sequence: ['🌕', '🌗', '🌑'], options: ['🌓', '🌕', '🌑', '🌗'], correct: '🌓', hint: 'La luna decrece: llena, cuarto menguante, nueva, cuarto creciente...' },
+  
+  // Rotations de figures complexes
+  { id: 14, sequence: ['🔼', '▶️', '🔽'], options: ['◀️', '🔼', '▶️', '🔽'], correct: '◀️', hint: 'El triángulo gira 90° en sentido horario.' },
+  { id: 15, sequence: ['◀️', '🔼', '▶️'], options: ['🔽', '◀️', '🔼', '▶️'], correct: '🔽', hint: 'La flèche tourne de 90° dans le sens horaire.' },
 ];
 
 export function SpatialLab() {
@@ -116,7 +100,6 @@ export function SpatialLab() {
         <p className="text-sm text-ink-500 mt-1">Pregunta {current + 1} de {series.length}</p>
       </div>
 
-      {/* Lien vers la leçon */}
       <div className="bg-blue-50 p-3 rounded-xl border border-blue-100 text-center">
         <p className="text-xs text-blue-900 mb-1">💡 ¿Necesitas repasar?</p>
         <Link to="/leccion/habmat-l5" className="text-xs font-bold text-blue-700 underline">
@@ -126,30 +109,28 @@ export function SpatialLab() {
 
       <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-6">
         
-        {/* Suite de figures */}
         <div className="text-center">
           <p className="text-xs font-bold text-ink-500 uppercase tracking-wider mb-4">¿Qué figura sigue?</p>
-          <div className="flex justify-center items-center gap-4 flex-wrap">
+          <div className="flex justify-center items-center gap-3 flex-wrap">
             {item.sequence.map((fig, i) => (
-              <div key={i} className="w-16 h-16 bg-slate-50 rounded-xl flex items-center justify-center text-4xl border border-slate-200">
+              <div key={i} className="w-14 h-14 bg-slate-50 rounded-xl flex items-center justify-center text-3xl border border-slate-200">
                 {fig}
               </div>
             ))}
-            <div className="text-2xl text-ink-300">→</div>
-            <div className="w-16 h-16 bg-emerald-50 rounded-xl flex items-center justify-center text-4xl border-2 border-dashed border-emerald-400">
+            <div className="text-xl text-ink-300">→</div>
+            <div className="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-3xl border-2 border-dashed border-emerald-400">
               {selected ? selected : '?'}
             </div>
           </div>
         </div>
 
-        {/* Options */}
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-4 gap-2">
           {item.options.map(option => (
             <button
               key={option}
               onClick={() => handleSelect(option)}
               disabled={!!selected}
-              className={`aspect-square rounded-xl text-4xl transition flex items-center justify-center ${
+              className={`aspect-square rounded-xl text-3xl transition flex items-center justify-center ${
                 selected === option
                   ? option === item.correct
                     ? 'bg-emerald-100 border-2 border-emerald-500'
@@ -164,14 +145,12 @@ export function SpatialLab() {
           ))}
         </div>
 
-        {/* Feedback */}
         {selected && (
           <div className={`p-4 rounded-xl text-center font-bold ${selected === item.correct ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
             {selected === item.correct ? '✅ ¡Correcto!' : `❌ Incorrecto. La respuesta era ${item.correct}`}
           </div>
         )}
 
-        {/* Boutons d'action */}
         <div className="flex gap-2">
           <button 
             onClick={() => setShowHint(!showHint)}
