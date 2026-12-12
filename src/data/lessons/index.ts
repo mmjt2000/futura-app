@@ -60,6 +60,7 @@ import { quiL4 } from './quimica/l4-acidos';
 import { quiL5 } from './quimica/l5-moles';
 import { quiL6 } from './quimica/l6-redox';
 import { quiL7 } from './quimica/l7-conservacion-masa';
+import { quiL8 } from './quimica/l8-soluciones';
 import { histL1 } from './historia/l1-prehispanico';
 import { histL2 } from './historia/l2-colonia';
 import { histL3 } from './historia/l3-independencia';
@@ -85,7 +86,7 @@ export const ALL_LESSONS: Lesson[] = [
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9, bioL10,
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9, fisL10, fisL11,
-  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7,
+  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7, quiL8,
   histL1, histL2, histL3, histL4, histL5, histL6, histL7,
   geoL1, geoL2, geoL3, geoL4, geoL5,
   civL1, civL2, civL3, civL4, civL5,

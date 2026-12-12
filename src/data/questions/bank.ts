@@ -2242,6 +2242,44 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['separacion de mezclas', 'imantacion'],
   },
 
+    // --- QUÍMICA L8 ---
+  {
+    id: 'qui-l8-q1', subjectId: 'quimica', lessonId: 'qui-l8', difficulty: 'intermedio',
+    prompt: '¿Cuál es la molaridad (M) de una solución que contiene 0.5 moles de NaCl disueltos en 2 litros de solución?',
+    options: [{ id: 'a', text: '1.0 M' }, { id: 'b', text: '0.25 M' }, { id: 'c', text: '4.0 M' }, { id: 'd', text: '0.5 M' }],
+    correctOptionId: 'b', explanation: 'La Molaridad (M) = moles de soluto / litros de solución. M = 0.5 moles / 2 L = 0.25 M.',
+    distractorsExplanation: { a: 'Resultado de multiplicar 0.5 × 2.', c: 'Resultado de dividir 2 / 0.5 (fórmula invertida).', d: 'Ignora el volumen de la solución.' },
+    tags: ['soluciones', 'molaridad', 'calculo'],
+  },
+  {
+    id: 'qui-l8-q2', subjectId: 'quimica', lessonId: 'qui-l8', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la molaridad?',
+    options: [{ id: 'a', text: 'M = n · V' }, { id: 'b', text: 'M = V / n' }, { id: 'c', text: 'M = n / V' }, { id: 'd', text: 'M = n + V' }],
+    correctOptionId: 'c', explanation: 'La molaridad es el número de moles de soluto dividido entre el volumen de la disolución en litros: M = n / V.',
+    tags: ['soluciones', 'molaridad', 'formula'],
+  },
+  {
+    id: 'qui-l8-q3', subjectId: 'quimica', lessonId: 'qui-l8', difficulty: 'intermedio',
+    prompt: 'Si se disuelven 2 moles de glucosa en 4 litros de solución, ¿cuál es la molaridad?',
+    options: [{ id: 'a', text: '0.5 M' }, { id: 'b', text: '2 M' }, { id: 'c', text: '8 M' }, { id: 'd', text: '4 M' }],
+    correctOptionId: 'a', explanation: 'M = n / V = 2 moles / 4 L = 0.5 M.',
+    tags: ['soluciones', 'molaridad', 'calculo'],
+  },
+  {
+    id: 'qui-l8-q4', subjectId: 'quimica', lessonId: 'qui-l8', difficulty: 'avanzado',
+    prompt: '¿Cuántos moles de soluto hay en 3 litros de una solución 0.5 M?',
+    options: [{ id: 'a', text: '1.5 moles' }, { id: 'b', text: '0.5 moles' }, { id: 'c', text: '6 moles' }, { id: 'd', text: '3 moles' }],
+    correctOptionId: 'a', explanation: 'Despejamos n de la fórmula M = n / V: n = M × V = 0.5 × 3 = 1.5 moles.',
+    tags: ['soluciones', 'molaridad', 'calculo'],
+  },
+  {
+    id: 'qui-l8-q5', subjectId: 'quimica', lessonId: 'qui-l8', difficulty: 'basico',
+    prompt: 'En una solución de agua y sal, ¿cuál es el soluto?',
+    options: [{ id: 'a', text: 'El agua' }, { id: 'b', text: 'La sal' }, { id: 'c', text: 'La mezcla' }, { id: 'd', text: 'El recipiente' }],
+    correctOptionId: 'b', explanation: 'El soluto es la sustancia que se disuelve (en menor cantidad). En una solución de agua y sal, la sal es el soluto.',
+    tags: ['soluciones', 'soluto'],
+  },
+
   // --- HISTORIA L1 ---
   { id: 'hist-l1-q1', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Qué cultura es conocida como la "cultura madre" de Mesoamérica?', options: [{ id: 'a', text: 'Maya' }, { id: 'b', text: 'Azteca' }, { id: 'c', text: 'Olmeca' }, { id: 'd', text: 'Tolteca' }], correctOptionId: 'c', explanation: 'Los olmecas influyeron en las culturas posteriores.', tags: ['prehispanico'] },
   { id: 'hist-l1-q2', subjectId: 'historia', lessonId: 'hist-l1', difficulty: 'basico', prompt: '¿Dónde se estableció el imperio azteca?', options: [{ id: 'a', text: 'Tenochtitlan' }, { id: 'b', text: 'Tikal' }, { id: 'c', text: 'Chichén Itzá' }, { id: 'd', text: 'Monte Albán' }], correctOptionId: 'a', explanation: 'Los mexicas fundaron Tenochtitlan en el lago de Texcoco.', tags: ['aztecas'] },
