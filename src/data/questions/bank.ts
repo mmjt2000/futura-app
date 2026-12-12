@@ -1063,6 +1063,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['salud reproductiva', 'anticonceptivos'],
   },
 
+    // --- BIOLOGÍA L10 ---
+  {
+    id: 'bio-l10-q1', subjectId: 'biologia', lessonId: 'bio-l10', difficulty: 'basico',
+    prompt: '¿Qué organismo se utiliza comúnmente en la biotecnología para producir insulina humana?',
+    options: [{ id: 'a', text: 'Una planta de maíz' }, { id: 'b', text: 'La bacteria Escherichia coli' }, { id: 'c', text: 'Un hongo penicillium' }, { id: 'd', text: 'Un virus' }],
+    correctOptionId: 'b', explanation: 'La E. coli es un organismo modelo cuyo ADN se modifica genéticamente para producir proteínas humanas como la insulina.',
+    tags: ['biotecnologia', 'genetica'],
+  },
+  {
+    id: 'bio-l10-q2', subjectId: 'biologia', lessonId: 'bio-l10', difficulty: 'intermedio',
+    prompt: '¿Qué es la eutrofización en un cuerpo de agua?',
+    options: [{ id: 'a', text: 'La purificación natural del agua.' }, { id: 'b', text: 'El exceso de nutrientes que provoca crecimiento desmedido de algas y falta de oxígeno.' }, { id: 'c', text: 'La congelación de la superficie.' }, { id: 'd', text: 'El aumento de la salinidad.' }],
+    correctOptionId: 'b', explanation: 'La eutrofización ocurre por exceso de fertilizantes (nitrógeno/fósforo), causando blooms de algas que agotan el oxígeno y matan la fauna acuática.',
+    tags: ['ecologia', 'contaminacion'],
+  },
+  {
+    id: 'bio-l10-q3', subjectId: 'biologia', lessonId: 'bio-l10', difficulty: 'intermedio',
+    prompt: '¿Qué es la biorremediación?',
+    options: [{ id: 'a', text: 'El uso de organismos vivos para limpiar contaminantes.' }, { id: 'b', text: 'La creación de nuevos ecosistemas artificiales.' }, { id: 'c', text: 'La extinción de especies invasoras.' }, { id: 'd', text: 'La quema de residuos tóxicos.' }],
+    correctOptionId: 'a', explanation: 'La biorremediación utiliza organismos (como bacterias) para degradar o eliminar contaminantes del medio ambiente.',
+    tags: ['biotecnologia', 'medio ambiente'],
+  },
+  {
+    id: 'bio-l10-q4', subjectId: 'biologia', lessonId: 'bio-l10', difficulty: 'avanzado',
+    prompt: '¿Cuál es una consecuencia de la eutrofización?',
+    options: [{ id: 'a', text: 'Aumento del oxígeno en el agua.' }, { id: 'b', text: 'Muerte de peces y otros organismos acuáticos por falta de oxígeno.' }, { id: 'c', text: 'Agua más cristalina.' }, { id: 'd', text: 'Mejora de la calidad del agua.' }],
+    correctOptionId: 'b', explanation: 'Las algas consumen el oxígeno del agua, causando la muerte de peces y otros organismos acuáticos.',
+    tags: ['ecologia', 'eutrofizacion'],
+  },
+  {
+    id: 'bio-l10-q5', subjectId: 'biologia', lessonId: 'bio-l10', difficulty: 'avanzado',
+    prompt: '¿Cuál es un ejemplo de aplicación de la biotecnología en la agricultura?',
+    options: [{ id: 'a', text: 'La creación de cultivos transgénicos resistentes a plagas.' }, { id: 'b', text: 'El uso de pesticidas químicos.' }, { id: 'c', text: 'La deforestación para cultivos.' }, { id: 'd', text: 'La quema de bosques.' }],
+    correctOptionId: 'a', explanation: 'Los cultivos transgénicos son organismos modificados genéticamente para resistir plagas o sequías, lo que aumenta la producción.',
+    tags: ['biotecnologia', 'agricultura'],
+  },
+
   // --- FÍSICA L1 ---
   {
     id: 'fis-l1-q1', subjectId: 'fisica', lessonId: 'fis-l1', difficulty: 'basico',
