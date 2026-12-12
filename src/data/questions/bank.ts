@@ -3708,6 +3708,79 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'Sin cultura de legalidad, aumentan la corrupción, la impunidad y la desconfianza en las instituciones.',
     tags: ['cultura de legalidad', 'consecuencias'],
   },
+
+  // --- SIMULACRO MIXTO: PREGUNTAS VARIADAS ---
+  {
+    id: 'simulacro-q11', subjectId: 'matematicas', lessonId: 'mate-l6', difficulty: 'intermedio',
+    prompt: 'Si un terreno rectangular tiene un perímetro de 40 m y su largo es el triple de su ancho, ¿cuáles son sus dimensiones?',
+    options: [{ id: 'a', text: '5 m × 15 m' }, { id: 'b', text: '10 m × 10 m' }, { id: 'c', text: '8 m × 12 m' }, { id: 'd', text: '6 m × 14 m' }],
+    correctOptionId: 'a', explanation: 'Si ancho = x, largo = 3x. Perímetro = 2(x + 3x) = 8x = 40 → x = 5. Largo = 15.',
+    distractorsExplanation: { b: 'Sería un cuadrado.', c: 'Perímetro = 40 pero no es triple.', d: 'Perímetro = 40 pero no es triple.' },
+    tags: ['geometria', 'perimetro', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q12', subjectId: 'espanol', lessonId: 'esp-l4', difficulty: 'intermedio',
+    prompt: 'Texto: "La contaminación del aire es un problema grave. Estudios médicos muestran un aumento del 30% en enfermedades respiratorias. Por ello, debemos reducir el uso del automóvil." ¿Cuál es la tesis?',
+    options: [{ id: 'a', text: 'La contaminación es grave' }, { id: 'b', text: 'Hay aumento de enfermedades' }, { id: 'c', text: 'Debemos reducir el uso del automóvil' }, { id: 'd', text: 'Los estudios médicos son confiables' }],
+    correctOptionId: 'c', explanation: 'La tesis es la postura que defiende el autor: reducir el uso del automóvil.',
+    tags: ['argumentacion', 'tesis', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q13', subjectId: 'biologia', lessonId: 'bio-l5', difficulty: 'intermedio',
+    prompt: 'Si una cadena de ADN tiene la secuencia T-A-C-G-G-A, ¿cuál es la secuencia del ARN mensajero transcrito?',
+    options: [{ id: 'a', text: 'A-T-G-C-C-T' }, { id: 'b', text: 'A-U-G-C-C-U' }, { id: 'c', text: 'T-A-C-G-G-A' }, { id: 'd', text: 'U-A-C-G-G-A' }],
+    correctOptionId: 'b', explanation: 'En la transcripción: A→U, T→A, C→G, G→C. TAC GGA → AUG CCU.',
+    tags: ['adn', 'transcripcion', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q14', subjectId: 'fisica', lessonId: 'fis-l3', difficulty: 'intermedio',
+    prompt: 'Un objeto de 2 kg cae desde 5 m de altura. ¿Cuál es su energía potencial al inicio? (g = 10 m/s²)',
+    options: [{ id: 'a', text: '50 J' }, { id: 'b', text: '100 J' }, { id: 'c', text: '20 J' }, { id: 'd', text: '10 J' }],
+    correctOptionId: 'b', explanation: 'Ep = m·g·h = 2 × 10 × 5 = 100 J.',
+    tags: ['energia', 'potencial', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q15', subjectId: 'quimica', lessonId: 'qui-l4', difficulty: 'basico',
+    prompt: 'Si una solución tiene pH = 5, ¿qué tipo de sustancia es?',
+    options: [{ id: 'a', text: 'Ácida' }, { id: 'b', text: 'Básica' }, { id: 'c', text: 'Neutra' }, { id: 'd', text: 'Salina' }],
+    correctOptionId: 'a', explanation: 'Un pH menor a 7 indica una sustancia ácida.',
+    tags: ['acidos', 'ph', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q16', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'basico',
+    prompt: '¿Quién fue conocido como "El Padre de la Patria" en México?',
+    options: [{ id: 'a', text: 'Benito Juárez' }, { id: 'b', text: 'Miguel Hidalgo' }, { id: 'c', text: 'Porfirio Díaz' }, { id: 'd', text: 'Emiliano Zapata' }],
+    correctOptionId: 'b', explanation: 'Miguel Hidalgo y Costilla es considerado el Padre de la Patria por iniciar la Independencia en 1810.',
+    tags: ['independencia', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q17', subjectId: 'geografia', lessonId: 'geo-l3', difficulty: 'intermedio',
+    prompt: 'Si un país tiene 50 millones de habitantes y 1 millón de km², ¿cuál es su densidad poblacional?',
+    options: [{ id: 'a', text: '5 hab/km²' }, { id: 'b', text: '50 hab/km²' }, { id: 'c', text: '500 hab/km²' }, { id: 'd', text: '5000 hab/km²' }],
+    correctOptionId: 'b', explanation: 'Densidad = 50,000,000 / 1,000,000 = 50 hab/km².',
+    tags: ['poblacion', 'densidad', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q18', subjectId: 'formacion-civica', lessonId: 'civ-l2', difficulty: 'basico',
+    prompt: '¿Qué principio democrático establece que el poder emana del pueblo?',
+    options: [{ id: 'a', text: 'División de poderes' }, { id: 'b', text: 'Soberanía popular' }, { id: 'c', text: 'Estado laico' }, { id: 'd', text: 'Federalismo' }],
+    correctOptionId: 'b', explanation: 'La soberanía popular establece que el poder reside en el pueblo, quien lo ejerce a través de representantes.',
+    tags: ['democracia', 'soberania', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q19', subjectId: 'habilidad-matematica', lessonId: 'habmat-l2', difficulty: 'intermedio',
+    prompt: 'Si hoy es martes, ¿qué día será dentro de 100 días?',
+    options: [{ id: 'a', text: 'Lunes' }, { id: 'b', text: 'Miércoles' }, { id: 'c', text: 'Jueves' }, { id: 'd', text: 'Viernes' }],
+    correctOptionId: 'b', explanation: '100 ÷ 7 = 14 semanas + 2 días. Martes + 2 días = jueves.',
+    tags: ['logica', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q20', subjectId: 'habilidad-verbal', lessonId: 'habver-l3', difficulty: 'intermedio',
+    prompt: '¿Cuál es el sinónimo de "prolijo"?',
+    options: [{ id: 'a', text: 'Descuidado' }, { id: 'b', text: 'Detallado y cuidadoso' }, { id: 'c', text: 'Rápido' }, { id: 'd', text: 'Superficial' }],
+    correctOptionId: 'b', explanation: '"Prolijo" significa cuidadoso, detallista y meticuloso.',
+    tags: ['vocabulario', 'simulacro'],
+  },  
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {
