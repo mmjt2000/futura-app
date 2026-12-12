@@ -1765,6 +1765,13 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'El contexto ("reducir el impacto", "no resolvieron el problema de fondo") indica que las medidas alivian pero no solucionan.',
     tags: ['vocabulario', 'contexto'],
   },
+  {
+    id: 'habver-l2-q6', subjectId: 'habilidad-verbal', lessonId: 'habver-l2', difficulty: 'intermedio',
+    prompt: 'Texto: "El veredicto del juez fue inapelable, cerrando cualquier posibilidad de recurso legal." ¿Qué significa "inapelable"?',
+    options: [{ id: 'a', text: 'Que se puede discutir' }, { id: 'b', text: 'Que no admite recurso o revisión' }, { id: 'c', text: 'Que es injusto' }, { id: 'd', text: 'Que es temporal' }],
+    correctOptionId: 'b', explanation: 'El contexto ("cerrando cualquier posibilidad de recurso") indica que la decisión es definitiva y no se puede apelar.',
+    tags: ['vocabulario', 'contexto'],
+  },
 
     // --- HABILIDAD VERBAL L3 ---
   {
@@ -1994,6 +2001,21 @@ export const ALL_QUESTIONS: Question[] = [
     options: [{ id: 'a', text: 'Síntesis' }, { id: 'b', text: 'Descomposición' }, { id: 'c', text: 'Combustión' }, { id: 'd', text: 'Doble sustitución' }],
     correctOptionId: 'c', explanation: 'Es una reacción de combustión: un compuesto (metano) reacciona con oxígeno (O₂) liberando energía, produciendo CO₂ y H₂O.',
     tags: ['reacciones', 'combustion'],
+  },
+  {
+    id: 'qui-l3-q6', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'intermedio',
+    prompt: '¿Cuál es el nombre correcto del compuesto Fe₂O₃ según la nomenclatura de Stock?',
+    options: [{ id: 'a', text: 'Óxido ferroso' }, { id: 'b', text: 'Óxido de hierro (II)' }, { id: 'c', text: 'Óxido de hierro (III)' }, { id: 'd', text: 'Trióxido de dihierro' }],
+    correctOptionId: 'c', explanation: 'El oxígeno tiene estado de oxidación -2. Para equilibrar 3 oxígenos (-6), se necesitan 2 hierros con estado +3. Por lo tanto, es Óxido de hierro (III).',
+    distractorsExplanation: { a: 'Ferroso corresponde a hierro (II).', b: 'Sería FeO.', d: 'Es nomenclatura sistemática, no de Stock.' },
+    tags: ['nomenclatura', 'oxidos'],
+  },
+  {
+    id: 'qui-l3-q7', subjectId: 'quimica', lessonId: 'qui-l3', difficulty: 'basico',
+    prompt: '¿Qué tipo de enlace caracteriza a los compuestos orgánicos (química del carbono)?',
+    options: [{ id: 'a', text: 'Iónico' }, { id: 'b', text: 'Covalente' }, { id: 'c', text: 'Metálico' }, { id: 'd', text: 'Puente de hidrógeno' }],
+    correctOptionId: 'b', explanation: 'El carbono comparte electrones con otros no metales (como H, O, N), formando enlaces covalentes.',
+    tags: ['quimica del carbono', 'enlaces'],
   },
 
     // --- QUÍMICA L4 ---
@@ -2261,6 +2283,21 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'a', explanation: 'En el año 2000, el Partido Acción Nacional (PAN) ganó la presidencia, terminando con la hegemonía del PRI.',
     tags: ['mexico moderno', 'alternancia'],
   },
+  {
+    id: 'hist-l4-q6', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'intermedio',
+    prompt: '¿Qué documento, promulgado en 1917, estableció la educación laica, gratuita y obligatoria en su Artículo 3º?',
+    options: [{ id: 'a', text: 'Plan de San Luis' }, { id: 'b', text: 'Constitución de Apatzingán' }, { id: 'c', text: 'Constitución Política de 1917' }, { id: 'd', text: 'Plan de Ayala' }],
+    correctOptionId: 'c', explanation: 'La Constitución de 1917, resultado de la Revolución, incluyó garantías sociales como el Artículo 3º (educación) y el 123º (trabajo).',
+    distractorsExplanation: { a: 'Fue el documento que inició la Revolución en 1910.', b: 'Fue un documento de la Independencia (1814).', d: 'Fue el documento agrarista de Zapata.' },
+    tags: ['revolucion mexicana', 'constitucion'],
+  },
+  {
+    id: 'hist-l4-q7', subjectId: 'historia', lessonId: 'hist-l4', difficulty: 'avanzado',
+    prompt: '¿Qué líder revolucionario es conocido por el lema "Sufragio efectivo, no reelección"?',
+    options: [{ id: 'a', text: 'Emiliano Zapata' }, { id: 'b', text: 'Francisco I. Madero' }, { id: 'c', text: 'Venustiano Carranza' }, { id: 'd', text: 'Pancho Villa' }],
+    correctOptionId: 'b', explanation: 'Francisco I. Madero hizo de esta frase el eje de su campaña y del Plan de San Luis contra la dictadura de Porfirio Díaz.',
+    tags: ['revolucion mexicana', 'personajes'],
+  },
 
     // --- HISTORIA L5 ---
   {
@@ -2379,6 +2416,21 @@ export const ALL_QUESTIONS: Question[] = [
   { id: 'geo-l1-q3', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'intermedio', prompt: '¿Por qué las zonas de mayor altitud suelen ser más frías?', options: [{ id: 'a', text: 'Porque están más cerca del sol.' }, { id: 'b', text: 'Porque la presión atmosférica es menor.' }, { id: 'c', text: 'Porque llueve más.' }, { id: 'd', text: 'Porque hay menos viento.' }], correctOptionId: 'b', explanation: 'A mayor altitud, menor presión y el aire se enfría.', tags: ['altitud'] },
   { id: 'geo-l1-q4', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'intermedio', prompt: '¿Qué instrumento se usa para medir la temperatura?', options: [{ id: 'a', text: 'Barómetro' }, { id: 'b', text: 'Termómetro' }, { id: 'c', text: 'Pluviómetro' }, { id: 'd', text: 'Anemómetro' }], correctOptionId: 'b', explanation: 'El termómetro mide la temperatura.', tags: ['instrumentos'] },
   { id: 'geo-l1-q5', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'avanzado', prompt: '¿Cuál es una consecuencia del cambio climático global?', options: [{ id: 'a', text: 'El aumento del nivel del mar.' }, { id: 'b', text: 'La desaparición de las estaciones.' }, { id: 'c', text: 'El fin de las lluvias.' }, { id: 'd', text: 'La rotación más rápida de la Tierra.' }], correctOptionId: 'a', explanation: 'El derretimiento de glaciares eleva el nivel del mar.', tags: ['cambio climatico'] },
+  {
+    id: 'geo-l1-q7', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico',
+    prompt: '¿Qué línea imaginaria divide a la Tierra en los hemisferios Norte y Sur?',
+    options: [{ id: 'a', text: 'Meridiano de Greenwich' }, { id: 'b', text: 'Ecuador' }, { id: 'c', text: 'Trópico de Cáncer' }, { id: 'd', text: 'Eje terrestre' }],
+    correctOptionId: 'b', explanation: 'El Ecuador (latitud 0°) es la circunferencia máxima que divide la Tierra en hemisferio norte y sur.',
+    tags: ['cartografia', 'coordenadas'],
+  },
+  {
+    id: 'geo-l1-q8', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'intermedio',
+    prompt: 'Si un mapa tiene una escala de 1:50,000, ¿cuántos kilómetros en la realidad representa 1 centímetro en el mapa?',
+    options: [{ id: 'a', text: '0.5 km' }, { id: 'b', text: '5 km' }, { id: 'c', text: '50 km' }, { id: 'd', text: '0.05 km' }],
+    correctOptionId: 'a', explanation: '1 cm en el mapa = 50,000 cm en la realidad. 50,000 cm = 500 metros = 0.5 kilómetros.',
+    distractorsExplanation: { b: 'Sería una escala 1:500,000.', c: 'Sería una escala 1:5,000,000.', d: 'Error de conversión de unidades.' },
+    tags: ['cartografia', 'escala'],
+  },
 
     // --- GEOGRAFÍA L2 ---
   {
