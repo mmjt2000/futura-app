@@ -728,6 +728,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['componentes graficos', 'graficas'],
   },
 
+    // --- ESPAÑOL L9 ---
+  {
+    id: 'esp-l9-q1', subjectId: 'espanol', lessonId: 'esp-l9', difficulty: 'intermedio',
+    prompt: 'En una caricatura política, se muestra a un político con un saco lleno de dinero etiquetado "Presupuesto público", mientras construye un muro a su alrededor y le dice a la ciudadanía: "Es para protegerlo". ¿Cuál es la crítica principal de la caricatura?',
+    options: [{ id: 'a', text: 'El político protege el dinero de los ladrones.' }, { id: 'b', text: 'El político utiliza los recursos públicos para beneficio propio, justificándolo como protección.' }, { id: 'c', text: 'El gobierno necesita construir más muros para la seguridad.' }, { id: 'd', text: 'La ciudadanía debe agradecer al político por su protección.' }],
+    correctOptionId: 'b', explanation: 'La caricatura utiliza la ironía para criticar la corrupción: el "muro de protección" es en realidad una forma de aislar y apropiarse del dinero público.',
+    tags: ['comprension', 'caricatura', 'ironia'],
+  },
+  {
+    id: 'esp-l9-q2', subjectId: 'espanol', lessonId: 'esp-l9', difficulty: 'basico',
+    prompt: '¿Qué es una caricatura política?',
+    options: [{ id: 'a', text: 'Un dibujo cómico sin intención crítica.' }, { id: 'b', text: 'Un género periodístico que critica mediante el humor y la ironía.' }, { id: 'c', text: 'Una fotografía de un político.' }, { id: 'd', text: 'Un discurso político.' }],
+    correctOptionId: 'b', explanation: 'La caricatura política es un género periodístico que utiliza el humor y la ironía para criticar a personajes o situaciones políticas.',
+    tags: ['caricatura', 'definicion'],
+  },
+  {
+    id: 'esp-l9-q3', subjectId: 'espanol', lessonId: 'esp-l9', difficulty: 'intermedio',
+    prompt: '¿Qué recurso literario se usa cuando se dice lo contrario de lo que se quiere expresar para criticar?',
+    options: [{ id: 'a', text: 'Metáfora' }, { id: 'b', text: 'Ironía' }, { id: 'c', text: 'Hipérbole' }, { id: 'd', text: 'Comparación' }],
+    correctOptionId: 'b', explanation: 'La ironía consiste en decir lo contrario de lo que se quiere expresar, a menudo para criticar o burlarse.',
+    tags: ['caricatura', 'ironia'],
+  },
+  {
+    id: 'esp-l9-q4', subjectId: 'espanol', lessonId: 'esp-l9', difficulty: 'avanzado',
+    prompt: 'En una caricatura, un político aparece durmiendo en una hamaca mientras los ciudadanos trabajan. ¿Qué crítica se hace?',
+    options: [{ id: 'a', text: 'Que el político trabaja demasiado.' }, { id: 'b', text: 'Que el político es flojo y no cumple con sus responsabilidades.' }, { id: 'c', text: 'Que los ciudadanos no trabajan.' }, { id: 'd', text: 'Que el político necesita vacaciones.' }],
+    correctOptionId: 'b', explanation: 'La imagen del político durmiendo mientras los ciudadanos trabajan critica su falta de compromiso y su actitud negligente.',
+    tags: ['caricatura', 'critica social'],
+  },
+  {
+    id: 'esp-l9-q5', subjectId: 'espanol', lessonId: 'esp-l9', difficulty: 'avanzado',
+    prompt: '¿Cuál es el propósito principal de una caricatura política?',
+    options: [{ id: 'a', text: 'Entretener sin ningún mensaje.' }, { id: 'b', text: 'Informar objetivamente sobre un hecho.' }, { id: 'c', text: 'Provocar una reflexión crítica sobre un tema político o social.' }, { id: 'd', text: 'Vender un producto.' }],
+    correctOptionId: 'c', explanation: 'La caricatura política busca provocar una reflexión crítica en el lector sobre temas políticos o sociales.',
+    tags: ['caricatura', 'proposito'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',

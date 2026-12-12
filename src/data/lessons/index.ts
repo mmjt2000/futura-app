@@ -18,6 +18,7 @@ import { espL5 } from './espanol/l5-funciones';
 import { espL6 } from './espanol/l6-redaccion';
 import { espL7 } from './espanol/l7-periodisticos';
 import { espL8 } from './espanol/l8-fichas';
+import { espL9 } from './espanol/l9-caricatura';
 import { bioL1 } from './biologia/l1-celula';
 import { bioL2 } from './biologia/l2-genetica';
 import { bioL3 } from './biologia/l3-ecologia';
@@ -78,7 +79,7 @@ import { civL5 } from './formacion-civica/l5-equidad-genero';
 
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10, mateL11,
-  espL1, espL2, espL3, espL4, espL5, espL6, espL7, espL8,
+  espL1, espL2, espL3, espL4, espL5, espL6, espL7, espL8, espL9,
   habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9, bioL10,
