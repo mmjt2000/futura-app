@@ -68,6 +68,7 @@ import { histL4 } from './historia/l4-moderno';
 import { histL5 } from './historia/l5-civilizaciones';
 import { histL6 } from './historia/l6-guerras-mundiales';
 import { histL7 } from './historia/l7-mundializacion';
+import { histL8 } from './historia/l8-mexico-contemporaneo';
 import { geoL1 } from './geografia/l1-clima';
 import { geoL2 } from './geografia/l2-relieve';
 import { geoL3 } from './geografia/l3-poblacion';
@@ -87,7 +88,7 @@ export const ALL_LESSONS: Lesson[] = [
   bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9, bioL10,
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9, fisL10, fisL11,
   quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7, quiL8,
-  histL1, histL2, histL3, histL4, histL5, histL6, histL7,
+  histL1, histL2, histL3, histL4, histL5, histL6, histL7, histL8,
   geoL1, geoL2, geoL3, geoL4, geoL5,
   civL1, civL2, civL3, civL4, civL5,
 ];

@@ -2524,6 +2524,45 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['globalizacion', 'desafios'],
   },
 
+    // --- HISTORIA L8 ---
+  {
+    id: 'hist-l8-q1', subjectId: 'historia', lessonId: 'hist-l8', difficulty: 'intermedio',
+    prompt: '¿Qué movimiento social de 1968 en México culminó trágicamente con la represión en la Plaza de las Tres Culturas en Tlatelolco?',
+    options: [{ id: 'a', text: 'La Revolución Mexicana' }, { id: 'b', text: 'El movimiento estudiantil de 1968' }, { id: 'c', text: 'La Guerra Cristera' }, { id: 'd', text: 'El levantamiento zapatista de 1994' }],
+    correctOptionId: 'b', explanation: 'El movimiento estudiantil de 1968 exigía democracia y libertades, y fue reprimido el 2 de octubre en Tlatelolco por el gobierno de Gustavo Díaz Ordaz.',
+    distractorsExplanation: { a: 'Ocurrió entre 1910 y 1920.', c: 'Ocurrió en la década de 1920.', d: 'Ocurrió en Chiapas, en 1994.' },
+    tags: ['mexico contemporaneo', '1968', 'tlatelolco'],
+  },
+  {
+    id: 'hist-l8-q2', subjectId: 'historia', lessonId: 'hist-l8', difficulty: 'basico',
+    prompt: '¿Qué tratado de libre comercio entró en vigor en 1994, uniendo a México, Estados Unidos y Canadá?',
+    options: [{ id: 'a', text: 'T-MEC' }, { id: 'b', text: 'TLCAN' }, { id: 'c', text: 'Unión Europea' }, { id: 'd', text: 'MERCOSUR' }],
+    correctOptionId: 'b', explanation: 'El Tratado de Libre Comercio de América del Norte (TLCAN) entró en vigor el 1 de enero de 1994 (actualmente actualizado como T-MEC).',
+    distractorsExplanation: { a: 'El T-MEC es la versión actualizada que entró en vigor en 2020.', c: 'Es un bloque económico europeo.', d: 'Es un bloque económico de Sudamérica.' },
+    tags: ['mexico contemporaneo', 'economia', 'tlcan'],
+  },
+  {
+    id: 'hist-l8-q3', subjectId: 'historia', lessonId: 'hist-l8', difficulty: 'basico',
+    prompt: '¿En qué año el PAN ganó la presidencia de México, terminando con 71 años de gobierno del PRI?',
+    options: [{ id: 'a', text: '1994' }, { id: 'b', text: '2000' }, { id: 'c', text: '2012' }, { id: 'd', text: '1988' }],
+    correctOptionId: 'b', explanation: 'En el año 2000, Vicente Fox (PAN) ganó la presidencia, marcando la alternancia política en México.',
+    tags: ['mexico contemporaneo', 'alternancia'],
+  },
+  {
+    id: 'hist-l8-q4', subjectId: 'historia', lessonId: 'hist-l8', difficulty: 'avanzado',
+    prompt: '¿Cuál fue una consecuencia del movimiento estudiantil de 1968 en México?',
+    options: [{ id: 'a', text: 'La creación del TLCAN.' }, { id: 'b', text: 'Un punto de inflexión en la historia política, con mayor exigencia de democracia y derechos humanos.' }, { id: 'c', text: 'El fin de la Revolución Mexicana.' }, { id: 'd', text: 'La independencia de México.' }],
+    correctOptionId: 'b', explanation: 'La matanza de Tlatelolco marcó un punto de inflexión en la política mexicana, generando mayor conciencia sobre la necesidad de democracia y derechos humanos.',
+    tags: ['mexico contemporaneo', '1968', 'consecuencias'],
+  },
+  {
+    id: 'hist-l8-q5', subjectId: 'historia', lessonId: 'hist-l8', difficulty: 'avanzado',
+    prompt: '¿Qué tratado reemplazó al TLCAN en 2020?',
+    options: [{ id: 'a', text: 'El T-MEC' }, { id: 'b', text: 'La Alianza del Pacífico' }, { id: 'c', text: 'El MERCOSUR' }, { id: 'd', text: 'La Unión Europea' }],
+    correctOptionId: 'a', explanation: 'El T-MEC (Tratado entre México, Estados Unidos y Canadá) reemplazó al TLCAN en 2020.',
+    tags: ['mexico contemporaneo', 't-mec'],
+  },
+
   // --- GEOGRAFÍA L1 ---
   { id: 'geo-l1-q1', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Cuál es el factor climático que depende de la distancia al ecuador?', options: [{ id: 'a', text: 'Altitud' }, { id: 'b', text: 'Latitud' }, { id: 'c', text: 'Cercanía al mar' }, { id: 'd', text: 'Corrientes marinas' }], correctOptionId: 'b', explanation: 'La latitud determina la inclinación de los rayos solares.', tags: ['clima'] },
   { id: 'geo-l1-q2', subjectId: 'geografia', lessonId: 'geo-l1', difficulty: 'basico', prompt: '¿Qué diferencia hay entre clima y tiempo atmosférico?', options: [{ id: 'a', text: 'No hay diferencia.' }, { id: 'b', text: 'El clima es a corto plazo y el tiempo a largo plazo.' }, { id: 'c', text: 'El tiempo es a corto plazo y el clima a largo plazo.' }, { id: 'd', text: 'El clima solo existe en la costa.' }], correctOptionId: 'c', explanation: 'El tiempo es el estado actual; el clima es el promedio histórico.', tags: ['clima'] },
