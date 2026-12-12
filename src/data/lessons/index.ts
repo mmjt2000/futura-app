@@ -50,12 +50,14 @@ import { habMatL3 } from './habilidad-matematica/l3-proporciones';
 import { habMatL4 } from './habilidad-matematica/l4-velocidad';
 import { habMatL5 } from './habilidad-matematica/l5-espacial';
 import { habMatL6 } from './habilidad-matematica/l6-logica-avanzada';
+import { habMatL7 } from './habilidad-matematica/l7-graficas';
 import { habVerL1 } from './habilidad-verbal/l1-analogias';
 import { habVerL2 } from './habilidad-verbal/l2-vocabulario';
 import { habVerL3 } from './habilidad-verbal/l3-sinonimos';
 import { habVerL4 } from './habilidad-verbal/l4-analogias-avanzadas';
 import { habVerL5 } from './habilidad-verbal/l5-conectores';
 import { habVerL6 } from './habilidad-verbal/l6-analisis-critico';
+import { habVerL7 } from './habilidad-verbal/l7-refranes';
 import { quiL1 } from './quimica/l1-materia';
 import { quiL2 } from './quimica/l2-atomo';
 import { quiL3 } from './quimica/l3-enlaces';
@@ -86,18 +88,19 @@ import { civL2 } from './formacion-civica/l2-democracia';
 import { civL3 } from './formacion-civica/l3-valores';
 import { civL4 } from './formacion-civica/l4-paz';
 import { civL5 } from './formacion-civica/l5-equidad-genero';
+import { civL6 } from './formacion-civica/l6-legalidad';
 
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10, mateL11, mateL12,
   espL1, espL2, espL3, espL4, espL5, espL6, espL7, espL8, espL9, espL10,
-  habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
-  habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
+  habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6, habMatL7,
+  habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6, habVerL7,
   bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9, bioL10, bioL11,
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9, fisL10, fisL11, fisL12,
   quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7, quiL8, quiL9,
   histL1, histL2, histL3, histL4, histL5, histL6, histL7, histL8, histL9,
   geoL1, geoL2, geoL3, geoL4, geoL5, geoL6, geoL7,
-  civL1, civL2, civL3, civL4, civL5,
+  civL1, civL2, civL3, civL4, civL5, civL6,
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
