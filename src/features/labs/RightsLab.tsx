@@ -8,16 +8,34 @@ interface Card {
 }
 
 const cards: Card[] = [
+  // DERECHOS
   { id: 1, text: 'Recibir educación gratuita y laica', type: 'derecho' },
-  { id: 2, text: 'Respetar las leyes y normas', type: 'obligacion' },
-  { id: 3, text: 'Tener acceso a la salud', type: 'derecho' },
-  { id: 4, text: 'Cuidar el medio ambiente', type: 'obligacion' },
-  { id: 5, text: 'Expresar libremente tus opiniones', type: 'derecho' },
-  { id: 6, text: 'Pagar impuestos', type: 'obligacion' },
-  { id: 7, text: 'Ser tratado con dignidad y respeto', type: 'derecho' },
-  { id: 8, text: 'Participar en la comunidad', type: 'obligacion' },
-  { id: 9, text: 'Tener una nacionalidad', type: 'derecho' },
-  { id: 10, text: 'Cuidar los recursos públicos', type: 'obligacion' },
+  { id: 2, text: 'Tener acceso a la salud', type: 'derecho' },
+  { id: 3, text: 'Expresar libremente tus opiniones', type: 'derecho' },
+  { id: 4, text: 'Ser tratado con dignidad y respeto', type: 'derecho' },
+  { id: 5, text: 'Tener una nacionalidad', type: 'derecho' },
+  { id: 6, text: 'Votar en elecciones (al ser mayor de edad)', type: 'derecho' },
+  { id: 7, text: 'Tener una vivienda digna', type: 'derecho' },
+  { id: 8, text: 'Acceder a la justicia', type: 'derecho' },
+  { id: 9, text: 'Participar en la vida cultural', type: 'derecho' },
+  { id: 10, text: 'Tener libertad de religión', type: 'derecho' },
+  { id: 11, text: 'Recibir protección contra el maltrato', type: 'derecho' },
+  { id: 12, text: 'Tener un nombre y una identidad', type: 'derecho' },
+  
+  // OBLIGACIONES
+  { id: 13, text: 'Respetar las leyes y normas', type: 'obligacion' },
+  { id: 14, text: 'Cuidar el medio ambiente', type: 'obligacion' },
+  { id: 15, text: 'Pagar impuestos', type: 'obligacion' },
+  { id: 16, text: 'Participar en la comunidad', type: 'obligacion' },
+  { id: 17, text: 'Cuidar los recursos públicos', type: 'obligacion' },
+  { id: 18, text: 'Respetar los derechos de los demás', type: 'obligacion' },
+  { id: 19, text: 'Asistir a la escuela', type: 'obligacion' },
+  { id: 20, text: 'Respetar las señales de tránsito', type: 'obligacion' },
+  { id: 21, text: 'Cuidar el patrimonio cultural', type: 'obligacion' },
+  { id: 22, text: 'Denunciar actos de corrupción', type: 'obligacion' },
+  { id: 23, text: 'Respetar la diversidad cultural', type: 'obligacion' },
+  { id: 24, text: 'Cumplir con las tareas escolares', type: 'obligacion' },
+  { id: 25, text: 'Ser solidario con los demás', type: 'obligacion' },
 ];
 
 export function RightsLab() {
