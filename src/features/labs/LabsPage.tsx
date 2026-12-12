@@ -10,6 +10,7 @@ export function LabsPage() {
     { id: 'balance', title: 'Balanceo Químico', desc: 'Ajusta coeficientes para igualar átomos.', icon: '⚖️', color: 'bg-teal-100 text-teal-600' },
     { id: 'ohm', title: 'Ley de Ohm', desc: 'Voltaje, corriente y resistencia.', icon: '⚡', color: 'bg-yellow-100 text-yellow-600' },
     { id: 'dna', title: 'Transcripción ADN', desc: 'Empareja las bases nitrogenadas.', icon: '🧬', color: 'bg-pink-100 text-pink-600' },
+    { id: 'spatial', title: 'Series Espaciales', desc: 'Desarrolla tu imaginación 3D.', icon: '🧠', color: 'bg-indigo-100 text-indigo-600' },
   ];
 
   return (

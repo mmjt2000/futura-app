@@ -13,6 +13,7 @@ import { PhysLab } from './features/labs/PhysLab';
 import { BalanceLab } from './features/labs/BalanceLab';
 import { OhmLab } from './features/labs/OhmLab';
 import { DnaLab } from './features/labs/DnaLab';
+import { SpatialLab } from './features/labs/SpatialLab';
 
 function BottomNav() {
   const { pathname } = useLocation();
@@ -69,6 +70,7 @@ export function AppRouter() {
           <Route path="/labs/balance" element={<BalanceLab />} />
           <Route path="/labs/ohm" element={<OhmLab />} />
           <Route path="/labs/dna" element={<DnaLab />} />
+          <Route path="/labs/spatial" element={<SpatialLab />} />
         </Routes>
       </main>
       <BottomNav />
