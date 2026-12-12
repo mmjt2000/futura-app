@@ -1,196 +1,121 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-export function MathLab() {
-  const [func, setFunc] = useState('x^2 - 5x + 6');
+interface HistoricalEvent {
+  id: number;
+  name: string;
+  year: string;
+  period: string;
+}
 
-  // Évalue la fonction (pour la courbe)
-  const evaluate = (x: number, expression: string): number | null => {
-    try {
-      let expr = expression.replace(/x/g, `(${x})`).replace(/\^/g, '**').replace(/\s+/g, '');
-      expr = expr.replace(/(\d)(\()/g, '$1*$2');
-      if (!/^[0-9+\-*/().]+$/.test(expr)) return null;
-      const result = new Function(`return ${expr}`)();
-      return (typeof result === 'number' && !isNaN(result) && isFinite(result)) ? result : null;
-    } catch {
-      return null;
-    }
-  };
+const initialEvents: HistoricalEvent[] = [
+  { id: 1, name: 'Cultura Olmeca', year: '1500 a.C.', period: 'Prehispánico' },
+  { id: 2, name: 'Caída de Tenochtitlan', year: '1521', period: 'Conquista' },
+  { id: 3, name: 'Inicio de la Independencia (Grito de Dolores)', year: '1810', period: 'Independencia' },
+  { id: 4, name: 'Consumación de la Independencia', year: '1821', period: 'Independencia' },
+  { id: 5, name: 'Revolución Mexicana', year: '1910', period: 'Revolución' },
+  { id: 6, name: 'Promulgación de la Constitución de 1917', year: '1917', period: 'Revolución' },
+  { id: 7, name: 'Primera Guerra Mundial', year: '1914-1918', period: 'Guerras Mundiales' },
+  { id: 8, name: 'Segunda Guerra Mundial', year: '1939-1945', period: 'Guerras Mundiales' },
+  { id: 9, name: 'Matanza de Tlatelolco', year: '1968', period: 'México Contemporáneo' },
+  { id: 10, name: 'Caída del Muro de Berlín', year: '1989', period: 'Guerra Fría' },
+];
 
-  // Génère la courbe SVG
-  const generatePath = () => {
-    let path = '';
-    let firstPoint = true;
-    for (let x = -15; x <= 15; x += 0.2) {
-      const y = evaluate(x, func);
-      if (y === null || Math.abs(y) > 15) {
-        firstPoint = true;
-        continue;
-      }
-      const svgX = 150 + x * 10;
-      const svgY = 150 - y * 10;
-      if (firstPoint) {
-        path += `M ${svgX} ${svgY} `;
-        firstPoint = false;
-      } else {
-        path += `L ${svgX} ${svgY} `;
-      }
-    }
-    return path;
-  };
+export function TimelineLab() {
+  const [events, setEvents] = useState<HistoricalEvent[]>(initialEvents);
+  const [feedback, setFeedback] = useState<string>('');
+  const [isChecked, setIsChecked] = useState(false);
 
-  const pathData = generatePath();
-
-  // Analyse pour le carnet de calcul
-  const cleanFunc = func.replace(/\s/g, '').replace(/\^2/g, '²').replace(/x²/g, 'x²');
-  const isQuadratic = cleanFunc.includes('x²');
-
-  let explanation = null;
-
-  if (isQuadratic) {
-    // Extraction des coefficients a, b, c (regex simple pour ax² + bx + c)
-    // On gère les signes et les coefficients implicites (ex: -x² + 2x - 1)
-    const match = cleanFunc.match(/([+-]?\d*\.?\d*)x²([+-]\d*\.?\d*)x?([+-]\d*\.?\d*)?/);
+  function moveEvent(index: number, direction: 'up' | 'down') {
+    if (isChecked) return;
+    const newEvents = [...events];
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= newEvents.length) return;
     
-    if (match) {
-      const aStr = match[1] || '1';
-      const bStr = match[2] || '0';
-      const cStr = match[3] || '0';
-      
-      const a = aStr === '' || aStr === '+' ? 1 : aStr === '-' ? -1 : parseFloat(aStr);
-      const b = bStr === '' || bStr === '+' ? 1 : bStr === '-' ? -1 : parseFloat(bStr);
-      const c = parseFloat(cStr);
+    [newEvents[index], newEvents[targetIndex]] = [newEvents[targetIndex], newEvents[index]];
+    setEvents(newEvents);
+    setFeedback('');
+  }
 
-      const delta = b * b - 4 * a * c;
-      
-      let rootsText = '';
-      let rootsPoints: { x: number, y: number }[] = [];
-
-      if (delta > 0) {
-        const x1 = (-b + Math.sqrt(delta)) / (2 * a);
-        const x2 = (-b - Math.sqrt(delta)) / (2 * a);
-        rootsText = `x₁ = ${x1.toFixed(2)} , x₂ = ${x2.toFixed(2)}`;
-        rootsPoints = [{ x: x1, y: 0 }, { x: x2, y: 0 }];
-      } else if (delta === 0) {
-        const x1 = -b / (2 * a);
-        rootsText = `x₁ = x₂ = ${x1.toFixed(2)}`;
-        rootsPoints = [{ x: x1, y: 0 }];
-      } else {
-        rootsText = 'No tiene soluciones reales (el discriminante es negativo).';
+  function checkOrder() {
+    let correct = true;
+    for (let i = 0; i < events.length - 1; i++) {
+      const currentYear = parseInt(events[i].year.split('-')[0].replace(' a.C.', '')) * (events[i].year.includes('a.C.') ? -1 : 1);
+      const nextYear = parseInt(events[i + 1].year.split('-')[0].replace(' a.C.', '')) * (events[i + 1].year.includes('a.C.') ? -1 : 1);
+      if (currentYear > nextYear) {
+        correct = false;
+        break;
       }
-
-      explanation = (
-        <div className="space-y-4">
-          <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-            <h4 className="font-bold text-blue-900 text-sm mb-2">1. Identificamos los coeficientes</h4>
-            <p className="text-sm text-blue-800 mb-2">Tu ecuación es de la forma <strong>ax² + bx + c = 0</strong>. En tu caso:</p>
-            <div className="grid grid-cols-3 gap-2 text-center font-mono text-sm">
-              <div className="bg-white p-2 rounded border border-blue-200">a = {a}</div>
-              <div className="bg-white p-2 rounded border border-blue-200">b = {b}</div>
-              <div className="bg-white p-2 rounded border border-blue-200">c = {c}</div>
-            </div>
-          </div>
-
-          <div className="bg-purple-50 p-4 rounded-xl border border-purple-100">
-            <h4 className="font-bold text-purple-900 text-sm mb-2">2. Calculamos el discriminante (Δ)</h4>
-            <p className="text-sm text-purple-800 mb-2">La fórmula es <strong>Δ = b² - 4ac</strong>.</p>
-            <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-purple-200">
-              <p>Δ = ({b})² - 4({a})({c})</p>
-              <p>Δ = {b*b} - {4*a*c}</p>
-              <p className="font-bold mt-1 text-purple-900">Δ = {delta}</p>
-            </div>
-          </div>
-
-          <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
-            <h4 className="font-bold text-emerald-900 text-sm mb-2">3. Encontramos las raíces (x₁ y x₂)</h4>
-            <p className="text-sm text-emerald-800 mb-2">Usamos la fórmula general: <strong>x = (-b ± √Δ) / 2a</strong>.</p>
-            <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-emerald-200">
-              <p className="font-bold text-emerald-900">{rootsText}</p>
-            </div>
-            <p className="text-sm text-emerald-800 mt-2">
-              {delta > 0 ? 'Como Δ > 0, hay dos soluciones y la parábola corta el eje X en dos puntos.' : delta === 0 ? 'Como Δ = 0, hay una sola solución (la parábola toca el eje X).' : 'Como Δ < 0, no hay soluciones reales (la parábola no toca el eje X).'}
-            </p>
-          </div>
-        </div>
-      );
     }
-  } else if (func.match(/^(\-?\d*\.?\d*)x([+-]\d+\.?\d*)?$/)) {
-    // Analyse linéaire (inchangée)
-    const matchLine = func.replace(/\s/g, '').match(/^(\-?\d*\.?\d*)x([+-]\d+\.?\d*)?$/)!;
-    const aStr = matchLine[1];
-    const bStr = matchLine[2] || '0';
-    const a = aStr === '' || aStr === '+' ? 1 : aStr === '-' ? -1 : parseFloat(aStr);
-    const b = parseFloat(bStr);
-    const y0 = evaluate(0, func);
-    const y1 = evaluate(1, func);
+    setIsChecked(true);
+    setFeedback(correct ? '🎉 ¡Excelente! Has ordenado los eventos correctamente.' : '❌ Casi... Revisa el orden cronológico y vuelve a intentarlo.');
+  }
 
-    explanation = (
-      <div className="space-y-4">
-        <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-          <h4 className="font-bold text-blue-900 text-sm mb-2">1. Es una línea recta</h4>
-          <p className="text-sm text-blue-800">
-            Tu función es de primer grado (la x no está elevada al cuadrado). Su gráfica es una línea recta.
-          </p>
-        </div>
-        <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
-          <h4 className="font-bold text-emerald-900 text-sm mb-2">2. Punto de corte (x = 0)</h4>
-          <div className="font-mono text-sm bg-white/50 p-3 rounded-lg border border-emerald-200">
-            <p>y = {a}(0) {b >= 0 ? '+' : '-'} {Math.abs(b)}</p>
-            <p className="font-bold mt-1">y = {y0?.toFixed(1)}</p>
-          </div>
-        </div>
-      </div>
-    );
+  function reset() {
+    setEvents(initialEvents);
+    setFeedback('');
+    setIsChecked(false);
   }
 
   return (
     <div className="p-4 space-y-6 pb-24">
       <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
+      
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-ink-900">📐 El Plano Cartesiano</h1>
-        <p className="text-sm text-ink-500 mt-1">Escribe una función para ver su gráfica.</p>
+        <h1 className="text-2xl font-bold text-ink-900">📜 Línea del Tiempo</h1>
+        <p className="text-sm text-ink-500 mt-1">Ordena los eventos históricos del más antiguo al más reciente.</p>
       </div>
 
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-        <div>
-          <label className="text-xs font-bold text-ink-700 mb-1 block">
-            Función (ej: 2x + 1, x^2 - 5x + 6)
-          </label>
-          <input 
-            type="text" 
-            value={func} 
-            onChange={(e) => setFunc(e.target.value)}
-            className="w-full p-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 bg-slate-50 font-mono"
-            placeholder="x^2 - 5x + 6"
-          />
+      <div className="bg-blue-50 p-3 rounded-xl border border-blue-100 text-center">
+        <p className="text-xs text-blue-900 mb-1">💡 ¿Necesitas repasar?</p>
+        <Link to="/leccion/hist-l1" className="text-xs font-bold text-blue-700 underline">
+          Ver lección de Historia →
+        </Link>
+      </div>
+
+      <div className="space-y-2">
+        {events.map((event, index) => (
+          <div key={event.id} className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <div className="flex flex-col gap-1">
+              <button 
+                onClick={() => moveEvent(index, 'up')} 
+                disabled={index === 0 || isChecked}
+                className="text-xs bg-slate-100 px-2 py-1 rounded active:bg-slate-200 disabled:opacity-30"
+              >
+                ▲
+              </button>
+              <button 
+                onClick={() => moveEvent(index, 'down')} 
+                disabled={index === events.length - 1 || isChecked}
+                className="text-xs bg-slate-100 px-2 py-1 rounded active:bg-slate-200 disabled:opacity-30"
+              >
+                ▼
+              </button>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-bold text-ink-900">{event.name}</p>
+              <p className="text-xs text-ink-500">{event.year} · {event.period}</p>
+            </div>
+            <div className="text-lg font-black text-slate-200">{index + 1}</div>
+          </div>
+        ))}
+      </div>
+
+      {!isChecked ? (
+        <button onClick={checkOrder} className="w-full py-3 bg-emerald-500 text-white font-bold rounded-xl active:bg-emerald-600 transition">
+          ✓ Verificar orden
+        </button>
+      ) : (
+        <button onClick={reset} className="w-full py-3 bg-slate-500 text-white font-bold rounded-xl active:bg-slate-600 transition">
+          🔄 Intentar de nuevo
+        </button>
+      )}
+
+      {feedback && (
+        <div className={`p-4 rounded-xl text-center font-bold ${feedback.includes('🎉') ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+          {feedback}
         </div>
-
-        <div className="flex justify-center bg-slate-50 rounded-xl p-2 border border-slate-200">
-          <svg width="300" height="300" className="bg-white rounded-lg shadow-inner">
-            <line x1="0" y1="150" x2="300" y2="150" stroke="#94a3b8" strokeWidth="1.5" />
-            <line x1="150" y1="0" x2="150" y2="300" stroke="#94a3b8" strokeWidth="1.5" />
-            {[...Array(21)].map((_, i) => {
-              const pos = i * 15;
-              return (
-                <g key={i}>
-                  <line x1={pos} y1="0" x2={pos} y2="300" stroke="#f1f5f9" strokeWidth="1" />
-                  <line x1="0" y1={pos} x2="300" y2={pos} stroke="#f1f5f9" strokeWidth="1" />
-                </g>
-              );
-            })}
-            {pathData && (
-              <path d={pathData} fill="none" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            )}
-          </svg>
-        </div>
-      </div>
-
-      <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-        <h3 className="text-sm font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-2">
-          📓 Carnet de cálculo
-        </h3>
-        {explanation}
-      </div>
+      )}
     </div>
   );
 }
