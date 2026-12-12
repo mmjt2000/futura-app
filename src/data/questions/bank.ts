@@ -1444,6 +1444,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['refraccion', 'arcoiris'],
   },
 
+    // --- FÍSICA L11 ---
+  {
+    id: 'fis-l11-q1', subjectId: 'fisica', lessonId: 'fis-l11', difficulty: 'intermedio',
+    prompt: 'Se aplica una fuerza de 50 N para empujar una caja a lo largo de 4 metros en la misma dirección de la fuerza. ¿Cuánto trabajo se realiza?',
+    options: [{ id: 'a', text: '12.5 J' }, { id: 'b', text: '54 J' }, { id: 'c', text: '200 J' }, { id: 'd', text: '46 J' }],
+    correctOptionId: 'c', explanation: 'Trabajo (W) = Fuerza × distancia = 50 N × 4 m = 200 Joules.',
+    tags: ['trabajo', 'energia'],
+  },
+  {
+    id: 'fis-l11-q2', subjectId: 'fisica', lessonId: 'fis-l11', difficulty: 'intermedio',
+    prompt: 'Un objeto de 2 kg se mueve a 3 m/s. ¿Cuál es su energía cinética?',
+    options: [{ id: 'a', text: '3 J' }, { id: 'b', text: '6 J' }, { id: 'c', text: '9 J' }, { id: 'd', text: '18 J' }],
+    correctOptionId: 'c', explanation: 'Ec = ½ · m · v² = ½ × 2 × (3)² = 1 × 9 = 9 J.',
+    tags: ['energia', 'cinetica'],
+  },
+  {
+    id: 'fis-l11-q3', subjectId: 'fisica', lessonId: 'fis-l11', difficulty: 'basico',
+    prompt: '¿Cuál es la fórmula de la potencia?',
+    options: [{ id: 'a', text: 'P = W · t' }, { id: 'b', text: 'P = W / t' }, { id: 'c', text: 'P = t / W' }, { id: 'd', text: 'P = W + t' }],
+    correctOptionId: 'b', explanation: 'La potencia es el trabajo realizado por unidad de tiempo: P = W / t.',
+    tags: ['potencia'],
+  },
+  {
+    id: 'fis-l11-q4', subjectId: 'fisica', lessonId: 'fis-l11', difficulty: 'avanzado',
+    prompt: 'Se realiza un trabajo de 300 J en 5 segundos. ¿Cuál es la potencia?',
+    options: [{ id: 'a', text: '60 W' }, { id: 'b', text: '1500 W' }, { id: 'c', text: '5 W' }, { id: 'd', text: '300 W' }],
+    correctOptionId: 'a', explanation: 'P = W / t = 300 J / 5 s = 60 W.',
+    tags: ['potencia', 'calculo'],
+  },
+  {
+    id: 'fis-l11-q5', subjectId: 'fisica', lessonId: 'fis-l11', difficulty: 'avanzado',
+    prompt: 'Un objeto de 5 kg se encuentra a 10 metros de altura. ¿Cuál es su energía potencial gravitatoria? (Usa g = 9.8 m/s²)',
+    options: [{ id: 'a', text: '50 J' }, { id: 'b', text: '490 J' }, { id: 'c', text: '98 J' }, { id: 'd', text: '5 J' }],
+    correctOptionId: 'b', explanation: 'Ep = m · g · h = 5 × 9.8 × 10 = 490 J.',
+    tags: ['energia', 'potencial'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },
