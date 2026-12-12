@@ -12,6 +12,7 @@ export function LabsPage() {
     { id: 'dna', title: 'Transcripción ADN', desc: 'Empareja las bases nitrogenadas.', icon: '🧬', color: 'bg-pink-100 text-pink-600' },
     { id: 'spatial', title: 'Series Espaciales', desc: 'Desarrolla tu imaginación 3D.', icon: '🧠', color: 'bg-indigo-100 text-indigo-600' },
     { id: 'reading', title: 'Comprensión Lectora', desc: 'Lee textos y responde preguntas.', icon: '📖', color: 'bg-cyan-100 text-cyan-600' },
+    { id: 'mixture', title: 'Separación de Mezclas', desc: 'Elige el método correcto.', icon: '🧪', color: 'bg-teal-100 text-teal-600' },
   ];
 
   return (
