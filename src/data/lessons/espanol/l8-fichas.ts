@@ -1,0 +1,57 @@
+import type { Lesson } from '../../types';
+
+export const espL8: Lesson = {
+  id: 'esp-l8',
+  subjectId: 'espanol',
+  order: 8,
+  title: 'Fichas bibliográficas y componentes gráficos del texto',
+  objective: 'Aprender a elaborar fichas bibliográficas y a identificar los componentes gráficos de un texto (títulos, subtítulos, índices, tablas, gráficas).',
+  explanation: [
+    'Una ficha bibliográfica es un registro que contiene los datos de un libro o artículo para poder identificarlo y localizarlo. Sus elementos son: autor, título, editorial, año de publicación y lugar.',
+    'Ejemplo de ficha bibliográfica:',
+    '• Autor: Gabriel García Márquez',
+    '• Título: Cien años de soledad',
+    '• Editorial: Sudamericana',
+    '• Año: 1967',
+    '• Lugar: Buenos Aires',
+    'Las fichas bibliográficas se usan para citar fuentes en trabajos académicos y para organizar la información.',
+    'Componentes gráficos de un texto:',
+    '• Título: Indica el tema principal del texto.',
+    '• Subtítulos: Dividen el texto en secciones y anticipan el contenido.',
+    '• Índice: Lista ordenada de los capítulos o secciones con sus páginas.',
+    '• Ilustraciones: Imágenes que complementan la información.',
+    '• Tablas: Organizan datos en filas y columnas.',
+    '• Gráficas: Representan visualmente datos numéricos (barras, circulares, líneas).',
+    'Estos componentes ayudan al lector a comprender mejor la información y a localizar rápidamente lo que busca.',
+  ],
+  keyConcepts: [
+    { term: 'Ficha bibliográfica', definition: 'Registro con datos de un libro o artículo (autor, título, editorial, año).' },
+    { term: 'Título', definition: 'Indica el tema principal del texto.' },
+    { term: 'Subtítulo', definition: 'Divide el texto y anticipa el contenido de una sección.' },
+    { term: 'Índice', definition: 'Lista de capítulos o secciones con sus páginas.' },
+    { term: 'Gráfica', definition: 'Representación visual de datos numéricos.' },
+  ],
+  workedExample: {
+    statement: '¿Cuáles son los elementos de una ficha bibliográfica?',
+    steps: [
+      'Autor: persona o institución que escribió el libro.',
+      'Título: nombre de la obra.',
+      'Editorial: empresa que publicó el libro.',
+      'Año de publicación.',
+      'Lugar de publicación.',
+    ],
+    result: 'Autor, título, editorial, año y lugar de publicación.',
+  },
+  summary: [
+    'Ficha bibliográfica: autor, título, editorial, año, lugar.',
+    'Título: tema principal.',
+    'Subtítulo: divide el texto.',
+    'Índice: lista de secciones.',
+    'Tablas y gráficas: organizan datos.',
+  ],
+  questionIds: ['esp-l8-q1', 'esp-l8-q2', 'esp-l8-q3', 'esp-l8-q4', 'esp-l8-q5'],
+  reviewTips: [
+    'Practica elaborando fichas bibliográficas de libros que conozcas.',
+    'Identifica los componentes gráficos en un artículo de revista.',
+  ],
+};

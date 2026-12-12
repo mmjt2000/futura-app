@@ -16,6 +16,7 @@ import { espL4 } from './espanol/l4-argumentacion';
 import { espL5 } from './espanol/l5-funciones';
 import { espL6 } from './espanol/l6-redaccion';
 import { espL7 } from './espanol/l7-periodisticos';
+import { espL8 } from './espanol/l8-fichas';
 import { bioL1 } from './biologia/l1-celula';
 import { bioL2 } from './biologia/l2-genetica';
 import { bioL3 } from './biologia/l3-ecologia';
@@ -34,6 +35,7 @@ import { fisL6 } from './fisica/l6-plano-inclinado';
 import { fisL7 } from './fisica/l7-ley-ohm';
 import { fisL8 } from './fisica/l8-ondas';
 import { fisL9 } from './fisica/l9-calor';
+import { fisL10 } from './fisica/l10-pascal-optica';
 import { habMatL1 } from './habilidad-matematica/l1-sucesiones';
 import { habMatL2 } from './habilidad-matematica/l2-logica';
 import { habMatL3 } from './habilidad-matematica/l3-proporciones';
@@ -52,6 +54,7 @@ import { quiL3 } from './quimica/l3-enlaces';
 import { quiL4 } from './quimica/l4-acidos';
 import { quiL5 } from './quimica/l5-moles';
 import { quiL6 } from './quimica/l6-redox';
+import { quiL7 } from './quimica/l7-conservacion-masa';
 import { histL1 } from './historia/l1-prehispanico';
 import { histL2 } from './historia/l2-colonia';
 import { histL3 } from './historia/l3-independencia';
@@ -71,12 +74,12 @@ import { civL4 } from './formacion-civica/l4-paz';
 
 export const ALL_LESSONS: Lesson[] = [
   mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10,
-  espL1, espL2, espL3, espL4, espL5, espL6, espL7,
+  espL1, espL2, espL3, espL4, espL5, espL6, espL7, espL8,
   habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6,
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9,
-  fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9,
-  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6,
+  fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9, fisL10,
+  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7,
   histL1, histL2, histL3, histL4, histL5, histL6, histL7,
   geoL1, geoL2, geoL3, geoL4, geoL5,
   civL1, civL2, civL3, civL4

@@ -654,6 +654,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['periodismo', 'hechos vs opiniones'],
   },
 
+    // --- ESPAÑOL L8 ---
+  {
+    id: 'esp-l8-q1', subjectId: 'espanol', lessonId: 'esp-l8', difficulty: 'basico',
+    prompt: '¿Qué es una ficha bibliográfica?',
+    options: [{ id: 'a', text: 'Un resumen de un libro.' }, { id: 'b', text: 'Un registro con los datos de un libro o artículo.' }, { id: 'c', text: 'Una imagen de un libro.' }, { id: 'd', text: 'Un tipo de novela.' }],
+    correctOptionId: 'b', explanation: 'La ficha bibliográfica contiene los datos de un libro (autor, título, editorial, año) para identificarlo.',
+    tags: ['fichas bibliograficas'],
+  },
+  {
+    id: 'esp-l8-q2', subjectId: 'espanol', lessonId: 'esp-l8', difficulty: 'basico',
+    prompt: '¿Cuál de los siguientes NO es un elemento de una ficha bibliográfica?',
+    options: [{ id: 'a', text: 'Autor' }, { id: 'b', text: 'Título' }, { id: 'c', text: 'Número de páginas del libro' }, { id: 'd', text: 'Editorial' }],
+    correctOptionId: 'c', explanation: 'El número de páginas no es un elemento esencial de una ficha bibliográfica. Los elementos son: autor, título, editorial, año y lugar.',
+    tags: ['fichas bibliograficas'],
+  },
+  {
+    id: 'esp-l8-q3', subjectId: 'espanol', lessonId: 'esp-l8', difficulty: 'intermedio',
+    prompt: '¿Qué función tiene el índice de un libro?',
+    options: [{ id: 'a', text: 'Decorar la portada.' }, { id: 'b', text: 'Listar los capítulos o secciones con sus páginas.' }, { id: 'c', text: 'Contar la historia.' }, { id: 'd', text: 'Mostrar imágenes.' }],
+    correctOptionId: 'b', explanation: 'El índice es una lista ordenada de los capítulos o secciones de un libro, con el número de página donde se encuentran.',
+    tags: ['componentes graficos', 'indice'],
+  },
+  {
+    id: 'esp-l8-q4', subjectId: 'espanol', lessonId: 'esp-l8', difficulty: 'intermedio',
+    prompt: '¿Cuál es la función de un subtítulo en un texto?',
+    options: [{ id: 'a', text: 'Indicar el tema principal.' }, { id: 'b', text: 'Dividir el texto y anticipar el contenido de una sección.' }, { id: 'c', text: 'Reemplazar al autor.' }, { id: 'd', text: 'Decorar la página.' }],
+    correctOptionId: 'b', explanation: 'Los subtítulos dividen el texto en secciones y anticipan el contenido de cada una.',
+    tags: ['componentes graficos', 'subtitulo'],
+  },
+  {
+    id: 'esp-l8-q5', subjectId: 'espanol', lessonId: 'esp-l8', difficulty: 'avanzado',
+    prompt: '¿Para qué sirve una gráfica de barras en un texto?',
+    options: [{ id: 'a', text: 'Para decorar el texto.' }, { id: 'b', text: 'Para representar visualmente datos numéricos y compararlos.' }, { id: 'c', text: 'Para narrar una historia.' }, { id: 'd', text: 'Para citar fuentes.' }],
+    correctOptionId: 'b', explanation: 'Las gráficas de barras representan visualmente datos numéricos, facilitando la comparación entre categorías.',
+    tags: ['componentes graficos', 'graficas'],
+  },
+
   // --- BIOLOGÍA L1 ---
   {
     id: 'bio-l1-q1', subjectId: 'biologia', lessonId: 'bio-l1', difficulty: 'basico',
@@ -1333,6 +1370,43 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['calor', 'modelo cinetico'],
   },
 
+    // --- FÍSICA L10 ---
+  {
+    id: 'fis-l10-q1', subjectId: 'fisica', lessonId: 'fis-l10', difficulty: 'basico',
+    prompt: '¿Qué establece el principio de Pascal?',
+    options: [{ id: 'a', text: 'La presión en un fluido se transmite en todas las direcciones.' }, { id: 'b', text: 'La energía no se crea ni se destruye.' }, { id: 'c', text: 'La luz se propaga en línea recta.' }, { id: 'd', text: 'Los cuerpos caen con la misma aceleración.' }],
+    correctOptionId: 'a', explanation: 'El principio de Pascal establece que la presión aplicada a un fluido encerrado se transmite con la misma intensidad en todas las direcciones.',
+    tags: ['pascal', 'fluidos'],
+  },
+  {
+    id: 'fis-l10-q2', subjectId: 'fisica', lessonId: 'fis-l10', difficulty: 'basico',
+    prompt: '¿Qué es la inducción electromagnética?',
+    options: [{ id: 'a', text: 'La generación de una corriente eléctrica por un campo magnético variable.' }, { id: 'b', text: 'La descomposición de la luz en colores.' }, { id: 'c', text: 'La caída de un objeto.' }, { id: 'd', text: 'El calentamiento de un material.' }],
+    correctOptionId: 'a', explanation: 'La inducción electromagnética es el fenómeno por el cual un campo magnético variable genera una corriente eléctrica en un conductor.',
+    tags: ['induccion', 'electromagnetismo'],
+  },
+  {
+    id: 'fis-l10-q3', subjectId: 'fisica', lessonId: 'fis-l10', difficulty: 'intermedio',
+    prompt: '¿Qué es la refracción de la luz?',
+    options: [{ id: 'a', text: 'La reflexión de la luz en un espejo.' }, { id: 'b', text: 'El cambio de dirección de la luz al pasar de un medio a otro.' }, { id: 'c', text: 'La descomposición de la luz en colores.' }, { id: 'd', text: 'La absorción de la luz por un objeto.' }],
+    correctOptionId: 'b', explanation: 'La refracción es el cambio de dirección que experimenta la luz al pasar de un medio a otro con diferente índice de refracción.',
+    tags: ['refraccion', 'luz'],
+  },
+  {
+    id: 'fis-l10-q4', subjectId: 'fisica', lessonId: 'fis-l10', difficulty: 'intermedio',
+    prompt: 'En una prensa hidráulica, se aplica una fuerza de 50 N sobre un émbolo de 0.05 m². ¿Qué fuerza se genera en un émbolo de 0.5 m²?',
+    options: [{ id: 'a', text: '500 N' }, { id: 'b', text: '5 N' }, { id: 'c', text: '50 N' }, { id: 'd', text: '0.5 N' }],
+    correctOptionId: 'a', explanation: 'F₁/A₁ = F₂/A₂ → 50/0.05 = F₂/0.5 → F₂ = (50 × 0.5) / 0.05 = 500 N.',
+    tags: ['pascal', 'calculo'],
+  },
+  {
+    id: 'fis-l10-q5', subjectId: 'fisica', lessonId: 'fis-l10', difficulty: 'avanzado',
+    prompt: '¿Qué fenómeno explica la formación de un arcoíris?',
+    options: [{ id: 'a', text: 'La reflexión de la luz.' }, { id: 'b', text: 'La refracción y descomposición de la luz en gotas de agua.' }, { id: 'c', text: 'La inducción electromagnética.' }, { id: 'd', text: 'El principio de Pascal.' }],
+    correctOptionId: 'b', explanation: 'El arcoíris se forma cuando la luz blanca del sol se refracta y descompone en colores al pasar por las gotas de agua.',
+    tags: ['refraccion', 'arcoiris'],
+  },
+
   // --- HABILIDAD MATEMÁTICA L1 ---
   { id: 'habmat-l1-q1', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en la sucesión: 3, 6, 9, 12...', options: [{ id: 'a', text: '13' }, { id: 'b', text: '15' }, { id: 'c', text: '18' }, { id: 'd', text: '14' }], correctOptionId: 'b', explanation: 'Patrón: +3. 12+3=15.', tags: ['sucesiones'] },
   { id: 'habmat-l1-q2', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'basico', prompt: 'Siguiente en: 1, 2, 4, 8...', options: [{ id: 'a', text: '10' }, { id: 'b', text: '12' }, { id: 'c', text: '16' }, { id: 'd', text: '9' }], correctOptionId: 'c', explanation: 'Patrón: ×2. 8×2=16.', tags: ['sucesiones'] },
@@ -1920,6 +1994,43 @@ export const ALL_QUESTIONS: Question[] = [
     options: [{ id: 'a', text: 'El Na' }, { id: 'b', text: 'El Cl₂' }, { id: 'c', text: 'El NaCl' }, { id: 'd', text: 'Ninguno' }],
     correctOptionId: 'a', explanation: 'El Na pierde electrones (se oxida), por lo que es el agente reductor. El Cl₂ gana electrones (se reduce) y es el agente oxidante.',
     tags: ['redox', 'agente reductor'],
+  },
+
+    // --- QUÍMICA L7 ---
+  {
+    id: 'qui-l7-q1', subjectId: 'quimica', lessonId: 'qui-l7', difficulty: 'basico',
+    prompt: '¿Qué establece la ley de conservación de la masa?',
+    options: [{ id: 'a', text: 'La masa de los reactivos es igual a la masa de los productos.' }, { id: 'b', text: 'La masa se destruye en una reacción.' }, { id: 'c', text: 'La masa se crea en una reacción.' }, { id: 'd', text: 'La masa cambia según la temperatura.' }],
+    correctOptionId: 'a', explanation: 'La ley de Lavoisier establece que en una reacción química la masa de los reactivos es igual a la masa de los productos.',
+    tags: ['conservacion de la masa'],
+  },
+  {
+    id: 'qui-l7-q2', subjectId: 'quimica', lessonId: 'qui-l7', difficulty: 'basico',
+    prompt: '¿Qué método se usa para separar arena y agua?',
+    options: [{ id: 'a', text: 'Destilación' }, { id: 'b', text: 'Filtración' }, { id: 'c', text: 'Imantación' }, { id: 'd', text: 'Evaporación' }],
+    correctOptionId: 'b', explanation: 'La filtración separa un sólido insoluble (arena) de un líquido (agua) usando un filtro.',
+    tags: ['separacion de mezclas', 'filtracion'],
+  },
+  {
+    id: 'qui-l7-q3', subjectId: 'quimica', lessonId: 'qui-l7', difficulty: 'intermedio',
+    prompt: '¿Qué método se usa para separar agua y alcohol?',
+    options: [{ id: 'a', text: 'Filtración' }, { id: 'b', text: 'Destilación' }, { id: 'c', text: 'Decantación' }, { id: 'd', text: 'Imantación' }],
+    correctOptionId: 'b', explanation: 'La destilación separa líquidos con diferentes puntos de ebullición, como el agua y el alcohol.',
+    tags: ['separacion de mezclas', 'destilacion'],
+  },
+  {
+    id: 'qui-l7-q4', subjectId: 'quimica', lessonId: 'qui-l7', difficulty: 'intermedio',
+    prompt: 'Si 20 g de reactivo A reaccionan con 10 g de reactivo B, ¿cuánta masa de producto se forma?',
+    options: [{ id: 'a', text: '10 g' }, { id: 'b', text: '20 g' }, { id: 'c', text: '30 g' }, { id: 'd', text: '200 g' }],
+    correctOptionId: 'c', explanation: 'Por la ley de conservación de la masa: 20 g + 10 g = 30 g de producto.',
+    tags: ['conservacion de la masa', 'calculo'],
+  },
+  {
+    id: 'qui-l7-q5', subjectId: 'quimica', lessonId: 'qui-l7', difficulty: 'avanzado',
+    prompt: '¿Qué método usarías para separar limaduras de hierro de arena?',
+    options: [{ id: 'a', text: 'Filtración' }, { id: 'b', text: 'Destilación' }, { id: 'c', text: 'Imantación' }, { id: 'd', text: 'Evaporación' }],
+    correctOptionId: 'c', explanation: 'La imantación usa un imán para separar materiales magnéticos (hierro) de no magnéticos (arena).',
+    tags: ['separacion de mezclas', 'imantacion'],
   },
 
   // --- HISTORIA L1 ---
