@@ -14,6 +14,7 @@ export function PunnettLab() {
   ];
 
   const counts = grid.flat().reduce((acc, val) => {
+    // Normaliza el orden para que "aA" cuente como "Aa"
     const normalized = val.split('').sort().join('');
     acc[normalized] = (acc[normalized] || 0) + 1;
     return acc;
@@ -22,6 +23,7 @@ export function PunnettLab() {
   return (
     <div className="p-4 space-y-6 pb-24">
       <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
+      
       <div className="text-center">
         <h1 className="text-2xl font-bold text-ink-900">🧬 Genética y Punnett</h1>
         <p className="text-sm text-ink-500 mt-1">Cruza dos individuos y observa las proporciones.</p>
@@ -35,6 +37,8 @@ export function PunnettLab() {
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+        
+        {/* Contrôles */}
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="text-xs font-bold text-ink-500 block mb-1">Padre 1</label>
@@ -54,6 +58,7 @@ export function PunnettLab() {
           </div>
         </div>
 
+        {/* Tableau de Punnett */}
         <div className="flex justify-center pt-2">
           <div className="grid grid-cols-3 gap-1 w-full max-w-[280px]">
             <div className="aspect-square flex items-center justify-center bg-slate-100 rounded-lg font-bold text-ink-500 text-sm">P1 \ P2</div>
@@ -70,6 +75,7 @@ export function PunnettLab() {
           </div>
         </div>
 
+        {/* Résultats */}
         <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
           <h3 className="text-xs font-bold text-ink-500 uppercase tracking-wider mb-2">Proporciones Genotípicas</h3>
           {Object.entries(counts).map(([genotipo, count]) => (
@@ -82,6 +88,7 @@ export function PunnettLab() {
             </div>
           ))}
         </div>
+
       </div>
     </div>
   );
