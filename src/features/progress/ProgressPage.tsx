@@ -1,11 +1,13 @@
 import { useProgress } from '../../store/progressStore';
 import { SUBJECTS } from '../../data/subjects';
 import { ALL_LESSONS } from '../../data/lessons';
+import { ALL_QUESTIONS } from '../../data/questions/bank';
+import { Link } from 'react-router-dom';
 
 export function ProgressPage() {
   const { lessons, errors, reset } = useProgress();
   const completed = Object.values(lessons).filter((l) => l.completed);
-  const totalLessons = ALL_LESSONS.length; // Calcul dynamique (90)
+  const totalLessons = ALL_LESSONS.length;
   
   // Trouver les concepts avec le plus d'erreurs
   const errorList = Object.values(errors);
@@ -15,7 +17,14 @@ export function ProgressPage() {
       weakTags.set(t, (weakTags.get(t) ?? 0) + e.count);
     }
   }
-  const topWeak = [...weakTags.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topWeak = [...weakTags.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+  // Pour chaque tag, trouver la leçon associée (via les questions)
+  function findLessonForTag(tag: string) {
+    const question = ALL_QUESTIONS.find((q) => q.tags.includes(tag));
+    if (!question) return null;
+    return ALL_LESSONS.find((l) => l.id === question.lessonId) || null;
+  }
 
   function handleReset() {
     if (confirm('¿Seguro que quieres borrar todo tu progreso? Esta acción no se puede deshacer.')) {
@@ -44,14 +53,32 @@ export function ProgressPage() {
             <p className="text-sm text-ink-500">¡Excelente! No tienes errores registrados todavía.</p>
           </div>
         ) : (
-          <ul className="space-y-3">
-            {topWeak.map(([tag, count]) => (
-              <li key={tag} className="flex justify-between items-center text-sm bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <span className="text-ink-700 capitalize font-medium">{tag.replace('-', ' ')}</span>
-                <span className="bg-red-100 text-red-700 px-3 py-1 rounded-lg text-xs font-bold">{count} error(es)</span>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-3">
+            {topWeak.map(([tag, count]) => {
+              const lesson = findLessonForTag(tag);
+              return (
+                <div key={tag} className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-ink-700 capitalize font-medium text-sm">{tag.replace(/-/g, ' ')}</span>
+                    <span className="bg-red-100 text-red-700 px-2 py-0.5 rounded-md text-xs font-bold">{count} error(es)</span>
+                  </div>
+                  {lesson ? (
+                    <Link 
+                      to={`/leccion/${lesson.id}`}
+                      className="flex items-center justify-between w-full bg-white p-2 rounded-lg border border-emerald-200 active:bg-emerald-50 transition"
+                    >
+                      <span className="text-xs text-ink-600 text-left pr-2">
+                        <strong>Repasar:</strong> {lesson.title}
+                      </span>
+                      <span className="text-emerald-600 font-bold text-xs whitespace-nowrap">Ir →</span>
+                    </Link>
+                  ) : (
+                    <p className="text-xs text-ink-400 italic">No se encontró una lección específica para este concepto.</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         )}
       </section>
 
@@ -62,7 +89,6 @@ export function ProgressPage() {
         <div className="space-y-3">
           {SUBJECTS.map((s) => {
             const count = completed.filter((l) => l.subjectId === s.id).length;
-            // Calcule le nombre total de leçons pour cette matière dynamiquement
             const total = ALL_LESSONS.filter((l) => l.subjectId === s.id).length;
             const pct = total > 0 ? Math.round((count / total) * 100) : 0;
             
