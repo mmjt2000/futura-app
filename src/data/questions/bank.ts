@@ -389,6 +389,43 @@ export const ALL_QUESTIONS: Question[] = [
     distractorsExplanation: { b: '7.5 es un error de cálculo.', c: '30 es 2 × 15.', d: '22.5 es un error.' },
     tags: ['semejanza', 'problema'],
   },
+
+    // --- MATEMÁTICAS L11 ---
+  {
+    id: 'mate-l11-q1', subjectId: 'matematicas', lessonId: 'mate-l11', difficulty: 'basico',
+    prompt: 'En la función lineal y = 2x + 3, ¿cuál es el valor de la pendiente?',
+    options: [{ id: 'a', text: '3' }, { id: 'b', text: '2' }, { id: 'c', text: '-2' }, { id: 'd', text: '5' }],
+    correctOptionId: 'b', explanation: 'En la forma y = mx + b, "m" representa la pendiente. Aquí, m = 2.',
+    tags: ['funciones', 'pendiente'],
+  },
+  {
+    id: 'mate-l11-q2', subjectId: 'matematicas', lessonId: 'mate-l11', difficulty: 'intermedio',
+    prompt: '¿Cuál es la intersección con el eje Y de la recta y = -4x + 7?',
+    options: [{ id: 'a', text: '-4' }, { id: 'b', text: '0' }, { id: 'c', text: '7' }, { id: 'd', text: '4' }],
+    correctOptionId: 'c', explanation: 'La intersección con el eje Y ocurre cuando x = 0. Sustituyendo: y = -4(0) + 7 = 7.',
+    tags: ['funciones', 'interseccion'],
+  },
+  {
+    id: 'mate-l11-q3', subjectId: 'matematicas', lessonId: 'mate-l11', difficulty: 'intermedio',
+    prompt: 'Si una recta pasa por los puntos (2, 5) y (4, 9), ¿cuál es su pendiente?',
+    options: [{ id: 'a', text: '2' }, { id: 'b', text: '4' }, { id: 'c', text: '1' }, { id: 'd', text: '0.5' }],
+    correctOptionId: 'a', explanation: 'm = (y₂ - y₁) / (x₂ - x₁) = (9 - 5) / (4 - 2) = 4 / 2 = 2.',
+    tags: ['funciones', 'pendiente'],
+  },
+  {
+    id: 'mate-l11-q4', subjectId: 'matematicas', lessonId: 'mate-l11', difficulty: 'avanzado',
+    prompt: '¿Cuál es la ecuación de la recta que tiene pendiente 3 y pasa por el punto (0, 2)?',
+    options: [{ id: 'a', text: 'y = 3x + 2' }, { id: 'b', text: 'y = 2x + 3' }, { id: 'c', text: 'y = 3x - 2' }, { id: 'd', text: 'y = -3x + 2' }],
+    correctOptionId: 'a', explanation: 'La forma es y = mx + b. La pendiente m = 3, y la ordenada al origen b = 2 (porque pasa por (0, 2)). Entonces: y = 3x + 2.',
+    tags: ['funciones', 'ecuacion'],
+  },
+  {
+    id: 'mate-l11-q5', subjectId: 'matematicas', lessonId: 'mate-l11', difficulty: 'avanzado',
+    prompt: 'Si la pendiente de una recta es negativa, ¿cómo es su gráfica?',
+    options: [{ id: 'a', text: 'Sube de izquierda a derecha.' }, { id: 'b', text: 'Baja de izquierda a derecha.' }, { id: 'c', text: 'Es horizontal.' }, { id: 'd', text: 'Es vertical.' }],
+    correctOptionId: 'b', explanation: 'Una pendiente negativa indica que la recta desciende de izquierda a derecha.',
+    tags: ['funciones', 'pendiente'],
+  },
   // --- ESPAÑOL L1 ---
   {
     id: 'esp-l1-q1', subjectId: 'espanol', lessonId: 'esp-l1', difficulty: 'basico',
