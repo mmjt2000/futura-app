@@ -2734,6 +2734,45 @@ export const ALL_QUESTIONS: Question[] = [
     tags: ['husos horarios', 'calculo'],
   },
 
+    // --- GEOGRAFÍA L6 ---
+  {
+    id: 'geo-l6-q1', subjectId: 'geografia', lessonId: 'geo-l6', difficulty: 'intermedio',
+    prompt: 'Si un mapa tiene una escala de 1:50,000, ¿cuántos kilómetros en la realidad representa 1 centímetro en el mapa?',
+    options: [{ id: 'a', text: '0.5 km' }, { id: 'b', text: '5 km' }, { id: 'c', text: '50 km' }, { id: 'd', text: '0.05 km' }],
+    correctOptionId: 'a', explanation: '1 cm en el mapa = 50,000 cm en la realidad. 50,000 cm = 500 metros = 0.5 kilómetros.',
+    distractorsExplanation: { b: 'Sería una escala 1:500,000.', c: 'Sería una escala 1:5,000,000.', d: 'Error de conversión de unidades.' },
+    tags: ['cartografia', 'escala'],
+  },
+  {
+    id: 'geo-l6-q2', subjectId: 'geografia', lessonId: 'geo-l6', difficulty: 'basico',
+    prompt: '¿Cuál de las siguientes es una característica principal de la región natural de la Selva Húmeda en México?',
+    options: [{ id: 'a', text: 'Clima seco y vegetación de cactus.' }, { id: 'b', text: 'Altas temperaturas, lluvias abundantes todo el año y gran biodiversidad.' }, { id: 'c', text: 'Clima frío y bosques de coníferas.' }, { id: 'd', text: 'Ausencia total de vegetación.' }],
+    correctOptionId: 'b', explanation: 'La selva húmeda (o selva alta perennifolia) se caracteriza por climas cálidos y húmedos con lluvias constantes, como en Chiapas o Tabasco.',
+    distractorsExplanation: { a: 'Describe el matorral o desierto.', c: 'Describe el bosque de coníferas.', d: 'Es incorrecto, la selva es la región con más vegetación.' },
+    tags: ['regiones naturales', 'mexico', 'selva'],
+  },
+  {
+    id: 'geo-l6-q3', subjectId: 'geografia', lessonId: 'geo-l6', difficulty: 'basico',
+    prompt: '¿Qué región natural se caracteriza por tener cactus y matorrales?',
+    options: [{ id: 'a', text: 'Selva húmeda' }, { id: 'b', text: 'Bosque' }, { id: 'c', text: 'Desierto' }, { id: 'd', text: 'Pastizal' }],
+    correctOptionId: 'c', explanation: 'El desierto se caracteriza por tener escasa vegetación, con cactus y matorrales adaptados a la sequía.',
+    tags: ['regiones naturales', 'desierto'],
+  },
+  {
+    id: 'geo-l6-q4', subjectId: 'geografia', lessonId: 'geo-l6', difficulty: 'intermedio',
+    prompt: '¿Cuál es una diferencia entre la selva húmeda y la selva seca?',
+    options: [{ id: 'a', text: 'La selva húmeda tiene lluvias todo el año; la seca tiene una estación seca.' }, { id: 'b', text: 'La selva seca es más fría.' }, { id: 'c', text: 'La selva húmeda no tiene vegetación.' }, { id: 'd', text: 'No hay diferencia.' }],
+    correctOptionId: 'a', explanation: 'La selva húmeda tiene lluvias abundantes todo el año, mientras que la selva seca tiene una estación seca marcada.',
+    tags: ['regiones naturales', 'selva'],
+  },
+  {
+    id: 'geo-l6-q5', subjectId: 'geografia', lessonId: 'geo-l6', difficulty: 'avanzado',
+    prompt: '¿Por qué México es considerado un país megadiverso?',
+    options: [{ id: 'a', text: 'Porque tiene una gran variedad de ecosistemas y especies.' }, { id: 'b', text: 'Porque tiene muchos volcanes.' }, { id: 'c', text: 'Porque es un país grande.' }, { id: 'd', text: 'Porque tiene muchos ríos.' }],
+    correctOptionId: 'a', explanation: 'México es megadiverso por su gran variedad de climas, ecosistemas y especies, lo que lo convierte en uno de los países con mayor biodiversidad del mundo.',
+    tags: ['biodiversidad', 'mexico'],
+  },
+
   // --- FORMACIÓN CÍVICA L1 ---
   { id: 'civ-l1-q1', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué es un derecho humano?', options: [{ id: 'a', text: 'Una regla de tránsito.' }, { id: 'b', text: 'Una garantía inherente a todas las personas.' }, { id: 'c', text: 'Un premio por buen comportamiento.' }, { id: 'd', text: 'Una ley que solo aplica a adultos.' }], correctOptionId: 'b', explanation: 'Los derechos humanos son universales e inalienables.', tags: ['derechos'] },
   { id: 'civ-l1-q2', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'basico', prompt: '¿Qué derecho se ejerce al asistir a la escuela?', options: [{ id: 'a', text: 'Derecho a la salud.' }, { id: 'b', text: 'Derecho a la educación.' }, { id: 'c', text: 'Derecho al trabajo.' }, { id: 'd', text: 'Derecho a la vivienda.' }], correctOptionId: 'b', explanation: 'La educación es un derecho fundamental.', tags: ['derechos'] },

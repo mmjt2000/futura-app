@@ -16,7 +16,7 @@ function ProgressBar({ value }: { value: number }) {
 export function Dashboard() {
   const { studentName, dailyGoalMinutes, lessons } = useProgress();
   const completed = Object.values(lessons).filter((l) => l.completed).length;
-  const totalLessons = 80;
+  const totalLessons = 81;
   const globalPct = Math.round((completed / totalLessons) * 100);
   const [showGuide, setShowGuide] = useState(false);
 
