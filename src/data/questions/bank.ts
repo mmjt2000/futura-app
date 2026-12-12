@@ -2997,6 +2997,85 @@ export const ALL_QUESTIONS: Question[] = [
     correctOptionId: 'b', explanation: 'La relación es objeto-función: el libro se lee, la cuchara se usa para comer.',
     tags: ['analogias', 'objeto-funcion'],
   },
+
+  // =====================================================================
+  // BANCO DE PREGUNTAS TIPO SIMULACRO (MEZCLADO)
+  // Diseñadas para emular el cambio de contexto del examen real ECOEMS
+  // =====================================================================
+  {
+    id: 'simulacro-q1', subjectId: 'matematicas', lessonId: 'mate-l4', difficulty: 'intermedio',
+    prompt: 'Se lanzan dos monedas al aire simultáneamente. ¿Cuál es la probabilidad de que ambas caigan en "águila"?',
+    options: [{ id: 'a', text: '1/2' }, { id: 'b', text: '1/4' }, { id: 'c', text: '1/3' }, { id: 'd', text: '3/4' }],
+    correctOptionId: 'b', explanation: 'El espacio muestral es {Águila-Águila, Águila-Sol, Sol-Águila, Sol-Sol}. Solo 1 de 4 casos favorables. Probabilidad = 1/4.',
+    distractorsExplanation: { a: '1/2 es la probabilidad de una sola moneda.', c: '1/3 ignora que hay 4 resultados posibles en el espacio muestral.', d: '3/4 es la probabilidad de que al menos una sea águila.' },
+    tags: ['probabilidad', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q2', subjectId: 'espanol', lessonId: 'esp-l5', difficulty: 'intermedio',
+    prompt: 'Identifica el vicio de dicción en la oración: "El médico le recetó un antibiótico para que se mejore de su gripa".',
+    options: [{ id: 'a', text: 'Queísmo' }, { id: 'b', text: 'Barbarismo' }, { id: 'c', text: 'Solecismo' }, { id: 'd', text: 'Anfibología' }],
+    correctOptionId: 'b', explanation: '"Gripa" es un barbarismo (deformación o extranjerismo). La forma correcta en español es "gripe".',
+    distractorsExplanation: { a: 'No hay uso incorrecto de "de que".', c: 'La estructura gramatical de la oración es correcta.', d: 'No hay doble sentido o ambigüedad en la frase.' },
+    tags: ['vicios de diccion', 'barbarismo', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q3', subjectId: 'biologia', lessonId: 'bio-l6', difficulty: 'basico',
+    prompt: 'Durante el proceso de fotosíntesis, las plantas absorben dióxido de carbono (CO₂) y liberan al ambiente:',
+    options: [{ id: 'a', text: 'Nitrógeno' }, { id: 'b', text: 'Oxígeno' }, { id: 'c', text: 'Metano' }, { id: 'd', text: 'Hidrógeno' }],
+    correctOptionId: 'b', explanation: 'La ecuación general de la fotosíntesis muestra que se produce glucosa y se libera oxígeno (O₂) como subproducto esencial.',
+    tags: ['fotosintesis', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q4', subjectId: 'fisica', lessonId: 'fis-l4', difficulty: 'intermedio',
+    prompt: 'Si la resistencia de un circuito eléctrico se duplica y el voltaje se mantiene constante, ¿qué le sucede a la corriente eléctrica?',
+    options: [{ id: 'a', text: 'Se duplica' }, { id: 'b', text: 'Se reduce a la mitad' }, { id: 'c', text: 'Se mantiene igual' }, { id: 'd', text: 'Se cuadruplica' }],
+    correctOptionId: 'b', explanation: 'Por la Ley de Ohm (I = V/R), si R se duplica (2R), la corriente I se convierte en V/(2R), es decir, se reduce a la mitad.',
+    distractorsExplanation: { a: 'Ocurriría si la resistencia se redujera a la mitad.', c: 'Solo si la resistencia no cambiara.', d: 'Error de relación cuadrática.' },
+    tags: ['ley de ohm', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q5', subjectId: 'quimica', lessonId: 'qui-l2', difficulty: 'basico',
+    prompt: '¿Cuál es el símbolo químico correcto del elemento Oro?',
+    options: [{ id: 'a', text: 'Or' }, { id: 'b', text: 'Ag' }, { id: 'c', text: 'Au' }, { id: 'd', text: 'Fe' }],
+    correctOptionId: 'c', explanation: 'El símbolo del Oro proviene del latín "Aurum", por lo que su símbolo es Au.',
+    distractorsExplanation: { a: 'No existe como símbolo químico oficial.', b: 'Ag es la Plata (del latín Argentum).', d: 'Fe es el Hierro (del latín Ferrum).' },
+    tags: ['tabla periodica', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q6', subjectId: 'historia', lessonId: 'hist-l3', difficulty: 'intermedio',
+    prompt: '¿Qué grupo armado consumó la Independencia de México al entrar triunfalmente a la Ciudad de México en septiembre de 1821?',
+    options: [{ id: 'a', text: 'El Ejército Insurgente' }, { id: 'b', text: 'El Ejército Trigarante' }, { id: 'c', text: 'El Ejército Federal' }, { id: 'd', text: 'El Ejército Libertador del Sur' }],
+    correctOptionId: 'b', explanation: 'El Ejército Trigarante, liderado por Agustín de Iturbide y Vicente Guerrero, consumó la independencia bajo las Tres Garantías.',
+    tags: ['independencia', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q7', subjectId: 'geografia', lessonId: 'geo-l5', difficulty: 'intermedio',
+    prompt: 'Si en la Ciudad de México (UTC-6) son las 10:00 AM, ¿qué hora es en Londres, Inglaterra (UTC+0)?',
+    options: [{ id: 'a', text: '4:00 AM' }, { id: 'b', text: '4:00 PM' }, { id: 'c', text: '10:00 AM' }, { id: 'd', text: '12:00 PM' }],
+    correctOptionId: 'b', explanation: 'Londres está 6 horas al este de la CDMX. Se suman las horas: 10:00 + 6 horas = 16:00 (4:00 PM).',
+    tags: ['husos horarios', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q8', subjectId: 'formacion-civica', lessonId: 'civ-l1', difficulty: 'intermedio',
+    prompt: '¿Cuál de los siguientes se considera un derecho humano de "segunda generación" (económicos, sociales y culturales)?',
+    options: [{ id: 'a', text: 'Derecho a la vida' }, { id: 'b', text: 'Derecho a la educación' }, { id: 'c', text: 'Derecho al voto' }, { id: 'd', text: 'Derecho a la libertad de expresión' }],
+    correctOptionId: 'b', explanation: 'Los derechos de segunda generación incluyen la educación, la salud y el trabajo. La vida y la libertad son de primera generación (civiles).',
+    tags: ['derechos humanos', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q9', subjectId: 'habilidad-matematica', lessonId: 'habmat-l1', difficulty: 'intermedio',
+    prompt: 'Encuentra el número que sigue en la serie: 3, 6, 11, 18, 27, ...',
+    options: [{ id: 'a', text: '36' }, { id: 'b', text: '38' }, { id: 'c', text: '35' }, { id: 'd', text: '40' }],
+    correctOptionId: 'b', explanation: 'Las diferencias entre términos son: +3, +5, +7, +9. La siguiente diferencia debe ser +11. Por lo tanto, 27 + 11 = 38.',
+    tags: ['sucesiones', 'simulacro'],
+  },
+  {
+    id: 'simulacro-q10', subjectId: 'habilidad-verbal', lessonId: 'habver-l1', difficulty: 'intermedio',
+    prompt: 'Completa la analogía: PINTOR es a PINCEL como ESCULTOR es a...',
+    options: [{ id: 'a', text: 'Mármol' }, { id: 'b', text: 'Cincel' }, { id: 'c', text: 'Estatua' }, { id: 'd', text: 'Museo' }],
+    correctOptionId: 'b', explanation: 'La relación es de "profesional a herramienta principal". El pintor usa pincel, el escultor usa cincel.',
+    tags: ['analogias', 'simulacro'],
+  },  
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {
