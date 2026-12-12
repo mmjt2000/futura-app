@@ -1,0 +1,58 @@
+import type { Lesson } from '../../types';
+
+export const histL9: Lesson = {
+  id: 'hist-l9',
+  subjectId: 'historia',
+  order: 9,
+  title: 'La Guerra Fría (1947-1991)',
+  objective: 'Comprender el conflicto ideológico, político y económico entre Estados Unidos y la Unión Soviética, y sus principales acontecimientos.',
+  explanation: [
+    'La Guerra Fría fue un enfrentamiento indirecto entre dos bloques: el capitalista (liderado por EE.UU.) y el comunista (liderado por la URSS). Duró desde 1947 hasta 1991.',
+    'Características:',
+    '• No hubo conflicto militar directo entre las superpotencias.',
+    '• Carrera armamentista (incluyendo armas nucleares).',
+    '• Carrera espacial.',
+    '• Guerras proxy (conflictos en otros países donde las potencias apoyaban bandos opuestos).',
+    'Acontecimientos clave:',
+    '• Bloqueo de Berlín (1948-1949).',
+    '• Construcción del Muro de Berlín (1961).',
+    '• Crisis de los Misiles en Cuba (1962): el momento más tenso.',
+    '• Guerra de Vietnam (1955-1975).',
+    '• Caída del Muro de Berlín (1989).',
+    '• Disolución de la URSS (1991).',
+    'Organizaciones:',
+    '• OTAN (1949): Alianza militar del bloque occidental.',
+    '• Pacto de Varsovia (1955): Alianza militar del bloque comunista.',
+    'Líderes soviéticos: Stalin, Jruschov, Brezhnev, Gorbachov (Perestroika y Glasnost).',
+  ],
+  keyConcepts: [
+    { term: 'Guerra Fría', definition: 'Conflicto indirecto entre EE.UU. y la URSS (1947-1991).' },
+    { term: 'OTAN', definition: 'Alianza militar del bloque occidental.' },
+    { term: 'Pacto de Varsovia', definition: 'Alianza militar del bloque comunista.' },
+    { term: 'Muro de Berlín', definition: 'Símbolo de la división de Europa (1961-1989).' },
+    { term: 'Perestroika', definition: 'Reforma económica de Gorbachov.' },
+  ],
+  workedExample: {
+    statement: '¿Qué fue la Crisis de los Misiles en Cuba?',
+    steps: [
+      'En 1962, la URSS instaló misiles nucleares en Cuba.',
+      'EE.UU. respondió con un bloqueo naval.',
+      'El mundo estuvo al borde de una guerra nuclear.',
+      'Finalmente, la URSS retiró los misiles a cambio de que EE.UU. retirara los suyos de Turquía.',
+    ],
+    result: 'El momento más tenso de la Guerra Fría, cuando el mundo estuvo cerca de una guerra nuclear.',
+  },
+  summary: [
+    'Guerra Fría: conflicto indirecto EE.UU. vs URSS (1947-1991).',
+    'OTAN vs Pacto de Varsovia.',
+    'Muro de Berlín: símbolo de la división.',
+    'Crisis de los Misiles: 1962, momento más tenso.',
+    'Caída del Muro: 1989.',
+    'Disolución de la URSS: 1991.',
+  ],
+  questionIds: ['hist-l9-q1', 'hist-l9-q2', 'hist-l9-q3', 'hist-l9-q4', 'hist-l9-q5', 'hist-l9-q6', 'hist-l9-q7', 'hist-l9-q8'],
+  reviewTips: [
+    'Haz una línea del tiempo con 1947, 1961, 1962, 1989, 1991.',
+    'Asocia OTAN con bloque occidental y Pacto de Varsovia con bloque comunista.',
+  ],
+};

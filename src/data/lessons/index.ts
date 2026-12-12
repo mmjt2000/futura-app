@@ -64,6 +64,7 @@ import { quiL5 } from './quimica/l5-moles';
 import { quiL6 } from './quimica/l6-redox';
 import { quiL7 } from './quimica/l7-conservacion-masa';
 import { quiL8 } from './quimica/l8-soluciones';
+import { quiL9 } from './quimica/l9-organica';
 import { histL1 } from './historia/l1-prehispanico';
 import { histL2 } from './historia/l2-colonia';
 import { histL3 } from './historia/l3-independencia';
@@ -72,12 +73,14 @@ import { histL5 } from './historia/l5-civilizaciones';
 import { histL6 } from './historia/l6-guerras-mundiales';
 import { histL7 } from './historia/l7-mundializacion';
 import { histL8 } from './historia/l8-mexico-contemporaneo';
+import { histL9 } from './historia/l9-guerra-fria';
 import { geoL1 } from './geografia/l1-clima';
 import { geoL2 } from './geografia/l2-relieve';
 import { geoL3 } from './geografia/l3-poblacion';
 import { geoL4 } from './geografia/l4-recursos';
 import { geoL5 } from './geografia/l5-husos-horarios';
 import { geoL6 } from './geografia/l6-regiones-naturales';
+import { geoL7 } from './geografia/l7-bloques-economicos';
 import { civL1 } from './formacion-civica/l1-derechos';
 import { civL2 } from './formacion-civica/l2-democracia';
 import { civL3 } from './formacion-civica/l3-valores';
@@ -91,9 +94,9 @@ export const ALL_LESSONS: Lesson[] = [
   habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6,
   bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9, bioL10, bioL11,
   fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9, fisL10, fisL11, fisL12,
-  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7, quiL8,
-  histL1, histL2, histL3, histL4, histL5, histL6, histL7, histL8,
-  geoL1, geoL2, geoL3, geoL4, geoL5, geoL6,
+  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7, quiL8, quiL9,
+  histL1, histL2, histL3, histL4, histL5, histL6, histL7, histL8, histL9,
+  geoL1, geoL2, geoL3, geoL4, geoL5, geoL6, geoL7,
   civL1, civL2, civL3, civL4, civL5,
 ];
 
