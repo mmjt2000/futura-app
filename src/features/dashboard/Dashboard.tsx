@@ -20,22 +20,35 @@ export function Dashboard() {
   const globalPct = Math.round((completed / totalLessons) * 100);
   const [showGuide, setShowGuide] = useState(false);
 
+  // Message de bienvenue dynamique (change selon l'heure)
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return '¡Buenos días';
+    if (hour < 19) return '¡Buenas tardes';
+    return '¡Buenas noches';
+  };
+
   return (
     <div className="p-4 space-y-6 pb-6">
+      {/* En-tête avec photo et message motivant */}
       <header className="pt-2 flex items-center gap-4">
-  <img 
-    src="/maryse.jpg" 
-    alt="Maryse" 
-    className="w-16 h-16 rounded-full object-cover border-4 border-emerald-100 shadow-sm"
-  />
-  <div>
-    <p className="text-emerald-700 text-sm font-medium">Hola,</p>
-    <h1 className="text-3xl font-bold text-ink-900">{studentName} ✨</h1>
-    <p className="text-ink-500 text-sm mt-1">Mi objetivo: ingresar a la UNAM.</p>
-  </div>
-</header>
+        <img 
+          src="/maryse.jpg" 
+          alt="Maryse" 
+          className="w-20 h-20 rounded-full object-cover border-4 border-emerald-200 shadow-md"
+        />
+        <div>
+          <p className="text-emerald-700 text-sm font-medium">{getGreeting()}, {studentName}!</p>
+          <h1 className="text-2xl font-bold text-ink-900 leading-tight">
+            Tu futuro empieza hoy ✨
+          </h1>
+          <p className="text-ink-500 text-xs mt-1">
+            Mi objetivo: ingresar a la UNAM. ¡Vamos por ello!
+          </p>
+        </div>
+      </header>
 
-      {/* BOUTON POUR AFFICHER LE GUIDE */}
+      {/* Bouton Guide */}
       <button 
         onClick={() => setShowGuide(!showGuide)}
         className="w-full bg-blue-50 text-blue-700 p-4 rounded-2xl border border-blue-100 flex justify-between items-center active:scale-[0.98] transition"
@@ -50,7 +63,7 @@ export function Dashboard() {
         <span className="text-xl">{showGuide ? '▲' : '▼'}</span>
       </button>
 
-      {/* CONTENU DU GUIDE (S'affiche au clic) */}
+      {/* Contenu du guide */}
       {showGuide && (
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-4 animate-in fade-in slide-in-from-top-2">
           <div className="space-y-2">
@@ -104,7 +117,7 @@ export function Dashboard() {
         </div>
       )}
 
-      {/* BLOC PROGRES */}
+      {/* Bloc Progression */}
       <section className="bg-gradient-to-br from-emerald-50 to-white rounded-3xl p-5 shadow-sm border border-emerald-100">
         <div className="flex justify-between text-sm mb-3">
           <span className="text-emerald-900 font-semibold">Progreso general</span>
@@ -116,6 +129,7 @@ export function Dashboard() {
         </p>
       </section>
 
+      {/* Accès rapide Simulacro */}
       <Link to="/simulacro" className="block bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-3xl p-5 shadow-lg shadow-emerald-200 active:scale-95 transition">
         <h2 className="font-bold text-lg flex items-center gap-2">
           <span>📝</span> Simulacro de práctica
@@ -125,6 +139,7 @@ export function Dashboard() {
         </p>
       </Link>
 
+      {/* Grille des matières */}
       <section>
         <h2 className="font-bold text-ink-900 mb-3 text-lg">Materias</h2>
         <div className="grid grid-cols-2 gap-3">
@@ -145,6 +160,7 @@ export function Dashboard() {
         </div>
       </section>
 
+      {/* Footer */}
       <div className="bg-slate-100 p-4 rounded-2xl">
         <p className="text-[11px] text-ink-500 leading-snug">
           {ECOEMS_2026.disclaimer}
