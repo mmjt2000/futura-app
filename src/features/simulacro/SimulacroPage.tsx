@@ -1,3 +1,28 @@
+// Añadir este componente helper al inicio del archivo
+function QuestionImage({ image }: { image: { url: string; alt: string; description: string } }) {
+  return (
+    <div className="my-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+      <img 
+        src={image.url} 
+        alt={image.alt}
+        className="max-w-full h-auto mx-auto rounded-lg"
+        onError={(e) => {
+          // Fallback si la imagen no existe
+          e.currentTarget.style.display = 'none';
+          const fallback = e.currentTarget.nextElementSibling as HTMLElement;
+          if (fallback) fallback.style.display = 'block';
+        }}
+      />
+      <p className="text-xs text-slate-600 mt-2 italic text-center" style={{ display: 'none' }}>
+        📷 {image.description}
+      </p>
+    </div>
+  );
+}
+
+// Luego en la sección de examen, añadir después del prompt:
+{q.image && <QuestionImage image={q.image} />}
+
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ALL_QUESTIONS } from '../../data/questions/bank';
