@@ -30,7 +30,6 @@ export function SimulacroPage() {
 
   const config = { durationSeconds: 3 * 60 * 60 };
 
-  // Questions personnalisées
   const personalQuestions = useMemo(() => {
     if (mode !== 'personalizado' || !startedAt) return [];
     const selected: Question[] = [];
@@ -42,7 +41,6 @@ export function SimulacroPage() {
     return selected.sort(() => Math.random() - 0.5);
   }, [mode, startedAt]);
 
-  // Questions officielles
   const officialQuestions = useMemo(() => {
     if (mode !== 'oficial' || !startedAt) return [];
     return [...EXAMEN_OFICIAL_2026].sort(() => Math.random() - 0.5);
@@ -86,7 +84,6 @@ export function SimulacroPage() {
     setIndex(0);
   }
 
-  // --- MENU DE SÉLECTION ---
   if (mode === 'menu') {
     return (
       <div className="p-4 space-y-6 pb-24">
@@ -132,7 +129,6 @@ export function SimulacroPage() {
     );
   }
 
-  // --- ÉCRAN DE RÉSULTATS ---
   if (submitted) {
     const correctCount = questions.filter((q: Question) => answers[q.id] === q.correctOptionId).length;
     const pct = Math.round((correctCount / questions.length) * 100);
@@ -177,7 +173,6 @@ export function SimulacroPage() {
     );
   }
 
-  // --- ÉCRAN D'EXAMEN ---
   if (questions.length === 0) {
     return <div className="p-4">Cargando preguntas...</div>;
   }
