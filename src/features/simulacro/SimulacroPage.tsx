@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ALL_QUESTIONS } from '../../data/questions/bank';
+import { EXAMEN_OFICIAL_2026 } from '../../data/questions/examen-oficial-2026';
 import { useProgress } from '../../store/progressStore';
 import { Button } from '../../design/components/Button';
 import type { Question, SubjectId } from '../../data/types';
 
-// Répartition officielle ECOEMS 2026
 const DISTRIBUTION: { subjectId: SubjectId, count: number }[] = [
   { subjectId: 'habilidad-verbal', count: 16 },
   { subjectId: 'habilidad-matematica', count: 16 },
@@ -20,6 +20,7 @@ const DISTRIBUTION: { subjectId: SubjectId, count: number }[] = [
 ];
 
 export function SimulacroPage() {
+  const [mode, setMode] = useState<'menu' | 'personalizado' | 'oficial'>('menu');
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
   const [index, setIndex] = useState(0);
@@ -28,22 +29,26 @@ export function SimulacroPage() {
   const registerErrors = useProgress((s) => s.registerErrors);
 
   const config = { durationSeconds: 3 * 60 * 60 };
-  
-  // Sélectionne les questions en respectant la répartition
-  const questions = useMemo(() => {
-    if (!startedAt) return [];
-    
+
+  // Questions personnalisées
+  const personalQuestions = useMemo(() => {
+    if (mode !== 'personalizado' || !startedAt) return [];
     const selected: Question[] = [];
-    
     DISTRIBUTION.forEach(({ subjectId, count }) => {
       const pool = ALL_QUESTIONS.filter(q => q.subjectId === subjectId);
       const shuffled = [...pool].sort(() => Math.random() - 0.5);
       selected.push(...shuffled.slice(0, count));
     });
-    
-    // Mélange final
     return selected.sort(() => Math.random() - 0.5);
-  }, [startedAt]);
+  }, [mode, startedAt]);
+
+  // Questions officielles
+  const officialQuestions = useMemo(() => {
+    if (mode !== 'oficial' || !startedAt) return [];
+    return [...EXAMEN_OFICIAL_2026].sort(() => Math.random() - 0.5);
+  }, [mode, startedAt]);
+
+  const questions = mode === 'personalizado' ? personalQuestions : officialQuestions;
 
   useEffect(() => {
     if (!startedAt) return;
@@ -58,7 +63,8 @@ export function SimulacroPage() {
     if (timeUp) finish();
   }, [timeUp]);
 
-  function start() {
+  function start(modeType: 'personalizado' | 'oficial') {
+    setMode(modeType);
     setStartedAt(Date.now());
     setNow(Date.now());
   }
@@ -73,45 +79,60 @@ export function SimulacroPage() {
   }
 
   function resetSimulacro() {
+    setMode('menu');
     setStartedAt(null);
     setSubmitted(false);
     setAnswers({});
     setIndex(0);
   }
 
-  if (startedAt === null) {
+  // --- MENU DE SÉLECTION ---
+  if (mode === 'menu') {
     return (
       <div className="p-4 space-y-6 pb-24">
         <Link to="/" className="text-sm text-emerald-600 font-medium flex items-center gap-1">← Volver</Link>
         <div className="text-center mt-6">
           <div className="text-5xl mb-4">📝</div>
-          <h1 className="text-3xl font-bold text-ink-900">Simulacro ECOEMS</h1>
-          <p className="text-sm text-ink-500 mt-2">Examen cronometrado con la estructura oficial</p>
+          <h1 className="text-3xl font-bold text-ink-900">Simulacros</h1>
+          <p className="text-sm text-ink-500 mt-2">Elige el tipo de examen que quieres practicar</p>
         </div>
-        
-        <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
-          <div className="space-y-2 text-sm text-ink-700">
-            <p className="font-bold text-ink-900 mb-2">Distribución de preguntas:</p>
-            {DISTRIBUTION.map(d => (
-              <div key={d.subjectId} className="flex justify-between">
-                <span className="capitalize">{d.subjectId.replace('-', ' ')}</span>
-                <span className="font-bold">{d.count}</span>
+
+        <div className="space-y-4">
+          <button 
+            onClick={() => start('personalizado')}
+            className="w-full bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-left active:scale-95 transition"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">🎯</div>
+              <div>
+                <h2 className="font-bold text-ink-900 text-lg">Simulacro Personalizado</h2>
+                <p className="text-xs text-ink-500">128 preguntas de nuestro banco personalizado (530+ preguntas).</p>
               </div>
-            ))}
-            <div className="border-t border-slate-200 pt-2 flex justify-between font-bold">
-              <span>Total</span>
-              <span>128</span>
             </div>
-          </div>
-          <div className="bg-amber-50 text-amber-800 text-xs p-4 rounded-xl border border-amber-200">
-            ⚠️ Este es un ejercicio de práctica. No reproduce el formato oficial ECOEMS 2027.
-          </div>
+          </button>
+
+          <button 
+            onClick={() => start('oficial')}
+            className="w-full bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-left active:scale-95 transition"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">🏛️</div>
+              <div>
+                <h2 className="font-bold text-ink-900 text-lg">Examen Oficial Muestra 2026</h2>
+                <p className="text-xs text-ink-500">128 preguntas oficiales del examen muestra de la UNAM/IPN.</p>
+              </div>
+            </div>
+          </button>
         </div>
-        <Button onClick={start} className="w-full py-4 text-lg shadow-lg shadow-emerald-200">Comenzar simulacro</Button>
+
+        <div className="bg-amber-50 text-amber-800 text-xs p-4 rounded-xl border border-amber-200">
+          ⚠️ Estos son ejercicios de práctica. No reproducen el formato oficial ECOEMS 2027.
+        </div>
       </div>
     );
   }
 
+  // --- ÉCRAN DE RÉSULTATS ---
   if (submitted) {
     const correctCount = questions.filter((q: Question) => answers[q.id] === q.correctOptionId).length;
     const pct = Math.round((correctCount / questions.length) * 100);
@@ -154,6 +175,11 @@ export function SimulacroPage() {
         <Link to="/" className="block text-center text-sm text-emerald-600 font-medium mt-2">Volver al inicio</Link>
       </div>
     );
+  }
+
+  // --- ÉCRAN D'EXAMEN ---
+  if (questions.length === 0) {
+    return <div className="p-4">Cargando preguntas...</div>;
   }
 
   const q = questions[index];
