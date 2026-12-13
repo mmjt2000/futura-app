@@ -3,6 +3,7 @@ import { SUBJECTS } from '../../data/subjects';
 import { ECOEMS_2026 } from '../../data/ecoems2026';
 import { useProgress } from '../../store/progressStore';
 import { Link } from 'react-router-dom';
+import { motivationalPhrases } from '../../data/motivation';
 
 function ProgressBar({ value }: { value: number }) {
   const v = Math.max(0, Math.min(100, value));
@@ -28,6 +29,14 @@ export function Dashboard() {
     return '¡Buenas noches';
   };
 
+  // Phrase du jour (change chaque jour à minuit)
+  const getPhraseOfTheDay = () => {
+    const dayOfYear = Math.floor(
+      (new Date().getTime() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
+    );
+    return motivationalPhrases[dayOfYear % motivationalPhrases.length];
+  };
+
   return (
     <div className="p-4 space-y-6 pb-6">
       {/* En-tête avec photo et message motivant */}
@@ -47,6 +56,14 @@ export function Dashboard() {
           </p>
         </div>
       </header>
+
+      {/* 🌟 PHRASE DU JOUR */}
+      <section className="bg-gradient-to-br from-purple-50 to-white p-4 rounded-2xl border border-purple-100 shadow-sm">
+        <p className="text-xs font-bold text-purple-700 uppercase tracking-wider mb-1">💡 Frase del día</p>
+        <p className="text-sm text-ink-800 font-medium italic">
+          "{getPhraseOfTheDay()}"
+        </p>
+      </section>
 
       {/* Bouton Guide */}
       <button 
