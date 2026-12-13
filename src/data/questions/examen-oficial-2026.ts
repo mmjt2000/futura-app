@@ -1057,5 +1057,3 @@ export const EXAMEN_OFICIAL_2026: Question[] = [
     tags: ['conflictos', 'oficial'],
   },
 ];
-];
-];
