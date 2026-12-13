@@ -1,35 +1,110 @@
-// Añadir este componente helper al inicio del archivo
-function QuestionImage({ image }: { image: { url: string; alt: string; description: string } }) {
-  return (
-    <div className="my-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
-      <img 
-        src={image.url} 
-        alt={image.alt}
-        className="max-w-full h-auto mx-auto rounded-lg"
-        onError={(e) => {
-          // Fallback si la imagen no existe
-          e.currentTarget.style.display = 'none';
-          const fallback = e.currentTarget.nextElementSibling as HTMLElement;
-          if (fallback) fallback.style.display = 'block';
-        }}
-      />
-      <p className="text-xs text-slate-600 mt-2 italic text-center" style={{ display: 'none' }}>
-        📷 {image.description}
-      </p>
-    </div>
-  );
-}
-
-// Luego en la sección de examen, añadir después del prompt:
-{q.image && <QuestionImage image={q.image} />}
-
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ALL_QUESTIONS } from '../../data/questions/bank';
 import { EXAMEN_OFICIAL_2026 } from '../../data/questions/examen-oficial-2026';
 import { useProgress } from '../../store/progressStore';
 import { Button } from '../../design/components/Button';
-import type { Question, SubjectId, Option } from '../../data/types';
+import type { Question, SubjectId } from '../../data/types';
+
+// ============================================================
+// IMAGES DU SIMULACRO OFFICIEL (15 figures extraites des PDFs)
+// Clé = id de la question.
+// L'URL pointe dans /public/images/examen-oficial/
+// (le dossier "public" n'apparaît PAS dans l'URL côté navigateur)
+// ============================================================
+const SIMULACRO_IMAGES: Record<
+  string,
+  { url: string; alt: string; desc: string }
+> = {
+  'oficial-q36': {
+    url: '/images/examen-oficial/q36-tabla-frecuencias.png',
+    alt: 'Tabla de frecuencias',
+    desc: 'Tabla de calificaciones (6–10) con frecuencias relativas. La frecuencia relativa de 8 = 0.25.',
+  },
+  'oficial-q40': {
+    url: '/images/examen-oficial/q40-paralelogramo.png',
+    alt: 'Paralelogramo',
+    desc: 'Paralelogramo con base 6 m y altura 4 m.',
+  },
+  'oficial-q45': {
+    url: '/images/examen-oficial/q45-serie-triangulos.png',
+    alt: 'Serie de triángulos',
+    desc: 'Serie de triángulos con rotación. ⚠️ Las figuras de las opciones A–D aún no están integradas.',
+  },
+  'oficial-q46': {
+    url: '/images/examen-oficial/q46-serie-circulos.png',
+    alt: 'Serie de círculos',
+    desc: 'Serie de círculos con porción sombreada que rota. ⚠️ Figuras de opciones A–D pendientes.',
+  },
+  'oficial-q47': {
+    url: '/images/examen-oficial/q47-serie-puntos.png',
+    alt: 'Serie de puntos',
+    desc: 'Serie de figuras con puntos conectados en crecimiento.',
+  },
+  'oficial-q48': {
+    url: '/images/examen-oficial/q48-serie-letras.png',
+    alt: 'Serie de letras',
+    desc: 'Serie de letras J, I, O, ?. ⚠️ Figuras de opciones A–D pendientes.',
+  },
+  'oficial-q49': {
+    url: '/images/examen-oficial/q49-cubo-desarrollo.png',
+    alt: 'Desarrollo de cubo',
+    desc: 'Desarrollo plano de un cubo con símbolos. ⚠️ Figuras de opciones A–D pendientes.',
+  },
+  'oficial-q50': {
+    url: '/images/examen-oficial/q50-caja-armada.png',
+    alt: 'Caja rectangular',
+    desc: 'Caja rectangular en desarrollo plano con caras sombreadas. ⚠️ Figuras de opciones A–D pendientes.',
+  },
+  'oficial-q51': {
+    url: '/images/examen-oficial/q51-cubos-apilados.png',
+    alt: 'Cubos apilados',
+    desc: 'Figura 3D de cubos apilados. ⚠️ Figuras de opciones A–D pendientes.',
+  },
+  'oficial-q52': {
+    url: '/images/examen-oficial/q52-dado-girado.png',
+    alt: 'Dado con letras',
+    desc: 'Dado con letras U, A, E. ⚠️ Figuras de opciones A–D pendientes.',
+  },
+  'oficial-q54': {
+    url: '/images/examen-oficial/q54-circulo-numeros.png',
+    alt: 'Círculo con números',
+    desc: 'Círculo en 6 sectores: ?, 4, 10, 5, 12, 30.',
+  },
+  'oficial-q69': {
+    url: '/images/examen-oficial/q69-grafica-velocidad.png',
+    alt: 'Gráfica velocidad',
+    desc: 'Gráfica velocidad vs. tiempo con distintos intervalos.',
+  },
+  'oficial-q70': {
+    url: '/images/examen-oficial/q70-grafica-viaje.png',
+    alt: 'Gráfica del viaje',
+    desc: 'Gráfica velocidad vs. tiempo: aceleración, meseta y desaceleración.',
+  },
+  'oficial-q71': {
+    url: '/images/examen-oficial/q71-cajas-fuerza.png',
+    alt: 'Cajas A y B',
+    desc: 'Dos cajas (A 3 kg, B 2 kg) empujadas con fuerza neta de 15 N.',
+  },
+  'oficial-q106': {
+    url: '/images/examen-oficial/q106-coordenadas.png',
+    alt: 'Coordenadas',
+    desc: 'Mapa con cuadrícula de coordenadas geográficas, punto II.',
+  },
+};
+
+// Questions spatiales dont les 4 options A/B/C/D sont des images
+// (non intégrées pour l'instant) → on les filtre du mode officiel
+// pour que l'élève ne soit pas bloqué sur des boutons vides.
+const SPATIAL_NO_OPTIONS = new Set([
+  'oficial-q45',
+  'oficial-q46',
+  'oficial-q48',
+  'oficial-q49',
+  'oficial-q50',
+  'oficial-q51',
+  'oficial-q52',
+]);
 
 const DISTRIBUTION: { subjectId: SubjectId; count: number }[] = [
   { subjectId: 'habilidad-verbal', count: 16 },
@@ -68,10 +143,15 @@ export function SimulacroPage() {
 
   const officialQuestions = useMemo(() => {
     if (mode !== 'oficial' || !startedAt) return [];
-    return [...EXAMEN_OFICIAL_2026].sort(() => Math.random() - 0.5);
+    // On filtre les questions spatiales dont les options sont des images
+    // (sinon l'élève voit "Opción A/B/C/D" vides et ne peut pas répondre)
+    return EXAMEN_OFICIAL_2026
+      .filter((q) => !SPATIAL_NO_OPTIONS.has(q.id))
+      .sort(() => Math.random() - 0.5);
   }, [mode, startedAt]);
 
-  const questions = mode === 'personalizado' ? personalQuestions : officialQuestions;
+  const questions =
+    mode === 'personalizado' ? personalQuestions : officialQuestions;
 
   useEffect(() => {
     if (!startedAt) return;
@@ -87,6 +167,7 @@ export function SimulacroPage() {
 
   useEffect(() => {
     if (timeUp) finish();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeUp]);
 
   function start(modeType: 'personalizado' | 'oficial') {
@@ -97,8 +178,8 @@ export function SimulacroPage() {
 
   function finish() {
     const errors = questions
-      .filter((q: Question) => answers[q.id] !== q.correctOptionId)
-      .map((q: Question) => ({
+      .filter((q) => answers[q.id] !== q.correctOptionId)
+      .map((q) => ({
         questionId: q.id,
         subjectId: q.subjectId,
         tags: q.tags,
@@ -115,13 +196,19 @@ export function SimulacroPage() {
     setIndex(0);
   }
 
+  // ============================================================
   // MENU
+  // ============================================================
   if (mode === 'menu') {
     return (
       <div className="p-4 space-y-6 pb-24">
-        <Link to="/" className="text-sm text-emerald-600 font-medium flex items-center gap-1">
+        <Link
+          to="/"
+          className="text-sm text-emerald-600 font-medium flex items-center gap-1"
+        >
           ← Volver
         </Link>
+
         <div className="text-center mt-6">
           <div className="text-5xl mb-4">📝</div>
           <h1 className="text-3xl font-bold text-ink-900">Simulacros</h1>
@@ -129,6 +216,7 @@ export function SimulacroPage() {
             Elige el tipo de examen que quieres practicar
           </p>
         </div>
+
         <div className="space-y-4">
           <button
             onClick={() => start('personalizado')}
@@ -137,13 +225,16 @@ export function SimulacroPage() {
             <div className="flex items-center gap-4">
               <div className="text-4xl">🎯</div>
               <div>
-                <h2 className="font-bold text-ink-900 text-lg">Simulacro Personalizado</h2>
+                <h2 className="font-bold text-ink-900 text-lg">
+                  Simulacro Personalizado
+                </h2>
                 <p className="text-xs text-ink-500">
                   128 preguntas de nuestro banco personalizado (530+ preguntas).
                 </p>
               </div>
             </div>
           </button>
+
           <button
             onClick={() => start('oficial')}
             className="w-full bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-left active:scale-95 transition"
@@ -151,25 +242,32 @@ export function SimulacroPage() {
             <div className="flex items-center gap-4">
               <div className="text-4xl">🏛️</div>
               <div>
-                <h2 className="font-bold text-ink-900 text-lg">Examen Oficial Muestra 2026</h2>
+                <h2 className="font-bold text-ink-900 text-lg">
+                  Examen Oficial Muestra 2026
+                </h2>
                 <p className="text-xs text-ink-500">
-                  128 preguntas oficiales del examen muestra de la UNAM/IPN.
+                  121 preguntas oficiales (7 preguntas espaciales excluidas: sus
+                  opciones son imágenes aún no integradas).
                 </p>
               </div>
             </div>
           </button>
         </div>
+
         <div className="bg-amber-50 text-amber-800 text-xs p-4 rounded-xl border border-amber-200">
-          ⚠️ Estos son ejercicios de práctica. No reproducen el formato oficial ECOEMS 2027.
+          ⚠️ Estos son ejercicios de práctica. No reproducen el formato oficial
+          ECOEMS 2027.
         </div>
       </div>
     );
   }
 
+  // ============================================================
   // RÉSULTATS
+  // ============================================================
   if (submitted) {
     const correctCount = questions.filter(
-      (q: Question) => answers[q.id] === q.correctOptionId
+      (q) => answers[q.id] === q.correctOptionId
     ).length;
     const pct = Math.round((correctCount / questions.length) * 100);
     const isGood = pct >= 80;
@@ -177,11 +275,18 @@ export function SimulacroPage() {
 
     return (
       <div className="p-4 space-y-6 pb-24">
-        <h1 className="text-2xl font-bold text-ink-900 text-center">Resultados</h1>
+        <h1 className="text-2xl font-bold text-ink-900 text-center">
+          Resultados
+        </h1>
+
         <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 text-center">
           <div
             className={`text-6xl font-bold mb-2 ${
-              isGood ? 'text-emerald-500' : isAverage ? 'text-amber-500' : 'text-red-500'
+              isGood
+                ? 'text-emerald-500'
+                : isAverage
+                ? 'text-amber-500'
+                : 'text-red-500'
             }`}
           >
             {pct}%
@@ -197,30 +302,49 @@ export function SimulacroPage() {
               : 'No te rindas, repasa los errores.'}
           </p>
         </div>
+
         <div className="space-y-3">
-          {questions.map((q: Question, i: number) => {
+          {questions.map((q, i) => {
             const chosen = answers[q.id];
             const ok = chosen === q.correctOptionId;
+            const img = SIMULACRO_IMAGES[q.id];
+            // Retire la description "(...)" du prompt si on a l'image
+            const promptClean = img
+              ? q.prompt.replace(/\s*\([^)]*\)\s*$/, '')
+              : q.prompt;
+
             return (
               <div
                 key={q.id}
                 className={`p-4 rounded-2xl border-2 ${
-                  ok ? 'bg-emerald-50 border-emerald-100' : 'bg-red-50 border-red-100'
+                  ok
+                    ? 'bg-emerald-50 border-emerald-100'
+                    : 'bg-red-50 border-red-100'
                 }`}
               >
                 <p className="text-sm font-semibold text-ink-900 mb-2">
-                  {i + 1}. {q.prompt}
+                  {i + 1}. {promptClean}
                 </p>
+
+                {img && (
+                  <img
+                    src={img.url}
+                    alt={img.alt}
+                    className="max-h-40 w-auto mx-auto rounded-lg border border-slate-200 mb-2"
+                  />
+                )}
+
                 <p className="text-xs mt-1 font-medium">
                   {ok ? (
                     <span className="text-emerald-700">✅ Correcto</span>
                   ) : (
                     <span className="text-red-700">
                       ❌ Tu respuesta:{' '}
-                      {q.options.find((o: Option) => o.id === chosen)?.text ?? '—'}
+                      {q.options.find((o: any) => o.id === chosen)?.text ?? '—'}
                       <br />
                       ✅ Correcta:{' '}
-                      {q.options.find((o: Option) => o.id === q.correctOptionId)?.text}
+                      {q.options.find((o: any) => o.id === q.correctOptionId)
+                        ?.text}
                     </span>
                   )}
                 </p>
@@ -231,27 +355,39 @@ export function SimulacroPage() {
             );
           })}
         </div>
+
         <Button onClick={resetSimulacro} className="w-full py-4 bg-ink-700">
           Hacer otro simulacro
         </Button>
-        <Link to="/" className="block text-center text-sm text-emerald-600 font-medium mt-2">
+        <Link
+          to="/"
+          className="block text-center text-sm text-emerald-600 font-medium mt-2"
+        >
           Volver al inicio
         </Link>
       </div>
     );
   }
 
+  // ============================================================
   // CHARGEMENT
+  // ============================================================
   if (questions.length === 0) {
     return <div className="p-4">Cargando preguntas...</div>;
   }
 
+  // ============================================================
   // EXAMEN
+  // ============================================================
   const q = questions[index];
   const chosen = answers[q.id];
   const hours = String(Math.floor(remaining / 3600)).padStart(2, '0');
   const minutes = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
   const seconds = String(remaining % 60).padStart(2, '0');
+
+  const img = SIMULACRO_IMAGES[q.id];
+  // Retire la description "(...)" du prompt si on a l'image (évite le doublon)
+  const promptClean = img ? q.prompt.replace(/\s*\([^)]*\)\s*$/, '') : q.prompt;
 
   return (
     <div className="p-4 space-y-6 pb-24">
@@ -269,9 +405,37 @@ export function SimulacroPage() {
           ⏱ {hours}:{minutes}:{seconds}
         </span>
       </div>
-      <h2 className="text-xl font-semibold text-ink-900 leading-snug">{q.prompt}</h2>
+
+      <h2 className="text-xl font-semibold text-ink-900 leading-snug">
+        {promptClean}
+      </h2>
+
+      {/* Image du prompt (si elle existe pour cette question) */}
+      {img && (
+        <div className="my-4 p-3 bg-slate-50 rounded-2xl border border-slate-200 text-center">
+          <img
+            src={img.url}
+            alt={img.alt}
+            className="max-h-72 w-auto mx-auto rounded-lg bg-white"
+            onError={(e) => {
+              // Fallback : si l'image 404 (nom mal orthographié, etc.),
+              // on cache l'image et on affiche la description textuelle
+              e.currentTarget.style.display = 'none';
+              const fb = e.currentTarget.nextElementSibling as HTMLElement | null;
+              if (fb) fb.style.display = 'block';
+            }}
+          />
+          <p
+            className="text-xs text-ink-600 mt-2 italic"
+            style={{ display: 'none' }}
+          >
+            📷 {img.desc}
+          </p>
+        </div>
+      )}
+
       <div className="space-y-3">
-        {q.options.map((o: Option) => (
+        {q.options.map((o: any) => (
           <button
             key={o.id}
             onClick={() => setAnswers((a) => ({ ...a, [q.id]: o.id }))}
@@ -285,6 +449,7 @@ export function SimulacroPage() {
           </button>
         ))}
       </div>
+
       <div className="flex gap-3 pt-4">
         <Button
           disabled={index === 0}
@@ -298,7 +463,10 @@ export function SimulacroPage() {
             Siguiente
           </Button>
         ) : (
-          <Button onClick={finish} className="flex-1 bg-amber-500 hover:bg-amber-600 text-white">
+          <Button
+            onClick={finish}
+            className="flex-1 bg-amber-500 hover:bg-amber-600 text-white"
+          >
             Terminar
           </Button>
         )}
