@@ -83,28 +83,57 @@ import { geoL4 } from './geografia/l4-recursos';
 import { geoL5 } from './geografia/l5-husos-horarios';
 import { geoL6 } from './geografia/l6-regiones-naturales';
 import { geoL7 } from './geografia/l7-bloques-economicos';
+// ===== NOUVELLES LEÇONS =====
+import { geoL8 } from './geografia/l8-coordenadas';
+import { geoL9 } from './geografia/l9-patrimonio';
+import { geoL10 } from './geografia/l10-economia';
 import { civL1 } from './formacion-civica/l1-derechos';
 import { civL2 } from './formacion-civica/l2-democracia';
 import { civL3 } from './formacion-civica/l3-valores';
 import { civL4 } from './formacion-civica/l4-paz';
 import { civL5 } from './formacion-civica/l5-equidad-genero';
 import { civL6 } from './formacion-civica/l6-legalidad';
+// ===== NOUVELLES LEÇONS =====
+import { civL7 } from './formacion-civica/l7-derechos-adolescentes';
+import { civL8 } from './formacion-civica/l8-participacion';
 
 export const ALL_LESSONS: Lesson[] = [
-  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6, mateL7, mateL8, mateL9, mateL10, mateL11, mateL12,
-  espL1, espL2, espL3, espL4, espL5, espL6, espL7, espL8, espL9, espL10,
-  habMatL1, habMatL2, habMatL3, habMatL4, habMatL5, habMatL6, habMatL7,
-  habVerL1, habVerL2, habVerL3, habVerL4, habVerL5, habVerL6, habVerL7,
-  bioL1, bioL2, bioL3, bioL4, bioL5, bioL6, bioL7, bioL8, bioL9, bioL10, bioL11,
-  fisL1, fisL2, fisL3, fisL4, fisL5, fisL6, fisL7, fisL8, fisL9, fisL10, fisL11, fisL12,
-  quiL1, quiL2, quiL3, quiL4, quiL5, quiL6, quiL7, quiL8, quiL9,
-  histL1, histL2, histL3, histL4, histL5, histL6, histL7, histL8, histL9,
-  geoL1, geoL2, geoL3, geoL4, geoL5, geoL6, geoL7,
-  civL1, civL2, civL3, civL4, civL5, civL6,
+  // Matemáticas (12)
+  mateL1, mateL2, mateL3, mateL4, mateL5, mateL6,
+  mateL7, mateL8, mateL9, mateL10, mateL11, mateL12,
+  // Español (10)
+  espL1, espL2, espL3, espL4, espL5,
+  espL6, espL7, espL8, espL9, espL10,
+  // Habilidad Matemática (7)
+  habMatL1, habMatL2, habMatL3, habMatL4,
+  habMatL5, habMatL6, habMatL7,
+  // Habilidad Verbal (7)
+  habVerL1, habVerL2, habVerL3, habVerL4,
+  habVerL5, habVerL6, habVerL7,
+  // Biología (11)
+  bioL1, bioL2, bioL3, bioL4, bioL5,
+  bioL6, bioL7, bioL8, bioL9, bioL10, bioL11,
+  // Física (12)
+  fisL1, fisL2, fisL3, fisL4, fisL5, fisL6,
+  fisL7, fisL8, fisL9, fisL10, fisL11, fisL12,
+  // Química (9)
+  quiL1, quiL2, quiL3, quiL4, quiL5,
+  quiL6, quiL7, quiL8, quiL9,
+  // Historia (9)
+  histL1, histL2, histL3, histL4, histL5,
+  histL6, histL7, histL8, histL9,
+  // Geografía (10) ← 7 + 3 nouvelles
+  geoL1, geoL2, geoL3, geoL4, geoL5,
+  geoL6, geoL7, geoL8, geoL9, geoL10,
+  // Formación Cívica (8) ← 6 + 2 nouvelles
+  civL1, civL2, civL3, civL4, civL5,
+  civL6, civL7, civL8,
 ];
 
 export function getLessonsBySubject(subjectId: string): Lesson[] {
-  return ALL_LESSONS.filter((l) => l.subjectId === subjectId).sort((a, b) => a.order - b.order);
+  return ALL_LESSONS
+    .filter((l) => l.subjectId === subjectId)
+    .sort((a, b) => a.order - b.order);
 }
 
 export function getLessonById(id: string): Lesson | undefined {

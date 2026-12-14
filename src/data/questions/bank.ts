@@ -3780,7 +3780,467 @@ export const ALL_QUESTIONS: Question[] = [
     options: [{ id: 'a', text: 'Descuidado' }, { id: 'b', text: 'Detallado y cuidadoso' }, { id: 'c', text: 'Rápido' }, { id: 'd', text: 'Superficial' }],
     correctOptionId: 'b', explanation: '"Prolijo" significa cuidadoso, detallista y meticuloso.',
     tags: ['vocabulario', 'simulacro'],
-  },  
+  },
+  
+// --- GEOGRAFÍA L8: COORDENADAS ---
+{
+  id: 'geo-l8-q1', subjectId: 'geografia', lessonId: 'geo-l8', difficulty: 'basico',
+  prompt: '¿Qué línea imaginaria divide a la Tierra en los hemisferios Norte y Sur?',
+  options: [
+    { id: 'a', text: 'Meridiano de Greenwich.' },
+    { id: 'b', text: 'Ecuador.' },
+    { id: 'c', text: 'Trópico de Cáncer.' },
+    { id: 'd', text: 'Eje terrestre.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'El Ecuador (latitud 0°) es la circunferencia máxima que divide la Tierra en hemisferio norte y hemisferio sur.',
+  distractorsExplanation: {
+    a: 'El Meridiano de Greenwich divide la Tierra en Este y Oeste, no en Norte y Sur.',
+    c: 'El Trópico de Cáncer está a 23.5°N, no divide la Tierra en hemisferios.',
+    d: 'El eje terrestre es la línea imaginaria sobre la que gira la Tierra, no divide hemisferios.'
+  },
+  tags: ['coordenadas', 'ecuador', 'hemisferios'],
+},
+{
+  id: 'geo-l8-q2', subjectId: 'geografia', lessonId: 'geo-l8', difficulty: 'basico',
+  prompt: '¿Qué mide la latitud?',
+  options: [
+    { id: 'a', text: 'La distancia al Meridiano de Greenwich.' },
+    { id: 'b', text: 'La distancia al Ecuador.' },
+    { id: 'c', text: 'La altura sobre el nivel del mar.' },
+    { id: 'd', text: 'La profundidad del océano.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La latitud mide la distancia angular desde el Ecuador (0°) hacia el Norte o el Sur, de 0° a 90°.',
+  distractorsExplanation: {
+    a: 'Eso es la longitud, no la latitud.',
+    c: 'Eso es la altitud, no la latitud.',
+    d: 'La profundidad no se mide con coordenadas geográficas.'
+  },
+  tags: ['coordenadas', 'latitud'],
+},
+{
+  id: 'geo-l8-q3', subjectId: 'geografia', lessonId: 'geo-l8', difficulty: 'intermedio',
+  prompt: 'Si un punto está en 10°S, 30°E, ¿en qué hemisferios se encuentra?',
+  options: [
+    { id: 'a', text: 'Norte y Este.' },
+    { id: 'b', text: 'Norte y Oeste.' },
+    { id: 'c', text: 'Sur y Este.' },
+    { id: 'd', text: 'Sur y Oeste.' }
+  ],
+  correctOptionId: 'c',
+  explanation: '10°S indica hemisferio sur (S = sur), y 30°E indica hemisferio este (E = este). Por lo tanto, el punto está en los hemisferios Sur y Este.',
+  distractorsExplanation: {
+    a: '10°S es sur, no norte.',
+    b: '10°S es sur y 30°E es este, no oeste.',
+    d: '30°E es este, no oeste.'
+  },
+  tags: ['coordenadas', 'hemisferios'],
+},
+{
+  id: 'geo-l8-q4', subjectId: 'geografia', lessonId: 'geo-l8', difficulty: 'intermedio',
+  prompt: '¿Cuál es la referencia para medir la longitud?',
+  options: [
+    { id: 'a', text: 'El Ecuador.' },
+    { id: 'b', text: 'El Meridiano de Greenwich.' },
+    { id: 'c', text: 'El Trópico de Capricornio.' },
+    { id: 'd', text: 'El Polo Norte.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'El Meridiano de Greenwich (0° de longitud) es la línea de referencia para medir la longitud hacia el Este o el Oeste.',
+  distractorsExplanation: {
+    a: 'El Ecuador es la referencia para la latitud, no la longitud.',
+    c: 'El Trópico de Capricornio está a 23.5°S, no es referencia de longitud.',
+    d: 'El Polo Norte es un punto, no una línea de referencia.'
+  },
+  tags: ['coordenadas', 'longitud', 'greenwich'],
+},
+{
+  id: 'geo-l8-q5', subjectId: 'geografia', lessonId: 'geo-l8', difficulty: 'avanzado',
+  prompt: 'Si en un mapa el punto A está en 20°N, 40°O y el punto B está en 20°S, 40°E, ¿qué relación tienen?',
+  options: [
+    { id: 'a', text: 'Están en el mismo hemisferio.' },
+    { id: 'b', text: 'Están en hemisferios opuestos tanto en latitud como en longitud.' },
+    { id: 'c', text: 'Tienen la misma latitud.' },
+    { id: 'd', text: 'Tienen la misma longitud.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'El punto A está en hemisferio norte (20°N) y oeste (40°O), mientras que B está en hemisferio sur (20°S) y este (40°E). Están en hemisferios completamente opuestos.',
+  distractorsExplanation: {
+    a: 'Están en hemisferios opuestos (N vs S, O vs E).',
+    c: 'A está en 20°N y B en 20°S, no tienen la misma latitud.',
+    d: 'A está en 40°O y B en 40°E, no tienen la misma longitud.'
+  },
+  tags: ['coordenadas', 'hemisferios', 'analisis'],
+},
+
+// --- GEOGRAFÍA L9: PATRIMONIO CULTURAL ---
+{
+  id: 'geo-l9-q1', subjectId: 'geografia', lessonId: 'geo-l9', difficulty: 'basico',
+  prompt: '¿En qué estado de México se encuentra la zona arqueológica de Palenque?',
+  options: [
+    { id: 'a', text: 'Chiapas.' },
+    { id: 'b', text: 'Veracruz.' },
+    { id: 'c', text: 'Oaxaca.' },
+    { id: 'd', text: 'Guerrero.' }
+  ],
+  correctOptionId: 'a',
+  explanation: 'Palenque es una zona arqueológica maya ubicada en el estado de Chiapas, en el sureste de México.',
+  distractorsExplanation: {
+    b: 'Veracruz tiene zonas arqueológicas como El Tajín, pero no Palenque.',
+    c: 'Oaxaca tiene Monte Albán y Mitla, pero no Palenque.',
+    d: 'Guerrero tiene zonas como La Quemada, pero no Palenque.'
+  },
+  tags: ['patrimonio', 'palenque', 'chiapas'],
+},
+{
+  id: 'geo-l9-q2', subjectId: 'geografia', lessonId: 'geo-l9', difficulty: 'basico',
+  prompt: '¿Qué es el patrimonio cultural?',
+  options: [
+    { id: 'a', text: 'Solo los edificios antiguos.' },
+    { id: 'b', text: 'Bienes materiales e inmateriales heredados de generaciones pasadas.' },
+    { id: 'c', text: 'Solo las obras de arte.' },
+    { id: 'd', text: 'Los recursos naturales de un país.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'El patrimonio cultural incluye tanto bienes materiales (edificios, zonas arqueológicas) como inmateriales (tradiciones, música, lengua) heredados del pasado.',
+  distractorsExplanation: {
+    a: 'El patrimonio incluye más que solo edificios.',
+    c: 'El patrimonio incluye más que solo obras de arte.',
+    d: 'Los recursos naturales son patrimonio natural, no cultural.'
+  },
+  tags: ['patrimonio', 'definicion'],
+},
+{
+  id: 'geo-l9-q3', subjectId: 'geografia', lessonId: 'geo-l9', difficulty: 'intermedio',
+  prompt: '¿Cuál de las siguientes zonas arqueológicas NO está en la región maya?',
+  options: [
+    { id: 'a', text: 'Chichén Itzá.' },
+    { id: 'b', text: 'Teotihuacán.' },
+    { id: 'c', text: 'Palenque.' },
+    { id: 'd', text: 'Tulum.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Teotihuacán está en el Estado de México, en la región central. Las demás (Chichén Itzá, Palenque, Tulum) son zonas mayas en el sureste.',
+  distractorsExplanation: {
+    a: 'Chichén Itzá está en Yucatán, región maya.',
+    c: 'Palenque está en Chiapas, región maya.',
+    d: 'Tulum está en Quintana Roo, región maya.'
+  },
+  tags: ['patrimonio', 'zonas arqueologicas', 'maya'],
+},
+{
+  id: 'geo-l9-q4', subjectId: 'geografia', lessonId: 'geo-l9', difficulty: 'intermedio',
+  prompt: '¿Qué organización declara sitios como Patrimonio de la Humanidad?',
+  options: [
+    { id: 'a', text: 'La ONU.' },
+    { id: 'b', text: 'La UNESCO.' },
+    { id: 'c', text: 'La OEA.' },
+    { id: 'd', text: 'El FMI.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La UNESCO (Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura) declara sitios como Patrimonio de la Humanidad.',
+  distractorsExplanation: {
+    a: 'La ONU es la organización madre, pero la UNESCO es la específica para patrimonio.',
+    c: 'La OEA es la Organización de Estados Americanos, no declara patrimonio.',
+    d: 'El FMI es el Fondo Monetario Internacional, no tiene que ver con patrimonio.'
+  },
+  tags: ['patrimonio', 'unesco'],
+},
+{
+  id: 'geo-l9-q5', subjectId: 'geografia', lessonId: 'geo-l9', difficulty: 'avanzado',
+  prompt: '¿Cuál de los siguientes es un ejemplo de patrimonio cultural inmaterial de México?',
+  options: [
+    { id: 'a', text: 'Las pirámides de Teotihuacán.' },
+    { id: 'b', text: 'La cocina tradicional mexicana.' },
+    { id: 'c', text: 'La zona arqueológica de Palenque.' },
+    { id: 'd', text: 'El centro histórico de la Ciudad de México.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La cocina tradicional mexicana es patrimonio cultural inmaterial (reconocido por UNESCO en 2010). Las demás opciones son patrimonio material (edificios, zonas).',
+  distractorsExplanation: {
+    a: 'Las pirámides son patrimonio material (edificios).',
+    c: 'Palenque es patrimonio material (zona arqueológica).',
+    d: 'El centro histórico es patrimonio material (edificios y urbanismo).'
+  },
+  tags: ['patrimonio', 'inmaterial', 'cocina'],
+},
+
+// --- GEOGRAFÍA L10: ECONOMÍA Y RECURSOS ---
+{
+  id: 'geo-l10-q1', subjectId: 'geografia', lessonId: 'geo-l10', difficulty: 'basico',
+  prompt: '¿En qué zona de México se concentra la mayor extracción petrolera?',
+  options: [
+    { id: 'a', text: 'Costa del Pacífico.' },
+    { id: 'b', text: 'Costa del Golfo de México.' },
+    { id: 'c', text: 'Mar Caribe.' },
+    { id: 'd', text: 'Mar de Cortés.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La Costa del Golfo de México (especialmente Campeche, Tabasco y Veracruz) concentra la mayor extracción petrolera del país.',
+  distractorsExplanation: {
+    a: 'La costa del Pacífico tiene poca extracción petrolera.',
+    c: 'El Mar Caribe mexicano tiene poca actividad petrolera.',
+    d: 'El Mar de Cortés (Golfo de California) no es zona petrolera principal.'
+  },
+  tags: ['economia', 'petroleo', 'golfo'],
+},
+{
+  id: 'geo-l10-q2', subjectId: 'geografia', lessonId: 'geo-l10', difficulty: 'basico',
+  prompt: '¿Cuáles son los dos puertos más importantes de México para el comercio exterior?',
+  options: [
+    { id: 'a', text: 'Acapulco y Salina Cruz.' },
+    { id: 'b', text: 'Manzanillo y Veracruz.' },
+    { id: 'c', text: 'Lázaro Cárdenas y Tampico.' },
+    { id: 'd', text: 'Progreso y Ensenada.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Manzanillo (Pacífico) y Veracruz (Golfo) son los puertos con mayor movimiento de carga y comercio exterior en México.',
+  distractorsExplanation: {
+    a: 'Acapulco es turístico, Salina Cruz es secundario.',
+    c: 'Lázaro Cárdenas y Tampico son importantes pero no los principales.',
+    d: 'Progreso y Ensenada son puertos secundarios.'
+  },
+  tags: ['economia', 'puertos', 'comercio'],
+},
+{
+  id: 'geo-l10-q3', subjectId: 'geografia', lessonId: 'geo-l10', difficulty: 'intermedio',
+  prompt: '¿Cuáles son las dos ciudades costeras que reciben más turistas extranjeros en México?',
+  options: [
+    { id: 'a', text: 'Puerto Vallarta e Ixtapa.' },
+    { id: 'b', text: 'Cancún y Los Cabos.' },
+    { id: 'c', text: 'Acapulco y Mazatlán.' },
+    { id: 'd', text: 'Huatulco y Puerto Escondido.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Cancún (Quintana Roo) y Los Cabos (Baja California Sur) son los destinos que reciben la mayor cantidad de turistas extranjeros.',
+  distractorsExplanation: {
+    a: 'Puerto Vallarta e Ixtapa son importantes pero no los principales.',
+    c: 'Acapulco y Mazatlán recibieron más turismo antes, ahora son secundarios.',
+    d: 'Huatulco y Puerto Escondido son destinos emergentes, no los principales.'
+  },
+  tags: ['economia', 'turismo', 'playas'],
+},
+{
+  id: 'geo-l10-q4', subjectId: 'geografia', lessonId: 'geo-l10', difficulty: 'intermedio',
+  prompt: '¿Qué es la Zona Económica Exclusiva (ZEE)?',
+  options: [
+    { id: 'a', text: 'Un área de 12 millas náuticas donde un Estado tiene soberanía total.' },
+    { id: 'b', text: 'Un área de 200 millas náuticas donde un Estado tiene derechos especiales de exploración y explotación.' },
+    { id: 'c', text: 'Un área de 500 millas náuticas de libre navegación.' },
+    { id: 'd', text: 'Un área donde solo se permite la pesca.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La ZEE es un área de 200 millas náuticas desde la costa donde un Estado tiene derechos especiales para explorar, explotar y utilizar recursos (pesca, minerales, energía).',
+  distractorsExplanation: {
+    a: '12 millas náuticas es el mar territorial, no la ZEE.',
+    c: '500 millas no es la medida correcta, y no es de libre navegación.',
+    d: 'La ZEE incluye más que solo pesca (minerales, energía, etc.).'
+  },
+  tags: ['economia', 'zee', 'derechos'],
+},
+{
+  id: 'geo-l10-q5', subjectId: 'geografia', lessonId: 'geo-l10', difficulty: 'avanzado',
+  prompt: 'Si México tiene una costa de aproximadamente 11,000 km, ¿cuál es el área aproximada de su ZEE ( Zona Económica Exclusiva)?',
+  options: [
+    { id: 'a', text: '1 millón de km².' },
+    { id: 'b', text: '3.2 millones de km².' },
+    { id: 'c', text: '500,000 km².' },
+    { id: 'd', text: '10 millones de km².' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La ZEE de México es de aproximadamente 3.2 millones de km², una de las más grandes del mundo, gracias a sus costas en el Pacífico y el Golfo.',
+  distractorsExplanation: {
+    a: '1 millón es muy poco para la ZEE mexicana.',
+    c: '500,000 km² es menos del área real.',
+    d: '10 millones es excesivo, ninguna ZEE nacional es tan grande.'
+  },
+  tags: ['economia', 'zee', 'calculo'],
+},
+
+// --- FORMACIÓN CÍVICA L7: DERECHOS DE ADOLESCENTES ---
+{
+  id: 'civ-l7-q1', subjectId: 'formacion-civica', lessonId: 'civ-l7', difficulty: 'basico',
+  prompt: '¿Cuál es un derecho fundamental de los adolescentes?',
+  options: [
+    { id: 'a', text: 'Votar en elecciones.' },
+    { id: 'b', text: 'Recibir educación gratuita.' },
+    { id: 'c', text: 'Conducir vehículos.' },
+    { id: 'd', text: 'Trabajar tiempo completo.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La educación gratuita es un derecho fundamental de todos los niños y adolescentes, garantizado por la Constitución.',
+  distractorsExplanation: {
+    a: 'El voto es a partir de los 18 años.',
+    c: 'Conducir vehículos es a partir de los 16-18 años según el estado.',
+    d: 'Los adolescentes tienen restricciones laborales para proteger su desarrollo.'
+  },
+  tags: ['derechos', 'adolescentes', 'educacion'],
+},
+{
+  id: 'civ-l7-q2', subjectId: 'formacion-civica', lessonId: 'civ-l7', difficulty: 'basico',
+  prompt: '¿Cuál es una obligación de los adolescentes?',
+  options: [
+    { id: 'a', text: 'Trabajar para mantener a su familia.' },
+    { id: 'b', text: 'Respetar las normas sociales y familiares.' },
+    { id: 'c', text: 'Votar en elecciones.' },
+    { id: 'd', text: 'Pagar impuestos.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Los adolescentes tienen la obligación de respetar las normas sociales, familiares y escolares, así como estudiar y cuidar su salud.',
+  distractorsExplanation: {
+    a: 'Los adolescentes no deben trabajar tiempo completo, es su derecho estudiar.',
+    c: 'El voto es a partir de los 18 años.',
+    d: 'Los adolescentes generalmente no pagan impuestos directamente.'
+  },
+  tags: ['obligaciones', 'adolescentes', 'normas'],
+},
+{
+  id: 'civ-l7-q3', subjectId: 'formacion-civica', lessonId: 'civ-l7', difficulty: 'intermedio',
+  prompt: 'Un empleador paga a un adolescente menor que el salario mínimo argumentando que "no tiene responsabilidades familiares". ¿Qué tipo de violencia es esta?',
+  options: [
+    { id: 'a', text: 'Violencia psicológica.' },
+    { id: 'b', text: 'Violencia económica.' },
+    { id: 'c', text: 'Violencia física.' },
+    { id: 'd', text: 'Violencia simbólica.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Pagar menos que el salario mínimo por discriminación (edad, género, etc.) es violencia económica, ya que vulnera los derechos laborales y económicos del adolescente.',
+  distractorsExplanation: {
+    a: 'La violencia psicológica involucra daño emocional, no económico.',
+    c: 'La violencia física involucra daño corporal.',
+    d: 'La violencia simbólica es más sutil (estereotipos, mensajes), no económica directa.'
+  },
+  tags: ['violencia', 'economica', 'laboral'],
+},
+{
+  id: 'civ-l7-q4', subjectId: 'formacion-civica', lessonId: 'civ-l7', difficulty: 'intermedio',
+  prompt: 'Un grupo de estudiantes no quiere sentarse con un compañero porque es de otra religión y tiene menos recursos económicos. ¿Qué tipos de discriminación están ejerciendo?',
+  options: [
+    { id: 'a', text: 'Solo discriminación religiosa.' },
+    { id: 'b', text: 'Discriminación religiosa y económica.' },
+    { id: 'c', text: 'Solo discriminación económica.' },
+    { id: 'd', text: 'Discriminación de género.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Rechazar a alguien por su religión es discriminación religiosa, y por sus recursos económicos es discriminación económica. Ambas están presentes en este caso.',
+  distractorsExplanation: {
+    a: 'No es solo religiosa, también hay discriminación económica.',
+    c: 'No es solo económica, también hay discriminación religiosa.',
+    d: 'No hay elementos de discriminación de género en este caso.'
+  },
+  tags: ['discriminacion', 'religiosa', 'economica'],
+},
+{
+  id: 'civ-l7-q5', subjectId: 'formacion-civica', lessonId: 'civ-l7', difficulty: 'avanzado',
+  prompt: '¿Cuál de las siguientes situaciones representa una violación a los derechos de los adolescentes?',
+  options: [
+    { id: 'a', text: 'Un padre que establece horarios de estudio para su hijo.' },
+    { id: 'b', text: 'Una escuela que niega la inscripción a un estudiante por su orientación sexual.' },
+    { id: 'c', text: 'Un maestro que asigna tareas para reforzar el aprendizaje.' },
+    { id: 'd', text: 'Un médico que recomienda vacunas preventivas.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Negar la inscripción por orientación sexual es discriminación y viola el derecho a la educación sin discriminación, garantizado por la Constitución.',
+  distractorsExplanation: {
+    a: 'Establecer horarios de estudio es parte de la orientación parental, no viola derechos.',
+    c: 'Asignar tareas es parte del proceso educativo, no viola derechos.',
+    d: 'Recomendar vacunas es parte del derecho a la salud, no lo viola.'
+  },
+  tags: ['derechos', 'discriminacion', 'educacion'],
+},
+
+// --- FORMACIÓN CÍVICA L8: PARTICIPACIÓN CIUDADANA ---
+{
+  id: 'civ-l8-q1', subjectId: 'formacion-civica', lessonId: 'civ-l8', difficulty: 'basico',
+  prompt: '¿Cuál es la función social de los medios de comunicación?',
+  options: [
+    { id: 'a', text: 'Solo entretener a la audiencia.' },
+    { id: 'b', text: 'Informar objetivamente y contribuir al bienestar común.' },
+    { id: 'c', text: 'Promover productos comerciales.' },
+    { id: 'd', text: 'Defender los intereses del gobierno.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La función social de los medios es informar objetivamente, formar opinión pública responsable y contribuir al bienestar común de la sociedad.',
+  distractorsExplanation: {
+    a: 'Entretener es una función, pero no la única ni la principal social.',
+    c: 'Promover productos es publicidad, no función social.',
+    d: 'Los medios deben ser independientes, no defender intereses gubernamentales.'
+  },
+  tags: ['medios', 'funcion social', 'informacion'],
+},
+{
+  id: 'civ-l8-q2', subjectId: 'formacion-civica', lessonId: 'civ-l8', difficulty: 'basico',
+  prompt: '¿Cuál de las siguientes es una acción de participación ciudadana?',
+  options: [
+    { id: 'a', text: 'Ignorar las normas de tránsito.' },
+    { id: 'b', text: 'Separar la basura y cuidar las áreas verdes.' },
+    { id: 'c', text: 'No pagar impuestos.' },
+    { id: 'd', text: 'Evitar involucrarse en la comunidad.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'Separar la basura y cuidar las áreas verdes son acciones de participación ciudadana que contribuyen a una mejor calidad de vida en la comunidad.',
+  distractorsExplanation: {
+    a: 'Ignorar normas es lo opuesto a la participación responsable.',
+    c: 'No pagar impuestos es evasión, no participación.',
+    d: 'Evitar involucrarse es apatía, no participación.'
+  },
+  tags: ['participacion', 'ciudadana', 'comunidad'],
+},
+{
+  id: 'civ-l8-q3', subjectId: 'formacion-civica', lessonId: 'civ-l8', difficulty: 'intermedio',
+  prompt: 'Dos vecinos tienen un conflicto por los límites de sus terrenos y deciden hablar directamente para llegar a un acuerdo. ¿Qué recurso están usando?',
+  options: [
+    { id: 'a', text: 'Mediación.' },
+    { id: 'b', text: 'Negociación.' },
+    { id: 'c', text: 'Arbitraje.' },
+    { id: 'd', text: 'Demanda judicial.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'La negociación es el diálogo directo entre las partes en conflicto para llegar a un acuerdo, sin intervención de terceros.',
+  distractorsExplanation: {
+    a: 'La mediación involucra un tercero neutral que ayuda a dialogar.',
+    c: 'El arbitraje implica que un tercero decide la solución.',
+    d: 'Una demanda judicial es llevar el conflicto a los tribunales.'
+  },
+  tags: ['conflictos', 'negociacion', 'resolucion'],
+},
+{
+  id: 'civ-l8-q4', subjectId: 'formacion-civica', lessonId: 'civ-l8', difficulty: 'intermedio',
+  prompt: 'En un conflicto laboral, las partes aceptan que un experto externo decida la solución. ¿Qué recurso están usando?',
+  options: [
+    { id: 'a', text: 'Negociación.' },
+    { id: 'b', text: 'Mediación.' },
+    { id: 'c', text: 'Arbitraje.' },
+    { id: 'd', text: 'Conciliación.' }
+  ],
+  correctOptionId: 'c',
+  explanation: 'El arbitraje es cuando un tercero experto (árbitro) decide la solución del conflicto, y las partes se comprometen a aceptar su decisión.',
+  distractorsExplanation: {
+    a: 'La negociación es directa entre las partes, sin tercero.',
+    b: 'La mediación ayuda a dialogar, pero el tercero no decide.',
+    d: 'La conciliación es similar a mediación, el tercero propone pero no decide.'
+  },
+  tags: ['conflictos', 'arbitraje', 'resolucion'],
+},
+{
+  id: 'civ-l8-q5', subjectId: 'formacion-civica', lessonId: 'civ-l8', difficulty: 'avanzado',
+  prompt: '¿Cuál es la diferencia principal entre mediación y arbitraje en la resolución de conflictos?',
+  options: [
+    { id: 'a', text: 'La mediación es más cara que el arbitraje.' },
+    { id: 'b', text: 'En la mediación el tercero ayuda a dialogar; en el arbitraje el tercero decide.' },
+    { id: 'c', text: 'El arbitraje solo se usa en conflictos familiares.' },
+    { id: 'd', text: 'La mediación siempre es obligatoria.' }
+  ],
+  correctOptionId: 'b',
+  explanation: 'En la mediación, un tercero neutral ayuda a las partes a dialogar y encontrar una solución mutuamente aceptable. En el arbitraje, el tercero (árbitro) escucha y decide la solución, que las partes deben aceptar.',
+  distractorsExplanation: {
+    a: 'Generalmente el arbitraje es más formal y puede ser más caro.',
+    c: 'El arbitraje se usa en diversos tipos de conflictos (laborales, comerciales, etc.).',
+    d: 'La mediación generalmente es voluntaria, no obligatoria.'
+  },
+  tags: ['conflictos', 'mediacion', 'arbitraje', 'diferencias'],
+},
 ];
 
 export function getQuestionsForLesson(lessonId: string): Question[] {

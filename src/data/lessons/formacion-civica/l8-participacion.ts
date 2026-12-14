@@ -1,0 +1,56 @@
+import type { Lesson } from '../../types';
+
+export const civL8: Lesson = {
+  id: 'civ-l8',
+  subjectId: 'formacion-civica',
+  order: 8,
+  title: 'Participación ciudadana, medios de comunicación y resolución de conflictos',
+  objective: 'Comprender la función social de los medios de comunicación, las formas de participación ciudadana y los mecanismos de resolución pacífica de conflictos.',
+  explanation: [
+    'Los medios de comunicación (prensa, radio, televisión, internet) tienen una función social importante.',
+    'La función social de los medios es informar objetivamente, formar opinión pública responsable y contribuir al bienestar común.',
+    'Un medio cumple su función social cuando organiza ayuda para damnificados, informa sobre problemas sociales o promueve valores.',
+    'La participación ciudadana son las acciones que realizan los ciudadanos para mejorar su comunidad.',
+    'Ejemplos de participación: cuidar áreas verdes, separar basura, levantar heces de perros, realizar actividades al aire libre.',
+    'Estas acciones contribuyen a lograr una mejor calidad de vida en la comunidad.',
+    'Los conflictos son parte de la convivencia humana. Lo importante es cómo se resuelven.',
+    'La negociación es el diálogo directo entre las partes para llegar a un acuerdo, sin intervención de terceros.',
+    'La mediación involucra a un tercero neutral que ayuda a las partes a dialogar.',
+    'El arbitraje implica que un tercero decide la solución.',
+    'La negociación es el primer paso recomendado para resolver conflictos.',
+  ],
+  keyConcepts: [
+    { term: 'Función social de los medios', definition: 'Contribuir al bienestar común mediante información responsable.' },
+    { term: 'Participación ciudadana', definition: 'Acciones de los ciudadanos para mejorar su comunidad.' },
+    { term: 'Calidad de vida', definition: 'Bienestar físico, social y ambiental de una persona o comunidad.' },
+    { term: 'Conflicto', definition: 'Situación de desacuerdo o enfrentamiento entre personas o grupos.' },
+    { term: 'Negociación', definition: 'Diálogo directo entre las partes para llegar a un acuerdo.' },
+    { term: 'Mediación', definition: 'Intervención de un tercero neutral para ayudar a resolver un conflicto.' },
+    { term: 'Arbitraje', definition: 'Un tercero decide la solución del conflicto.' },
+  ],
+  workedExample: {
+    statement: 'Juan y Ana buscan hablar con José (el dueño del departamento) para solucionar el conflicto de las reparaciones. ¿Qué recurso están usando?',
+    steps: [
+      'Identifica que hay un conflicto entre Juan/Ana y José.',
+      'Observa que Juan y Ana buscan hablar directamente con José.',
+      'No hay un tercero mediando ni decidiendo.',
+      'Es un diálogo directo entre las partes.',
+      'Esto corresponde a la negociación.',
+    ],
+    result: 'Negociación.',
+  },
+  summary: [
+    'Medios: función social = informar y contribuir al bienestar.',
+    'Participación ciudadana: acciones para mejorar la comunidad.',
+    'Calidad de vida: bienestar físico, social y ambiental.',
+    'Negociación: diálogo directo entre las partes.',
+    'Mediación: tercero neutral ayuda.',
+    'Arbitraje: tercero decide.',
+  ],
+  questionIds: ['civ-l8-q1', 'civ-l8-q2', 'civ-l8-q3', 'civ-l8-q4', 'civ-l8-q5'],
+  reviewTips: [
+    'La función social de los medios va más allá del entretenimiento.',
+    'La participación ciudadana mejora la calidad de vida.',
+    'Distingue entre negociación (directa), mediación (tercero ayuda) y arbitraje (tercero decide).',
+  ],
+};
