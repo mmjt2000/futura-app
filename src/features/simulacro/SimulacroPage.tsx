@@ -95,15 +95,10 @@ const SIMULACRO_IMAGES: Record<
 
 // Questions spatiales dont les 4 options A/B/C/D sont des images
 // (non intégrées pour l'instant) → on les filtre du mode officiel
-// pour que l'élève ne soit pas bloqué sur des boutons vides.
+// ✅ Après (on retire q51 ; q47 n'y était déjà pas)
 const SPATIAL_NO_OPTIONS = new Set([
-  'oficial-q45',
-  'oficial-q46',
-  'oficial-q48',
-  'oficial-q49',
-  'oficial-q50',
-  'oficial-q51',
-  'oficial-q52',
+  'oficial-q45', 'oficial-q46', 'oficial-q48',
+  'oficial-q49', 'oficial-q50', 'oficial-q52',
 ]);
 
 const DISTRIBUTION: { subjectId: SubjectId; count: number }[] = [
