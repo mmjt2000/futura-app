@@ -309,7 +309,7 @@ export function MathLab() {
         </div>
       </div>
 
-      {/* Défis guidés */}
+            {/* Défis guidés */}
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
         <div className="flex justify-between items-center">
           <h3 className="text-xs font-bold text-purple-700 uppercase tracking-wider">🏆 Desafío {challengeIndex + 1} de {CHALLENGES.length}</h3>
@@ -320,6 +320,24 @@ export function MathLab() {
             {showChallenge ? 'Ocultar' : 'Mostrar'}
           </button>
         </div>
+
+        {/* Sélecteur de défis (pastilles cliquables) */}
+        <div className="flex gap-2 justify-center flex-wrap">
+          {CHALLENGES.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => { setChallengeIndex(idx); setShowChallenge(true); }}
+              className={`w-10 h-10 rounded-full font-bold text-sm transition ${
+                idx === challengeIndex
+                  ? 'bg-purple-600 text-white'
+                  : 'bg-purple-100 text-purple-700 active:bg-purple-200'
+              }`}
+            >
+              {idx + 1}
+            </button>
+          ))}
+        </div>
+
         {showChallenge && (
           <>
             <p className="text-sm text-ink-900 font-medium">{CHALLENGES[challengeIndex].description}</p>
@@ -329,12 +347,6 @@ export function MathLab() {
             {isChallengeComplete && (
               <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-center">
                 <p className="text-sm font-bold text-emerald-800">🎉 ¡Desafío completado!</p>
-                <button
-                  onClick={() => { setChallengeIndex((challengeIndex + 1) % CHALLENGES.length); setShowChallenge(false); }}
-                  className="mt-2 w-full py-2 bg-emerald-500 text-white font-bold rounded-lg text-sm"
-                >
-                  Siguiente desafío →
-                </button>
               </div>
             )}
           </>
