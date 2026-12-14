@@ -730,48 +730,32 @@ export const EXAMEN_OFICIAL_2026: Question[] = [
     explanation: 'La diferencia es -9, -8, -7, -6, -5. 92-9=83, 83-8=75, 75-7=68, 68-6=62, 62-5=57.',
     tags: ['sucesiones', 'oficial'],
   },
+ {
+  id: 'oficial-q45', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+  prompt: 'Selecciona el triángulo que sigue en la serie.',
+  image: { url: '/images/examen-oficial/q45-serie-triangulos.png', alt: 'Serie de triángulos' },
+  options: [
+    { id: 'a', text: '', image: { url: '/images/examen-oficial/q45-opcion-a.png', alt: 'Opción A' } },
+    { id: 'b', text: '', image: { url: '/images/examen-oficial/q45-opcion-b.png', alt: 'Opción B' } },
+    { id: 'c', text: '', image: { url: '/images/examen-oficial/q45-opcion-c.png', alt: 'Opción C' } },
+    { id: 'd', text: '', image: { url: '/images/examen-oficial/q45-opcion-d.png', alt: 'Opción D' } },
+  ],
+  correctOptionId: 'd', explanation: 'La serie sigue una rotación de la figura. La opción correcta es D.',
+  tags: ['series espaciales', 'oficial'],
+},
   {
-    id: 'oficial-q45',
-    subjectId: 'habilidad-matematica',
-    lessonId: 'habmat-l5',
-    difficulty: 'intermedio',
-    prompt: 'Selecciona el triángulo que sigue en la serie.\n\n[IMAGEN: Serie de 4 triángulos con transformaciones geométricas]',
-    image: {
-      url: '/images/examen-oficial/q45-serie-triangulos.png',
-      alt: 'Serie de triángulos con transformaciones',
-      description: 'Secuencia de 4 triángulos que siguen un patrón de rotación o transformación.'
-    },
-    options: [
-      { id: 'a', text: 'Opción A (figura 1)' },
-      { id: 'b', text: 'Opción B (figura 2)' },
-      { id: 'c', text: 'Opción C (figura 3)' },
-      { id: 'd', text: 'Opción D (figura 4)' }
-    ],
-    correctOptionId: 'd',
-    explanation: 'La serie sigue una rotación/transformación de la figura. La opción correcta es D según la clave oficial.',
-    tags: ['series espaciales', 'oficial'],
-  },
-  {
-    id: 'oficial-q46',
-    subjectId: 'habilidad-matematica',
-    lessonId: 'habmat-l5',
-    difficulty: 'intermedio',
-    prompt: 'Encuentra la imagen que continúa en la serie.\n\n[IMAGEN: Secuencia de círculos con porciones sombreadas que rotan]',
-    image: {
-      url: '/images/examen-oficial/q46-serie-circulos.png',
-      alt: 'Serie de círculos con porciones sombreadas',
-      description: 'Secuencia de círculos donde una porción sombreada rota en cada paso.'
-    },
-    options: [
-      { id: 'a', text: 'Opción A' },
-      { id: 'b', text: 'Opción B' },
-      { id: 'c', text: 'Opción C' },
-      { id: 'd', text: 'Opción D' }
-    ],
-    correctOptionId: 'b',
-    explanation: 'La serie muestra una rotación de la porción sombreada. La opción correcta es B según la clave oficial.',
-    tags: ['series espaciales', 'oficial'],
-  },
+  id: 'oficial-q46', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+  prompt: 'Encuentra la imagen que continúa en la serie.',
+  image: { url: '/images/examen-oficial/q46-serie-circulos.png', alt: 'Serie de círculos' },
+  options: [
+    { id: 'a', text: '', image: { url: '/images/examen-oficial/q46-opcion-a.png', alt: 'Opción A' } },
+    { id: 'b', text: '', image: { url: '/images/examen-oficial/q46-opcion-b.png', alt: 'Opción B' } },
+    { id: 'c', text: '', image: { url: '/images/examen-oficial/q46-opcion-c.png', alt: 'Opción C' } },
+    { id: 'd', text: '', image: { url: '/images/examen-oficial/q46-opcion-d.png', alt: 'Opción D' } },
+  ],
+  correctOptionId: 'd', explanation: 'La serie muestra una rotación de la porción sombreada. La opción correcta es D.',
+  tags: ['series espaciales', 'oficial'],
+},
   {
     id: 'oficial-q47',
     subjectId: 'habilidad-matematica',
@@ -794,68 +778,44 @@ export const EXAMEN_OFICIAL_2026: Question[] = [
     tags: ['series espaciales', 'oficial'],
   },
   {
-    id: 'oficial-q48',
-    subjectId: 'habilidad-matematica',
-    lessonId: 'habmat-l5',
-    difficulty: 'intermedio',
-    prompt: 'Selecciona entre las opciones la figura que completa la serie.\n\n[IMAGEN: Serie de letras J, I, O con transformaciones]',
-    image: {
-      url: '/images/examen-oficial/q48-serie-letras.png',
-      alt: 'Serie de letras con transformaciones',
-      description: 'Secuencia de letras (J, I, O) que siguen un patrón de transformación.'
-    },
-    options: [
-      { id: 'a', text: 'Opción A' },
-      { id: 'b', text: 'Opción B' },
-      { id: 'c', text: 'Opción C' },
-      { id: 'd', text: 'Opción D' }
-    ],
-    correctOptionId: 'b',
-    explanation: 'La serie sigue una transformación de las letras. La opción correcta es B según la clave oficial.',
-    tags: ['series espaciales', 'oficial'],
-  },
-  {
-    id: 'oficial-q49',
-    subjectId: 'habilidad-matematica',
-    lessonId: 'habmat-l5',
-    difficulty: 'intermedio',
-    prompt: 'Selecciona el cubo que se obtiene al armar la siguiente figura.\n\n[IMAGEN: Desarrollo plano de un cubo con símbolos en cada cara]',
-    image: {
-      url: '/images/examen-oficial/q49-cubo-desarrollo.png',
-      alt: 'Desarrollo plano de cubo',
-      description: 'Figura plana que representa el desarrollo de un cubo con símbolos en cada cara.'
-    },
-    options: [
-      { id: 'a', text: 'Opción A' },
-      { id: 'b', text: 'Opción B' },
-      { id: 'c', text: 'Opción C' },
-      { id: 'd', text: 'Opción D' }
-    ],
-    correctOptionId: 'a',
-    explanation: 'Al armar el cubo, las caras opuestas y adyacentes deben coincidir. La opción correcta es A.',
-    tags: ['imaginacion espacial', 'oficial'],
-  },
-  {
-    id: 'oficial-q50',
-    subjectId: 'habilidad-matematica',
-    lessonId: 'habmat-l5',
-    difficulty: 'intermedio',
-    prompt: 'Observa la figura y selecciona la opción que la representa después de ser armada.\n\n[IMAGEN: Caja rectangular con caras sombreadas en desarrollo plano]',
-    image: {
-      url: '/images/examen-oficial/q50-caja-armada.png',
-      alt: 'Caja rectangular en desarrollo plano',
-      description: 'Desarrollo plano de una caja rectangular con algunas caras sombreadas.'
-    },
-    options: [
-      { id: 'a', text: 'Opción A' },
-      { id: 'b', text: 'Opción B' },
-      { id: 'c', text: 'Opción C' },
-      { id: 'd', text: 'Opción D' }
-    ],
-    correctOptionId: 'b',
-    explanation: 'La caja armada debe mostrar las caras sombreadas en las posiciones correctas. La opción correcta es B.',
-    tags: ['imaginacion espacial', 'oficial'],
-  },
+  id: 'oficial-q48', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+  prompt: 'Selecciona entre las opciones la figura que completa la serie.',
+  image: { url: '/images/examen-oficial/q48-serie-letras.png', alt: 'Serie de letras' },
+  options: [
+    { id: 'a', text: '', image: { url: '/images/examen-oficial/q48-opcion-a.png', alt: 'Opción A' } },
+    { id: 'b', text: '', image: { url: '/images/examen-oficial/q48-opcion-b.png', alt: 'Opción B' } },
+    { id: 'c', text: '', image: { url: '/images/examen-oficial/q48-opcion-c.png', alt: 'Opción C' } },
+    { id: 'd', text: '', image: { url: '/images/examen-oficial/q48-opcion-d.png', alt: 'Opción D' } },
+  ],
+  correctOptionId: 'd', explanation: 'La serie sigue una transformación de las letras. La opción correcta es D.',
+  tags: ['series espaciales', 'oficial'],
+},
+ {
+  id: 'oficial-q49', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+  prompt: 'Selecciona el cubo que se obtiene al armar la siguiente figura.',
+  image: { url: '/images/examen-oficial/q49-cubo-desarrollo.png', alt: 'Desarrollo de cubo' },
+  options: [
+    { id: 'a', text: '', image: { url: '/images/examen-oficial/q49-opcion-a.png', alt: 'Opción A' } },
+    { id: 'b', text: '', image: { url: '/images/examen-oficial/q49-opcion-b.png', alt: 'Opción B' } },
+    { id: 'c', text: '', image: { url: '/images/examen-oficial/q49-opcion-c.png', alt: 'Opción C' } },
+    { id: 'd', text: '', image: { url: '/images/examen-oficial/q49-opcion-d.png', alt: 'Opción D' } },
+  ],
+  correctOptionId: 'a', explanation: 'Al armar el cubo, las caras opuestas y adyacentes deben coincidir. La opción correcta es A.',
+  tags: ['imaginacion espacial', 'oficial'],
+},
+{
+  id: 'oficial-q50', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+  prompt: 'Observa la figura y selecciona la opción que la representa después de ser armada.',
+  image: { url: '/images/examen-oficial/q50-caja-armada.png', alt: 'Caja rectangular' },
+  options: [
+    { id: 'a', text: '', image: { url: '/images/examen-oficial/q50-opcion-a.png', alt: 'Opción A' } },
+    { id: 'b', text: '', image: { url: '/images/examen-oficial/q50-opcion-b.png', alt: 'Opción B' } },
+    { id: 'c', text: '', image: { url: '/images/examen-oficial/q50-opcion-c.png', alt: 'Opción C' } },
+    { id: 'd', text: '', image: { url: '/images/examen-oficial/q50-opcion-d.png', alt: 'Opción D' } },
+  ],
+  correctOptionId: 'b', explanation: 'La caja armada debe mostrar las caras sombreadas en las posiciones correctas. La opción correcta es B.',
+  tags: ['imaginacion espacial', 'oficial'],
+},
   {
     id: 'oficial-q51',
     subjectId: 'habilidad-matematica',
@@ -877,27 +837,19 @@ export const EXAMEN_OFICIAL_2026: Question[] = [
     explanation: 'Contando los cubos visibles y los ocultos, la figura tiene 15 cubos.',
     tags: ['imaginacion espacial', 'oficial'],
   },
-  {
-    id: 'oficial-q52',
-    subjectId: 'habilidad-matematica',
-    lessonId: 'habmat-l5',
-    difficulty: 'intermedio',
-    prompt: 'Si se gira hacia abajo el siguiente dado, ¿cómo se ve?\n\n[IMAGEN: Dado con letras U, A, E en diferentes caras]',
-    image: {
-      url: '/images/examen-oficial/q52-dado-girado.png',
-      alt: 'Dado con letras U, A, E',
-      description: 'Dado tridimensional con las letras U, A, E visibles en diferentes caras.'
-    },
-    options: [
-      { id: 'a', text: 'Opción A' },
-      { id: 'b', text: 'Opción B' },
-      { id: 'c', text: 'Opción C' },
-      { id: 'd', text: 'Opción D' }
-    ],
-    correctOptionId: 'a',
-    explanation: 'Al girar el dado hacia abajo, las letras cambian de posición. La opción correcta es A.',
-    tags: ['imaginacion espacial', 'oficial'],
-  },
+ {
+  id: 'oficial-q52', subjectId: 'habilidad-matematica', lessonId: 'habmat-l5', difficulty: 'intermedio',
+  prompt: 'Si se gira hacia abajo el siguiente dado, ¿cómo se ve?',
+  image: { url: '/images/examen-oficial/q52-dado-girado.png', alt: 'Dado con letras' },
+  options: [
+    { id: 'a', text: '', image: { url: '/images/examen-oficial/q52-opcion-a.png', alt: 'Opción A' } },
+    { id: 'b', text: '', image: { url: '/images/examen-oficial/q52-opcion-b.png', alt: 'Opción B' } },
+    { id: 'c', text: '', image: { url: '/images/examen-oficial/q52-opcion-c.png', alt: 'Opción C' } },
+    { id: 'd', text: '', image: { url: '/images/examen-oficial/q52-opcion-d.png', alt: 'Opción D' } },
+  ],
+  correctOptionId: 'a', explanation: 'Al girar el dado hacia abajo, las letras cambian de posición. La opción correcta es A.',
+  tags: ['imaginacion espacial', 'oficial'],
+},
   {
     id: 'oficial-q53',
     subjectId: 'habilidad-matematica',
