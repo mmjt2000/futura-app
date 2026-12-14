@@ -6,38 +6,38 @@ const QUIZ = [
     question: '¿Qué componente del peso actúa a lo largo del plano inclinado?',
     options: ['La fuerza normal', 'La fuerza paralela', 'La fuerza centrípeta', 'La fuerza de rozamiento'],
     correct: 1,
-    explanation: 'La fuerza paralela (F∥ = P·senθ) es la componente que actúa a lo largo del plano.'
+    explanation: 'La fuerza paralela (F∥ = P·senθ) es la componente que actúa a lo largo del plano.',
   },
   {
     question: '¿Cuál es la fórmula de la fuerza normal en un plano inclinado?',
     options: ['N = P · sen(θ)', 'N = P · cos(θ)', 'N = P · tan(θ)', 'N = P + θ'],
     correct: 1,
-    explanation: 'La fuerza normal es perpendicular al plano: N = P · cos(θ).'
+    explanation: 'La fuerza normal es perpendicular al plano: N = P · cos(θ).',
   },
   {
-    question: 'Si el ángulo del plano inclinado aumenta, ¿qué pasa con la fuerza normal?',
+    question: 'Si el ángulo aumenta, ¿qué pasa con la fuerza normal?',
     options: ['Aumenta', 'Disminuye', 'Se mantiene igual', 'Se vuelve cero'],
     correct: 1,
-    explanation: 'N = P·cos(θ). A mayor ángulo, el coseno disminuye, por lo que la fuerza normal disminuye.'
+    explanation: 'N = P·cos(θ). A mayor ángulo, el coseno disminuye, así que la normal disminuye.',
   },
   {
-    question: 'Un objeto de 2 kg está en un plano inclinado a 30°. ¿Cuál es la fuerza paralela? (g = 9.8)',
+    question: 'Un objeto de 2 kg en un plano de 30°. ¿Cuál es la fuerza paralela? (g = 9.8)',
     options: ['9.8 N', '19.6 N', '4.9 N', '17.0 N'],
     correct: 0,
-    explanation: 'P = 2 × 9.8 = 19.6 N. F∥ = 19.6 × sen(30°) = 19.6 × 0.5 = 9.8 N.'
+    explanation: 'P = 2 × 9.8 = 19.6 N. F∥ = 19.6 × sen(30°) = 19.6 × 0.5 = 9.8 N.',
   },
   {
-    question: '¿Qué pasa con la aceleración si la masa se duplica (sin fricción)?',
+    question: 'Si la masa se duplica (sin fricción), ¿qué pasa con la aceleración?',
     options: ['Se duplica', 'Se reduce a la mitad', 'Se mantiene igual', 'Se cuadruplica'],
     correct: 2,
-    explanation: 'a = g·sen(θ). La masa se cancela, por lo que la aceleración no depende de la masa.'
+    explanation: 'a = g·sen(θ). La masa se cancela, así que la aceleración no depende de la masa.',
   },
 ];
 
 export function PhysLab() {
   const [angle, setAngle] = useState(30);
   const [mass, setMass] = useState(2);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(0); // 0 = sommet, 100 = bas
   const [isRolling, setIsRolling] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizIndex, setQuizIndex] = useState(0);
@@ -59,7 +59,7 @@ export function PhysLab() {
           setIsRolling(false);
           return 100;
         }
-        return p + acceleration * 0.4;
+        return p + acceleration * 0.6;
       });
     }, 50);
     return () => clearInterval(interval);
@@ -69,17 +69,14 @@ export function PhysLab() {
     setProgress(0);
     setIsRolling(true);
   }
-
   function reset() {
     setProgress(0);
     setIsRolling(false);
   }
-
   function handleQuizAnswer(index: number) {
     setSelectedAnswer(index);
     if (index === QUIZ[quizIndex].correct) setQuizScore((s) => s + 1);
   }
-
   function nextQuizQuestion() {
     if (quizIndex < QUIZ.length - 1) {
       setQuizIndex(quizIndex + 1);
@@ -91,7 +88,26 @@ export function PhysLab() {
     }
   }
 
-  // MODE QUIZ
+  // ===== GÉOMÉTRIE : l'hypoténuse tourne autour du sommet de l'angle (bas-gauche) =====
+  const P = { x: 60, y: 170 };   // sommet de l'angle θ (bas-gauche)
+  const L = 180;                 // longueur fixe de l'hypoténuse
+  const apex = {                 // sommet haut-droite (départ de la bille)
+    x: P.x + L * Math.cos(angleRad),
+    y: P.y - L * Math.sin(angleRad),
+  };
+  const right = { x: apex.x, y: P.y }; // angle droit (bas-droite)
+
+  // Bille sur l'hypoténuse : part du sommet (apex) → va vers P
+  const t = progress / 100;
+  const ballX = apex.x + (P.x - apex.x) * t;
+  const ballY = apex.y + (P.y - apex.y) * t;
+
+  // Arc de l'angle
+  const r = 35;
+  const arcStart = { x: P.x + r, y: P.y };
+  const arcEnd = { x: P.x + r * Math.cos(angleRad), y: P.y - r * Math.sin(angleRad) };
+
+  // ===== MODE QUIZ =====
   if (showQuiz) {
     const q = QUIZ[quizIndex];
     return (
@@ -138,10 +154,7 @@ export function PhysLab() {
     );
   }
 
-  // MODE LAB
-  const ballX = 40 + (progress / 100) * 240;
-  const ballY = 30 + (progress / 100) * 140;
-
+  // ===== MODE LAB =====
   return (
     <div className="p-4 space-y-6 pb-24">
       <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
@@ -158,18 +171,27 @@ export function PhysLab() {
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-        {/* VISUEL */}
+        {/* VISUEL : triangle + bille sur l'hypoténuse */}
         <div className="relative h-56 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
           <svg width="100%" height="100%" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
-            <line x1="20" y1="170" x2="300" y2="170" stroke="#94a3b8" strokeWidth="2" />
-            <polygon points="40,170 280,170 280,30" fill="#e2e8f0" stroke="#64748b" strokeWidth="2" />
+            {/* Sol */}
+            <line x1="20" y1={P.y} x2="300" y2={P.y} stroke="#94a3b8" strokeWidth="2" />
+            {/* Triangle dynamique */}
+            <polygon
+              points={`${P.x},${P.y} ${right.x},${right.y} ${apex.x},${apex.y}`}
+              fill="#e2e8f0"
+              stroke="#64748b"
+              strokeWidth="2"
+            />
+            {/* Arc de l'angle */}
             <path
-              d={`M 70 170 A 30 30 0 0 0 ${40 + 30 * Math.cos(angleRad)} ${170 - 30 * Math.sin(angleRad)}`}
+              d={`M ${arcStart.x} ${arcStart.y} A ${r} ${r} 0 0 0 ${arcEnd.x} ${arcEnd.y}`}
               fill="none"
               stroke="#10b981"
               strokeWidth="3"
             />
-            <text x="85" y="162" fontSize="14" fill="#10b981" fontWeight="bold">{angle}°</text>
+            <text x={P.x + r + 6} y={P.y - 10} fontSize="14" fill="#10b981" fontWeight="bold">{angle}°</text>
+            {/* Bille sur l'hypoténuse */}
             <circle cx={ballX} cy={ballY} r="12" fill="#10b981" stroke="#fff" strokeWidth="3" />
             <text x={ballX} y={ballY + 4} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="bold">m</text>
           </svg>
@@ -184,8 +206,8 @@ export function PhysLab() {
             </div>
             <input
               type="range"
-              min="5"
-              max="80"
+              min="10"
+              max="60"
               value={angle}
               onChange={(e) => { setAngle(Number(e.target.value)); reset(); }}
               className="w-full accent-emerald-500"
@@ -224,32 +246,28 @@ export function PhysLab() {
           </button>
         </div>
 
-        {/* CARNET DE CALCUL */}
+        {/* CARNET DE CALCUL (4 étapes) */}
         <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
           <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider">📓 Carnet de cálculo</h3>
           <div className="space-y-3 text-sm text-ink-700 font-mono">
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">1. Peso (P)</p>
-              <p>P = m · g</p>
-              <p>P = {mass} × 9.8</p>
+              <p>P = m · g = {mass} × 9.8</p>
               <p className="font-bold text-emerald-700">P = {weight.toFixed(1)} N</p>
             </div>
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">2. Fuerza paralela (F∥)</p>
-              <p>F∥ = P · sen({angle}°)</p>
-              <p>F∥ = {weight.toFixed(1)} × {Math.sin(angleRad).toFixed(3)}</p>
+              <p>F∥ = P · sen({angle}°) = {weight.toFixed(1)} × {Math.sin(angleRad).toFixed(3)}</p>
               <p className="font-bold text-emerald-700">F∥ = {parallelForce.toFixed(1)} N</p>
             </div>
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">3. Fuerza normal (N)</p>
-              <p>N = P · cos({angle}°)</p>
-              <p>N = {weight.toFixed(1)} × {Math.cos(angleRad).toFixed(3)}</p>
+              <p>N = P · cos({angle}°) = {weight.toFixed(1)} × {Math.cos(angleRad).toFixed(3)}</p>
               <p className="font-bold text-emerald-700">N = {normalForce.toFixed(1)} N</p>
             </div>
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">4. Aceleración (a)</p>
-              <p>a = F∥ / m</p>
-              <p>a = {parallelForce.toFixed(1)} / {mass}</p>
+              <p>a = g · sen({angle}°) = 9.8 × {Math.sin(angleRad).toFixed(3)}</p>
               <p className="font-bold text-emerald-700">a = {acceleration.toFixed(2)} m/s²</p>
             </div>
           </div>
@@ -268,7 +286,7 @@ export function PhysLab() {
         </div>
       </div>
 
-      {/* BOUTONS QUIZ ET PRATIQUER */}
+      {/* BOUTONS QUIZ + PRATIQUER */}
       <div className="grid grid-cols-2 gap-3">
         <button
           onClick={() => setShowQuiz(true)}
