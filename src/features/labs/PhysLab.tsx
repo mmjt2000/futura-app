@@ -37,7 +37,7 @@ const QUIZ = [
 export function PhysLab() {
   const [angle, setAngle] = useState(30);
   const [mass, setMass] = useState(2);
-  const [ballPos, setBallPos] = useState(0); // 0 = arriba, 100 = abajo
+  const [progress, setProgress] = useState(0); // 0 = arriba, 100 = abajo
   const [isRolling, setIsRolling] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizIndex, setQuizIndex] = useState(0);
@@ -49,29 +49,30 @@ export function PhysLab() {
   const angleRad = (angle * Math.PI) / 180;
   const parallelForce = weight * Math.sin(angleRad);
   const normalForce = weight * Math.cos(angleRad);
-  const acceleration = parallelForce / mass;
+  const acceleration = g * Math.sin(angleRad);
 
+  // Animation : la bille descend le long du plan
   useEffect(() => {
     if (!isRolling) return;
     const interval = setInterval(() => {
-      setBallPos((p) => {
+      setProgress((p) => {
         if (p >= 100) {
           setIsRolling(false);
           return 100;
         }
-        return p + acceleration * 0.5;
+        return p + acceleration * 0.3;
       });
     }, 50);
     return () => clearInterval(interval);
   }, [isRolling, acceleration]);
 
   function startRoll() {
-    setBallPos(0);
+    setProgress(0);
     setIsRolling(true);
   }
 
   function reset() {
-    setBallPos(0);
+    setProgress(0);
     setIsRolling(false);
   }
 
@@ -138,10 +139,12 @@ export function PhysLab() {
     );
   }
 
-  // ===== MODE LAB =====
-  // La bille part du haut (ballPos=0) et descend (ballPos=100)
-  const ballX = 20 + (ballPos / 100) * 240;
-  const ballY = 40 + (ballPos / 100) * 140;
+  // ===== Position de la bille sur le plan =====
+  // Le plan va de (40, 30) en haut à (280, 170) en bas
+  const xStart = 40, yStart = 30;
+  const xEnd = 280, yEnd = 170;
+  const ballX = xStart + (progress / 100) * (xEnd - xStart);
+  const ballY = yStart + (progress / 100) * (yEnd - yStart);
 
   return (
     <div className="p-4 space-y-6 pb-24">
@@ -159,28 +162,44 @@ export function PhysLab() {
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-        {/* Visuel : plan incliné avec bille qui descend */}
+        {/* ===== VISUEL : Plan incliné avec bille qui descend ===== */}
         <div className="relative h-56 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
-          <svg width="100%" height="100%" viewBox="0 0 300 200" preserveAspectRatio="none">
+          <svg width="100%" height="100%" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+            {/* Sol (horizontale) */}
+            <line x1="20" y1="170" x2="300" y2="170" stroke="#94a3b8" strokeWidth="2" />
+            
             {/* Plan incliné (triangle) */}
-            <polygon points="0,200 300,200 300,20" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
+            <polygon points="40,170 280,170 280,30" fill="#e2e8f0" stroke="#64748b" strokeWidth="2" />
             
-            {/* Angle avec arc */}
-            <path 
-              d={`M 30 200 A 30 30 0 0 1 ${30 + 30 * Math.cos(angleRad)} ${200 - 30 * Math.sin(angleRad)}`} 
-              fill="none" 
-              stroke="#10b981" 
-              strokeWidth="3" 
+            {/* Arc de l'angle en bas à gauche */}
+            <path
+              d={`M 70 170 A 30 30 0 0 0 ${40 + 30 * Math.cos(angleRad)} ${170 - 30 * Math.sin(angleRad)}`}
+              fill="none"
+              stroke="#10b981"
+              strokeWidth="3"
             />
-            <text x="60" y="195" fontSize="14" fill="#10b981" fontWeight="bold">{angle}°</text>
+            <text x="85" y="162" fontSize="14" fill="#10b981" fontWeight="bold">{angle}°</text>
             
-            {/* Bille qui descend */}
+            {/* Bille qui descend le long du plan */}
             <circle cx={ballX} cy={ballY} r="12" fill="#10b981" stroke="#fff" strokeWidth="3" />
             <text x={ballX} y={ballY + 4} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="bold">m</text>
+            
+            {/* Vecteur poids (vertical vers le bas) */}
+            {progress > 0 && progress < 100 && (
+              <>
+                <line x1={ballX} y1={ballY} x2={ballX} y2={ballY + 35} stroke="#ef4444" strokeWidth="2" markerEnd="url(#arrow)" />
+                <text x={ballX + 15} y={ballY + 30} fontSize="10" fill="#ef4444">P</text>
+              </>
+            )}
+            <defs>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M 0 0 L 6 3 L 0 6 Z" fill="#ef4444" />
+              </marker>
+            </defs>
           </svg>
         </div>
 
-        {/* Contrôles */}
+        {/* ===== Contrôles ===== */}
         <div className="space-y-4">
           <div>
             <div className="flex justify-between text-sm mb-1">
@@ -212,7 +231,7 @@ export function PhysLab() {
           </div>
         </div>
 
-        {/* Boutons */}
+        {/* ===== Boutons ===== */}
         <div className="flex gap-2">
           <button
             onClick={startRoll}
@@ -229,32 +248,42 @@ export function PhysLab() {
           </button>
         </div>
 
-        {/* Carnet de calcul */}
+        {/* ===== Carnet de calcul COMPLET ===== */}
         <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
           <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider">📓 Carnet de cálculo</h3>
           <div className="space-y-3 text-sm text-ink-700 font-mono">
+            {/* 1. Peso */}
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">1. Peso (P)</p>
               <p>P = m · g</p>
-              <p>P = {mass} kg × 9.8 m/s²</p>
+              <p>P = {mass} × 9.8</p>
               <p className="font-bold text-emerald-700">P = {weight.toFixed(1)} N</p>
             </div>
+            {/* 2. Fuerza paralela */}
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">2. Fuerza paralela (F∥)</p>
               <p>F∥ = P · sen({angle}°)</p>
               <p>F∥ = {weight.toFixed(1)} × {Math.sin(angleRad).toFixed(3)}</p>
               <p className="font-bold text-emerald-700">F∥ = {parallelForce.toFixed(1)} N</p>
             </div>
+            {/* 3. Fuerza normal (NOUVEAU) */}
             <div>
-              <p className="text-xs font-bold text-ink-500 uppercase mb-1">3. Aceleración (a)</p>
-              <p>a = F∥ / m</p>
-              <p>a = {parallelForce.toFixed(1)} / {mass}</p>
+              <p className="text-xs font-bold text-ink-500 uppercase mb-1">3. Fuerza normal (N)</p>
+              <p>N = P · cos({angle}°)</p>
+              <p>N = {weight.toFixed(1)} × {Math.cos(angleRad).toFixed(3)}</p>
+              <p className="font-bold text-emerald-700">N = {normalForce.toFixed(1)} N</p>
+            </div>
+            {/* 4. Aceleración */}
+            <div>
+              <p className="text-xs font-bold text-ink-500 uppercase mb-1">4. Aceleración (a)</p>
+              <p>a = g · sen({angle}°)</p>
+              <p>a = 9.8 × {Math.sin(angleRad).toFixed(3)}</p>
               <p className="font-bold text-emerald-700">a = {acceleration.toFixed(2)} m/s²</p>
             </div>
           </div>
         </div>
 
-        {/* Résultats */}
+        {/* ===== Résultats ===== */}
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
             <p className="text-[10px] text-ink-500 font-bold uppercase">Fuerza normal</p>
@@ -267,7 +296,7 @@ export function PhysLab() {
         </div>
       </div>
 
-      {/* Bouton Quiz */}
+      {/* ===== Bouton Quiz ===== */}
       <button
         onClick={() => setShowQuiz(true)}
         className="w-full py-3 bg-amber-500 text-white font-bold rounded-xl active:bg-amber-600 transition"
