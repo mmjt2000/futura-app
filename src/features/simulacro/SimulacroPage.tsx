@@ -14,17 +14,17 @@ function cleanPrompt(prompt: string): string {
     .trim();
 }
 
-const DISTRIBUTION: { subjectId: SubjectId; count: number }[] = [
-  { subjectId: 'habilidad-verbal', count: 16 },
-  { subjectId: 'habilidad-matematica', count: 16 },
-  { subjectId: 'espanol', count: 12 },
-  { subjectId: 'matematicas', count: 12 },
-  { subjectId: 'biologia', count: 12 },
-  { subjectId: 'fisica', count: 12 },
-  { subjectId: 'quimica', count: 12 },
-  { subjectId: 'historia', count: 12 },
-  { subjectId: 'geografia', count: 12 },
-  { subjectId: 'formacion-civica', count: 12 },
+const DISTRIBUTION: { subjectId: SubjectId; count: number; name: string }[] = [
+  { subjectId: 'habilidad-verbal', count: 16, name: 'Habilidad Verbal' },
+  { subjectId: 'habilidad-matematica', count: 16, name: 'Habilidad Matemática' },
+  { subjectId: 'espanol', count: 12, name: 'Español' },
+  { subjectId: 'matematicas', count: 12, name: 'Matemáticas' },
+  { subjectId: 'biologia', count: 12, name: 'Biología' },
+  { subjectId: 'fisica', count: 12, name: 'Física' },
+  { subjectId: 'quimica', count: 12, name: 'Química' },
+  { subjectId: 'historia', count: 12, name: 'Historia' },
+  { subjectId: 'geografia', count: 12, name: 'Geografía' },
+  { subjectId: 'formacion-civica', count: 12, name: 'Formación Cívica' },
 ];
 
 export function SimulacroPage() {
@@ -111,6 +111,24 @@ export function SimulacroPage() {
           <h1 className="text-3xl font-bold text-ink-900">Simulacros</h1>
           <p className="text-sm text-ink-500 mt-2">Elige el tipo de examen que quieres practicar</p>
         </div>
+
+        {/* TABLEAU DE DISTRIBUTION DES MATIÈRES */}
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+          <h2 className="text-sm font-bold text-ink-900 mb-3">Distribución de preguntas:</h2>
+          <div className="space-y-2 text-sm text-ink-700">
+            {DISTRIBUTION.map((d) => (
+              <div key={d.subjectId} className="flex justify-between">
+                <span>{d.name}</span>
+                <span className="font-bold">{d.count}</span>
+              </div>
+            ))}
+            <div className="border-t border-slate-200 pt-2 flex justify-between font-bold">
+              <span>Total</span>
+              <span>128</span>
+            </div>
+          </div>
+        </div>
+
         <div className="space-y-4">
           <button
             onClick={() => start('personalizado')}
