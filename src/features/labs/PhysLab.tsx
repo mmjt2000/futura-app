@@ -1,36 +1,55 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+const QUIZ = [
+  {
+    question: '¿Qué componente del peso actúa a lo largo del plano inclinado?',
+    options: ['La fuerza normal', 'La fuerza paralela', 'La fuerza centrípeta', 'La fuerza de rozamiento'],
+    correct: 1,
+    explanation: 'La fuerza paralela (F∥ = P·senθ) es la componente que actúa a lo largo del plano.'
+  },
+  {
+    question: '¿Cuál es la fórmula de la fuerza normal en un plano inclinado?',
+    options: ['N = P · sen(θ)', 'N = P · cos(θ)', 'N = P · tan(θ)', 'N = P + θ'],
+    correct: 1,
+    explanation: 'La fuerza normal es perpendicular al plano: N = P · cos(θ).'
+  },
+  {
+    question: 'Si el ángulo del plano inclinado aumenta, ¿qué pasa con la fuerza normal?',
+    options: ['Aumenta', 'Disminuye', 'Se mantiene igual', 'Se vuelve cero'],
+    correct: 1,
+    explanation: 'N = P·cos(θ). A mayor ángulo, el coseno disminuye, por lo que la fuerza normal disminuye.'
+  },
+  {
+    question: 'Un objeto de 2 kg está en un plano inclinado a 30°. ¿Cuál es la fuerza paralela? (g = 9.8)',
+    options: ['9.8 N', '19.6 N', '4.9 N', '17.0 N'],
+    correct: 0,
+    explanation: 'P = 2 × 9.8 = 19.6 N. F∥ = 19.6 × sen(30°) = 19.6 × 0.5 = 9.8 N.'
+  },
+  {
+    question: '¿Qué pasa con la aceleración si la masa se duplica (sin fricción)?',
+    options: ['Se duplica', 'Se reduce a la mitad', 'Se mantiene igual', 'Se cuadruplica'],
+    correct: 2,
+    explanation: 'a = g·sen(θ). La masa se cancela, por lo que la aceleración no depende de la masa.'
+  },
+];
+
 export function PhysLab() {
   const [angle, setAngle] = useState(30);
   const [mass, setMass] = useState(2);
-  const [progress, setProgress] = useState(0); // 0 = en haut, 100 = en bas
+  const [progress, setProgress] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
+  const [showQuiz, setShowQuiz] = useState(false);
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizScore, setQuizScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
 
   const g = 9.8;
   const weight = mass * g;
   const angleRad = (angle * Math.PI) / 180;
   const parallelForce = weight * Math.sin(angleRad);
   const normalForce = weight * Math.cos(angleRad);
-  const acceleration = parallelForce / mass;
-
-  // ===== GÉOMÉTRIE DYNAMIQUE DU TRIANGLE =====
-  // Angle droit en bas-droite, angle θ en bas-gauche, pente qui MONTE vers la droite.
-  const baseLeft = 80;   // x du sommet de l'angle θ (bas-gauche)
-  const baseRight = 230; // x de l'angle droit (bas-droite)
-  const baseY = 170;     // y de la base (sol)
-  const width = baseRight - baseLeft; // 150
-  const topY = baseY - width * Math.tan(angleRad); // sommet en haut-droite
-
-  // Bille sur l'hypoténuse : part du HAUT-DROIT (baseRight, topY) → BAS-GAUCHE (baseLeft, baseY)
-  const t = progress / 100;
-  const ballX = baseRight + (baseLeft - baseRight) * t;
-  const ballY = topY + (baseY - topY) * t;
-
-  // Arc de l'angle θ (centre = bas-gauche)
-  const arcR = 30;
-  const arcEndX = baseLeft + arcR * Math.cos(angleRad);
-  const arcEndY = baseY - arcR * Math.sin(angleRad);
+  const acceleration = g * Math.sin(angleRad);
 
   useEffect(() => {
     if (!isRolling) return;
@@ -56,90 +75,107 @@ export function PhysLab() {
     setIsRolling(false);
   }
 
+  function handleQuizAnswer(index: number) {
+    setSelectedAnswer(index);
+    if (index === QUIZ[quizIndex].correct) setQuizScore((s) => s + 1);
+  }
+
+  function nextQuizQuestion() {
+    if (quizIndex < QUIZ.length - 1) {
+      setQuizIndex(quizIndex + 1);
+      setSelectedAnswer(null);
+    } else {
+      setShowQuiz(false);
+      setQuizIndex(0);
+      setQuizScore(0);
+    }
+  }
+
+  // MODE QUIZ
+  if (showQuiz) {
+    const q = QUIZ[quizIndex];
+    return (
+      <div className="p-4 space-y-6 pb-24">
+        <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-ink-900">🎯 Quiz de Plano Inclinado</h1>
+          <p className="text-sm text-ink-500 mt-1">Pregunta {quizIndex + 1} de {QUIZ.length}</p>
+        </div>
+        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+          <h2 className="font-bold text-ink-900">{q.question}</h2>
+          <div className="space-y-3">
+            {q.options.map((option, index) => (
+              <button
+                key={index}
+                onClick={() => handleQuizAnswer(index)}
+                disabled={selectedAnswer !== null}
+                className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                  selectedAnswer === index
+                    ? index === q.correct
+                      ? 'border-emerald-500 bg-emerald-50'
+                      : 'border-red-500 bg-red-50'
+                    : 'border-slate-200 bg-white hover:border-emerald-300'
+                }`}
+              >
+                <span className="font-medium">{option}</span>
+              </button>
+            ))}
+          </div>
+          {selectedAnswer !== null && (
+            <div className={`p-4 rounded-xl ${selectedAnswer === q.correct ? 'bg-emerald-50' : 'bg-red-50'}`}>
+              <p className="font-bold mb-1">{selectedAnswer === q.correct ? '✅ Correcto' : '❌ Incorrecto'}</p>
+              <p className="text-sm">{q.explanation}</p>
+              <button
+                onClick={nextQuizQuestion}
+                className="mt-3 w-full py-3 bg-emerald-500 text-white font-bold rounded-xl"
+              >
+                {quizIndex < QUIZ.length - 1 ? 'Siguiente pregunta →' : 'Ver resultado final'}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // MODE LAB
+  const ballX = 40 + (progress / 100) * 240;
+  const ballY = 30 + (progress / 100) * 140;
+
   return (
     <div className="p-4 space-y-6 pb-24">
-      <Link to="/labs" className="text-sm text-emerald-600 font-medium">
-        ← Volver a laboratorios
-      </Link>
+      <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
       <div className="text-center">
         <h1 className="text-2xl font-bold text-ink-900">📐 Plano Inclinado</h1>
-        <p className="text-sm text-ink-500 mt-1">
-          Observa las fuerzas y la aceleración.
-        </p>
+        <p className="text-sm text-ink-500 mt-1">Observa las fuerzas y la aceleración.</p>
       </div>
 
       <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center">
-        <p className="text-sm text-blue-900 font-medium mb-1">
-          💡 ¿No recuerdas las fórmulas?
-        </p>
-        <Link
-          to="/leccion/fis-l6"
-          className="text-sm font-bold text-blue-700 underline"
-        >
+        <p className="text-sm text-blue-900 font-medium mb-1">💡 ¿No recuerdas las fórmulas?</p>
+        <Link to="/leccion/fis-l6" className="text-sm font-bold text-blue-700 underline">
           Repasa la teoría aquí →
         </Link>
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-        {/* ===== VISUEL : triangle dynamique + bille sur la pente ===== */}
+        {/* VISUEL */}
         <div className="relative h-56 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
-          <svg
-            width="100%"
-            height="100%"
-            viewBox="0 0 320 200"
-            preserveAspectRatio="xMidYMid meet"
-          >
-            {/* Sol */}
-            <line
-              x1="40"
-              y1={baseY}
-              x2="280"
-              y2={baseY}
-              stroke="#94a3b8"
-              strokeWidth="2"
-            />
-
-            {/* Triangle : bas-gauche → bas-droite → haut-droite */}
-            <polygon
-              points={`${baseLeft},${baseY} ${baseRight},${baseY} ${baseRight},${topY}`}
-              fill="#e2e8f0"
-              stroke="#64748b"
-              strokeWidth="2"
-            />
-
-            {/* Arc de l'angle θ en bas-gauche */}
+          <svg width="100%" height="100%" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+            <line x1="20" y1="170" x2="300" y2="170" stroke="#94a3b8" strokeWidth="2" />
+            <polygon points="40,170 280,170 280,30" fill="#e2e8f0" stroke="#64748b" strokeWidth="2" />
             <path
-              d={`M ${baseLeft + arcR} ${baseY} A ${arcR} ${arcR} 0 0 0 ${arcEndX} ${arcEndY}`}
+              d={`M 70 170 A 30 30 0 0 0 ${40 + 30 * Math.cos(angleRad)} ${170 - 30 * Math.sin(angleRad)}`}
               fill="none"
               stroke="#10b981"
               strokeWidth="3"
             />
-            <text
-              x={baseLeft + arcR + 8}
-              y={baseY - 10}
-              fontSize="14"
-              fill="#10b981"
-              fontWeight="bold"
-            >
-              {angle}°
-            </text>
-
-            {/* Bille qui descend le long de l'hypoténuse */}
+            <text x="85" y="162" fontSize="14" fill="#10b981" fontWeight="bold">{angle}°</text>
             <circle cx={ballX} cy={ballY} r="12" fill="#10b981" stroke="#fff" strokeWidth="3" />
-            <text
-              x={ballX}
-              y={ballY + 4}
-              textAnchor="middle"
-              fontSize="10"
-              fill="#fff"
-              fontWeight="bold"
-            >
-              m
-            </text>
+            <text x={ballX} y={ballY + 4} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="bold">m</text>
           </svg>
         </div>
 
-        {/* ===== CONTRÔLES ===== */}
+        {/* CONTRÔLES */}
         <div className="space-y-4">
           <div>
             <div className="flex justify-between text-sm mb-1">
@@ -148,13 +184,10 @@ export function PhysLab() {
             </div>
             <input
               type="range"
-              min="10"
-              max="45"
+              min="5"
+              max="80"
               value={angle}
-              onChange={(e) => {
-                setAngle(Number(e.target.value));
-                reset();
-              }}
+              onChange={(e) => { setAngle(Number(e.target.value)); reset(); }}
               className="w-full accent-emerald-500"
             />
           </div>
@@ -168,16 +201,13 @@ export function PhysLab() {
               min="1"
               max="10"
               value={mass}
-              onChange={(e) => {
-                setMass(Number(e.target.value));
-                reset();
-              }}
+              onChange={(e) => { setMass(Number(e.target.value)); reset(); }}
               className="w-full accent-emerald-500"
             />
           </div>
         </div>
 
-        {/* ===== BOUTONS ===== */}
+        {/* BOUTONS */}
         <div className="flex gap-2">
           <button
             onClick={startRoll}
@@ -194,11 +224,9 @@ export function PhysLab() {
           </button>
         </div>
 
-        {/* ===== CARNET DE CALCUL (4 étapes, dont la force normale) ===== */}
+        {/* CARNET DE CALCUL */}
         <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-          <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
-            📓 Carnet de cálculo
-          </h3>
+          <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider">📓 Carnet de cálculo</h3>
           <div className="space-y-3 text-sm text-ink-700 font-mono">
             <div>
               <p className="text-xs font-bold text-ink-500 uppercase mb-1">1. Peso (P)</p>
@@ -227,7 +255,7 @@ export function PhysLab() {
           </div>
         </div>
 
-        {/* ===== RÉSULTATS ===== */}
+        {/* RÉSULTATS */}
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
             <p className="text-[10px] text-ink-500 font-bold uppercase">Fuerza normal</p>
@@ -238,6 +266,22 @@ export function PhysLab() {
             <p className="text-lg font-black text-emerald-600">{parallelForce.toFixed(1)} N</p>
           </div>
         </div>
+      </div>
+
+      {/* BOUTONS QUIZ ET PRATIQUER */}
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          onClick={() => setShowQuiz(true)}
+          className="py-3 bg-amber-500 text-white font-bold rounded-xl active:bg-amber-600 transition"
+        >
+          🎯 Hacer quiz
+        </button>
+        <Link
+          to="/simulacro"
+          className="py-3 bg-blue-500 text-white font-bold rounded-xl text-center active:bg-blue-600 transition"
+        >
+          📝 Practicar
+        </Link>
       </div>
     </div>
   );
