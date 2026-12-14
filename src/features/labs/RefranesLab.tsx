@@ -40,17 +40,26 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 export function RefranesLab() {
+  const [mode, setMode] = useState<'menu' | 'quiz' | 'match'>('menu');
+
+  // État du quiz
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  // Sélectionne 10 questions au hasard et mélange leurs options à chaque lancement
+  // État du match
+  const [matchQuestions, setMatchQuestions] = useState<Question[]>([]);
+  const [matchIndex, setMatchIndex] = useState(0);
+  const [matchSelected, setMatchSelected] = useState<string | null>(null);
+  const [matchScore, setMatchScore] = useState(0);
+  const [matchFinished, setMatchFinished] = useState(false);
+
   const questions = useMemo(() => {
     const shuffled = shuffleArray(allQuestions).slice(0, 10);
-    return shuffled.map(q => ({
+    return shuffled.map((q) => ({
       ...q,
-      options: shuffleArray(q.options)
+      options: shuffleArray(q.options),
     }));
   }, []);
 
@@ -76,24 +85,195 @@ export function RefranesLab() {
     setSelected(null);
     setScore(0);
     setFinished(false);
-    window.location.reload(); // Recharge pour remélanger les questions
   }
 
-  if (finished) {
-    const pct = Math.round((score / questions.length) * 100);
+  // Mode Match (empareja)
+  function startMatch() {
+    const shuffled = shuffleArray(allQuestions).slice(0, 5);
+    setMatchQuestions(shuffled);
+    setMatchIndex(0);
+    setMatchSelected(null);
+    setMatchScore(0);
+    setMatchFinished(false);
+    setMode('match');
+  }
+
+  function handleMatchSelect(opt: string) {
+    if (matchSelected) return;
+    setMatchSelected(opt);
+    if (opt === matchQuestions[matchIndex].correct) setMatchScore(matchScore + 1);
+  }
+
+  function nextMatch() {
+    if (matchIndex < matchQuestions.length - 1) {
+      setMatchIndex(matchIndex + 1);
+      setMatchSelected(null);
+    } else {
+      setMatchFinished(true);
+    }
+  }
+
+  function resetMatch() {
+    startMatch();
+  }
+
+  // ===== MODE MENU =====
+  if (mode === 'menu') {
     return (
       <div className="p-4 space-y-6 pb-24">
         <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
         <div className="text-center">
           <h1 className="text-2xl font-bold text-ink-900">🗣️ Refranes y Modismos</h1>
+          <p className="text-sm text-ink-500 mt-1">Elige el modo de práctica</p>
+        </div>
+
+        <div className="space-y-4">
+          <button
+            onClick={() => { reset(); setMode('quiz'); }}
+            className="w-full bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-left active:scale-95 transition"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">🎯</div>
+              <div>
+                <h2 className="font-bold text-ink-900 text-lg">Quiz de Significados</h2>
+                <p className="text-xs text-ink-500">10 preguntas para adivinar el significado de refranes y modismos.</p>
+              </div>
+            </div>
+          </button>
+
+          <button
+            onClick={startMatch}
+            className="w-full bg-white p-5 rounded-2xl shadow-sm border border-slate-100 text-left active:scale-95 transition"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">🔗</div>
+              <div>
+                <h2 className="font-bold text-ink-900 text-lg">Empareja Refranes</h2>
+                <p className="text-xs text-ink-500">5 refranes para relacionar con su significado.</p>
+              </div>
+            </div>
+          </button>
+
+          <Link
+            to="/simulacro"
+            className="w-full block bg-blue-500 text-white p-5 rounded-2xl shadow-sm text-left active:scale-95 transition"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-4xl">📝</div>
+              <div>
+                <h2 className="font-bold text-lg">Practicar</h2>
+                <p className="text-blue-100 text-xs">Ir al simulacro oficial</p>
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        <div className="bg-blue-50 p-3 rounded-xl border border-blue-100 text-center">
+          <p className="text-xs text-blue-900 mb-1">💡 ¿Necesitas repasar?</p>
+          <Link to="/leccion/habver-l7" className="text-xs font-bold text-blue-700 underline">
+            Ver lección de Refranes y Modismos →
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // ===== MODE MATCH =====
+  if (mode === 'match') {
+    if (matchFinished) {
+      const pct = Math.round((matchScore / matchQuestions.length) * 100);
+      return (
+        <div className="p-4 space-y-6 pb-24">
+          <button onClick={() => setMode('menu')} className="text-sm text-emerald-600 font-medium">← Volver al menú</button>
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-ink-900">🔗 Empareja Refranes</h1>
+            <p className="text-sm text-ink-500 mt-1">Resultados</p>
+          </div>
+          <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 text-center">
+            <p className="text-6xl font-bold text-emerald-600">{pct}%</p>
+            <p className="text-sm text-ink-500 mt-2">{matchScore} de {matchQuestions.length} correctas</p>
+          </div>
+          <button onClick={resetMatch} className="w-full py-3 bg-emerald-500 text-white font-bold rounded-xl">
+            🔄 Intentar de nuevo
+          </button>
+          <button onClick={() => setMode('menu')} className="w-full py-3 bg-slate-500 text-white font-bold rounded-xl">
+            Volver al menú
+          </button>
+        </div>
+      );
+    }
+
+    const mq = matchQuestions[matchIndex];
+    return (
+      <div className="p-4 space-y-6 pb-24">
+        <button onClick={() => setMode('menu')} className="text-sm text-emerald-600 font-medium">← Volver al menú</button>
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-ink-900">🔗 Empareja Refranes</h1>
+          <p className="text-sm text-ink-500 mt-1">Refrán {matchIndex + 1} de {matchQuestions.length}</p>
+        </div>
+
+        <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <p className="text-xs font-bold text-ink-500 uppercase mb-1">Refrán / Modismo</p>
+            <p className="text-lg font-bold text-ink-900">"{mq.refran}"</p>
+          </div>
+
+          <div className="space-y-2">
+            {mq.options.map((opt) => (
+              <button
+                key={opt}
+                onClick={() => handleMatchSelect(opt)}
+                disabled={!!matchSelected}
+                className={`w-full text-left p-3 rounded-xl border-2 text-sm transition ${
+                  matchSelected === opt
+                    ? opt === mq.correct
+                      ? 'bg-emerald-100 border-emerald-500 text-emerald-800'
+                      : 'bg-red-100 border-red-500 text-red-800'
+                    : matchSelected
+                    ? 'bg-slate-50 opacity-50 border-slate-200'
+                    : 'bg-white border-slate-200 active:scale-[0.98]'
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+
+          {matchSelected && (
+            <div className={`p-4 rounded-xl text-center text-sm font-bold ${matchSelected === mq.correct ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-800'}`}>
+              {matchSelected === mq.correct ? '✅ ¡Correcto!' : `❌ Incorrecto. La respuesta era: ${mq.correct}`}
+            </div>
+          )}
+
+          {matchSelected && (
+            <button onClick={nextMatch} className="w-full py-3 bg-emerald-500 text-white font-bold rounded-xl">
+              {matchIndex < matchQuestions.length - 1 ? 'Siguiente refrán →' : 'Ver resultados'}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ===== MODE QUIZ =====
+  if (finished) {
+    const pct = Math.round((score / questions.length) * 100);
+    return (
+      <div className="p-4 space-y-6 pb-24">
+        <button onClick={() => setMode('menu')} className="text-sm text-emerald-600 font-medium">← Volver al menú</button>
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-ink-900">🎯 Quiz de Significados</h1>
           <p className="text-sm text-ink-500 mt-1">Resultados</p>
         </div>
         <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 text-center">
           <p className="text-6xl font-bold text-emerald-600">{pct}%</p>
           <p className="text-sm text-ink-500 mt-2">{score} de {questions.length} correctas</p>
         </div>
-        <button onClick={reset} className="w-full py-3 bg-emerald-500 text-white font-bold rounded-xl active:bg-emerald-600 transition">
+        <button onClick={reset} className="w-full py-3 bg-emerald-500 text-white font-bold rounded-xl">
           🔄 Intentar de nuevo
+        </button>
+        <button onClick={() => setMode('menu')} className="w-full py-3 bg-slate-500 text-white font-bold rounded-xl">
+          Volver al menú
         </button>
       </div>
     );
@@ -101,9 +281,9 @@ export function RefranesLab() {
 
   return (
     <div className="p-4 space-y-6 pb-24">
-      <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
+      <button onClick={() => setMode('menu')} className="text-sm text-emerald-600 font-medium">← Volver al menú</button>
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-ink-900">🗣️ Refranes y Modismos</h1>
+        <h1 className="text-2xl font-bold text-ink-900">🎯 Quiz de Significados</h1>
         <p className="text-sm text-ink-500 mt-1">Pregunta {current + 1} de {questions.length}</p>
       </div>
 
@@ -125,8 +305,8 @@ export function RefranesLab() {
                     ? 'bg-emerald-100 border-emerald-500 text-emerald-800'
                     : 'bg-red-100 border-red-500 text-red-800'
                   : selected
-                    ? 'bg-slate-50 opacity-50 border-slate-200'
-                    : 'bg-white border-slate-200 active:scale-[0.98]'
+                  ? 'bg-slate-50 opacity-50 border-slate-200'
+                  : 'bg-white border-slate-200 active:scale-[0.98]'
               }`}
             >
               {opt}
