@@ -73,7 +73,7 @@ export function Dashboard() {
         <div className="flex items-center gap-3">
           <span className="text-2xl">🎓</span>
           <div className="text-left">
-            <h2 className="font-bold">¿Cómo usar FUTURA?</h2>
+            <h2 className="font-bold">¿Cómo usar FUTURAMA?</h2>
             <p className="text-xs text-blue-600">Tu guía para prepararte para el ECOEMS</p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export function Dashboard() {
           <div className="space-y-2">
             <h3 className="font-bold text-ink-900 text-sm">🎯 El objetivo</h3>
             <p className="text-xs text-ink-600 leading-relaxed">
-              FUTURA está diseñada para prepararte para el examen de admisión <strong>ECOEMS</strong> (UNAM/IPN). Aquí no solo memorizas: practicas, corriges tus errores y descubres cómo mejorar.
+              FUTURAMA está diseñada para prepararte para el examen de admisión <strong>ECOEMS</strong> (UNAM/IPN). Aquí no solo memorizas: practicas, corriges tus errores y descubres cómo mejorar.
             </p>
           </div>
 
