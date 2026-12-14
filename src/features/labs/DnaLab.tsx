@@ -2,43 +2,65 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const sequences = [
-  'ATGCGTAC',
-  'GATTACA',
-  'CCGTAATG',
-  'TACGGATCC',
-  'AGCTTAGCGA',
+  'ATGCGTAC',       // Niveau 1 : Facile
+  'GATTACA',        // Niveau 2
+  'CCGTAATG',       // Niveau 3
+  'TACGGATCC',      // Niveau 4
+  'AGCTTAGCGA',     // Niveau 5 : Plus long
 ];
 
 const QUIZ = [
   {
-    question: '¿Con qué base nitrogenada se une la Adenina (A) en el ADN?',
+    question: 'En el ADN, ¿con qué base nitrogenada se une la Adenina (A)?',
     options: ['Citosina (C)', 'Guanina (G)', 'Timina (T)', 'Uracilo (U)'],
     correct: 2,
-    explanation: 'La Adenina (A) siempre se une con la Timina (T) mediante 2 puentes de hidrógeno.'
+    explanation: 'La Adenina (A) siempre se une con la Timina (T).',
   },
   {
-    question: '¿Cuál es la cadena complementaria de C-G-A-T?',
+    question: '¿Qué es el ADN?',
+    options: [
+      'Una proteína',
+      'La molécula que contiene la información genética',
+      'Un tipo de célula',
+      'Un organelo celular',
+    ],
+    correct: 1,
+    explanation: 'El ADN (Ácido Desoxirribonucleico) es la molécula que contiene la información genética de los seres vivos.',
+  },
+  {
+    question: 'Si una cadena de ADN tiene la secuencia C-G-A-T, ¿cuál es la cadena complementaria?',
     options: ['G-C-T-A', 'A-T-C-G', 'C-G-A-T', 'T-A-G-C'],
     correct: 0,
-    explanation: 'C→G, G→C, A→T, T→A. La complementaria es G-C-T-A.'
+    explanation: 'C→G, G→C, A→T, T→A. Por lo tanto, la secuencia complementaria es G-C-T-A.',
   },
   {
-    question: '¿Qué base reemplaza a la Timina en el ARN?',
-    options: ['Adenina (A)', 'Uracilo (U)', 'Guanina (G)', 'Citosina (C)'],
-    correct: 1,
-    explanation: 'En el ARN, el Uracilo (U) reemplaza a la Timina (T).'
-  },
-  {
-    question: '¿Cuántos puentes de hidrógeno unen a C y G?',
-    options: ['1', '2', '3', '4'],
+    question: '¿Con qué base se une la Citosina (C)?',
+    options: ['Adenina (A)', 'Timina (T)', 'Guanina (G)', 'Uracilo (U)'],
     correct: 2,
-    explanation: 'C y G se unen con 3 puentes de hidrógeno (más fuerte que A-T que tiene 2).'
+    explanation: 'La Citosina (C) siempre se une con la Guanina (G).',
   },
   {
-    question: 'Si el ADN tiene la secuencia A-T-G-C, ¿cuál es la del ARN mensajero?',
-    options: ['T-A-C-G', 'U-A-C-G', 'A-T-G-C', 'U-A-G-C'],
+    question: '¿Qué estructura tiene el ADN?',
+    options: ['Una sola cadena recta', 'Una doble hélice', 'Una esfera', 'Una red plana'],
     correct: 1,
-    explanation: 'En la transcripción: A→U, T→A, G→C, C→G. Entonces ATGC → UACG.'
+    explanation: 'El ADN tiene una estructura de doble hélice, como una escalera retorcida.',
+  },
+  {
+    question: 'Si una cadena de ADN tiene la secuencia A-T-G-C-A-T, ¿cuál es la secuencia de la cadena complementaria?',
+    options: ['T-A-C-G-T-A', 'A-T-G-C-A-T', 'C-G-T-A-C-G', 'G-C-A-T-G-C'],
+    correct: 0,
+    explanation: 'Aplicando la regla: A→T, T→A, G→C, C→G. La secuencia complementaria es T-A-C-G-T-A.',
+  },
+  {
+    question: '¿Cuál es la principal función del ADN?',
+    options: [
+      'Producir energía para la célula',
+      'Almacenar y transmitir la información genética',
+      'Digerir los alimentos',
+      'Transportar oxígeno en la sangre',
+    ],
+    correct: 1,
+    explanation: 'El ADN almacena y transmite la información genética de generación en generación.',
   },
 ];
 
@@ -46,15 +68,17 @@ export function DnaLab() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userSequence, setUserSequence] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  // État du quiz
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizScore, setQuizScore] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [completed, setCompleted] = useState(0);
 
   const sequence = sequences[currentIndex];
   const pairs: Record<string, string> = { A: 'T', T: 'A', C: 'G', G: 'C' };
   const correctComplement = sequence.split('').map((base) => pairs[base]).join('');
+
   const isCorrect = userSequence === correctComplement;
 
   function handleBaseClick(base: string) {
@@ -68,7 +92,6 @@ export function DnaLab() {
 
   function handleSubmit() {
     setSubmitted(true);
-    if (isCorrect) setCompleted((c) => c + 1);
   }
 
   function handleNext() {
@@ -77,7 +100,7 @@ export function DnaLab() {
       setUserSequence('');
       setSubmitted(false);
     } else {
-      setShowQuiz(true);
+      alert('¡Has completado todas las secuencias! 🎉');
     }
   }
 
@@ -153,12 +176,13 @@ export function DnaLab() {
   return (
     <div className="p-4 space-y-6 pb-24">
       <Link to="/labs" className="text-sm text-emerald-600 font-medium">← Volver a laboratorios</Link>
+
       <div className="text-center">
         <h1 className="text-2xl font-bold text-ink-900">🧬 Transcripción de ADN</h1>
         <p className="text-sm text-ink-500 mt-1">Secuencia {currentIndex + 1} de {sequences.length}</p>
-        <p className="text-xs text-emerald-600 font-bold mt-1">✅ Completadas: {completed}/{sequences.length}</p>
       </div>
 
+      {/* LIEN VERS LA LEÇON */}
       <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center">
         <p className="text-sm text-blue-900 font-medium mb-1">💡 ¿No recuerdas las reglas?</p>
         <Link to="/leccion/bio-l5" className="text-sm font-bold text-blue-700 underline">
@@ -167,7 +191,7 @@ export function DnaLab() {
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-6">
-        {/* Cadena original */}
+        {/* Borde original */}
         <div className="text-center">
           <p className="text-xs font-bold text-ink-500 uppercase tracking-wider mb-2">Cadena original</p>
           <div className="flex justify-center gap-2 flex-wrap">
@@ -179,7 +203,7 @@ export function DnaLab() {
           </div>
         </div>
 
-        {/* Cadena complementaria */}
+        {/* Borde complementario */}
         <div className="text-center">
           <p className="text-xs font-bold text-ink-500 uppercase tracking-wider mb-2">Tu cadena complementaria</p>
           <div className="flex justify-center gap-2 flex-wrap">
@@ -192,9 +216,13 @@ export function DnaLab() {
                 <div
                   key={i}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold transition ${
-                    isBaseCorrect ? 'bg-emerald-100 text-emerald-700 border-2 border-emerald-300' :
-                    isBaseWrong ? 'bg-red-100 text-red-700 border-2 border-red-300' :
-                    userBase ? 'bg-slate-100 text-ink-700' : 'bg-slate-50 border-2 border-dashed border-slate-300'
+                    isBaseCorrect
+                      ? 'bg-emerald-100 text-emerald-700 border-2 border-emerald-300'
+                      : isBaseWrong
+                      ? 'bg-red-100 text-red-700 border-2 border-red-300'
+                      : userBase
+                      ? 'bg-slate-100 text-ink-700'
+                      : 'bg-slate-50 border-2 border-dashed border-slate-300'
                   }`}
                 >
                   {userBase || ''}
@@ -255,31 +283,43 @@ export function DnaLab() {
                   onClick={handleNext}
                   className="flex-1 py-2 bg-emerald-500 text-white font-bold rounded-lg text-sm"
                 >
-                  {currentIndex < sequences.length - 1 ? 'Siguiente →' : '🎯 Hacer quiz'}
+                  {currentIndex < sequences.length - 1 ? 'Siguiente →' : '¡Terminar!'}
                 </button>
               )}
             </div>
           </div>
         )}
 
-        {/* Carnet */}
+        {/* Carnet de calcul */}
         <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
-          <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider">📓 Reglas de complementariedad</h3>
+          <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-2">
+            📓 Carnet de cálculo
+          </h3>
+          <p className="text-sm text-ink-600">
+            Las bases nitrogenadas se unen siempre de forma complementaria:
+          </p>
           <ul className="text-sm text-ink-700 space-y-1 pl-4 list-disc">
             <li><strong>A</strong> (Adenina) se une con <strong>T</strong> (Timina).</li>
             <li><strong>C</strong> (Citosina) se une con <strong>G</strong> (Guanina).</li>
-            <li>En el ARN, el <strong>Uracilo (U)</strong> reemplaza a la Timina.</li>
           </ul>
         </div>
       </div>
 
-      {/* Bouton Pratiquer */}
-      <Link
-        to="/simulacro"
-        className="block w-full py-3 bg-blue-500 text-white font-bold rounded-xl text-center active:bg-blue-600 transition"
-      >
-        📝 Practicar con preguntas
-      </Link>
+      {/* BOUTONS QUIZ + PRATIQUER */}
+      <div className="grid grid-cols-2 gap-3">
+        <button
+          onClick={() => setShowQuiz(true)}
+          className="py-3 bg-amber-500 text-white font-bold rounded-xl active:bg-amber-600 transition"
+        >
+          🎯 Hacer quiz
+        </button>
+        <Link
+          to="/simulacro"
+          className="py-3 bg-blue-500 text-white font-bold rounded-xl text-center active:bg-blue-600 transition"
+        >
+          📝 Practicar
+        </Link>
+      </div>
     </div>
   );
 }
