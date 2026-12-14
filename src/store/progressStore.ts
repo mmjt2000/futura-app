@@ -18,18 +18,30 @@ export interface ErrorEntry {
   lastSeenAt: string;
 }
 
+export interface SimulacroResult {
+  type: 'personalizado' | 'oficial';
+  correctCount: number;
+  totalQuestions: number;
+  percentage: number;
+  durationSeconds: number;
+  takenAt: string;
+}
+
 interface ProgressState {
   studentName: string;
   dailyGoalMinutes: number;
   lessons: Record<string, LessonProgress>;
   errors: Record<string, ErrorEntry>;
+  simulacros: SimulacroResult[]; // <-- NOUVEAU
   favorites: string[];
   lastActive: string | null;
 
   setStudentName: (n: string) => void;
   setDailyGoal: (m: number) => void;
   completeLesson: (lessonId: string, subjectId: SubjectId) => void;
+  saveLessonPosition: (lessonId: string, subjectId: SubjectId, index: number) => void;
   registerErrors: (entries: { questionId: string; subjectId: SubjectId; tags: string[] }[]) => void;
+  saveSimulacro: (result: SimulacroResult) => void; // <-- NOUVEAU
   toggleFavorite: (lessonId: string) => void;
   reset: () => void;
 }
@@ -39,6 +51,7 @@ const initialState = {
   dailyGoalMinutes: 45,
   lessons: {},
   errors: {},
+  simulacros: [],
   favorites: [],
   lastActive: null,
 };
@@ -62,6 +75,21 @@ export const useProgress = create<ProgressState>()(
         }));
       },
 
+      saveLessonPosition: (lessonId, subjectId, index) => {
+        const now = new Date().toISOString();
+        set((s) => ({
+          lessons: {
+            ...s.lessons,
+            [lessonId]: {
+              lessonId, subjectId,
+              completed: s.lessons[lessonId]?.completed ?? false,
+              lastQuestionIndex: index, updatedAt: now,
+            },
+          },
+          lastActive: now,
+        }));
+      },
+
       registerErrors: (entries) => {
         const now = new Date().toISOString();
         set((s) => {
@@ -78,6 +106,14 @@ export const useProgress = create<ProgressState>()(
           }
           return { errors };
         });
+      },
+
+      // <-- NOUVEAU : enregistre un résultat de simulacre
+      saveSimulacro: (result) => {
+        set((s) => ({
+          simulacros: [...s.simulacros, result],
+          lastActive: result.takenAt,
+        }));
       },
 
       toggleFavorite: (lessonId) =>

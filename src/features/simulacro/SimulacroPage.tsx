@@ -36,6 +36,7 @@ export function SimulacroPage() {
   const [submitted, setSubmitted] = useState(false);
 
   const registerErrors = useProgress((s) => s.registerErrors);
+  const saveSimulacro = useProgress((s) => s.saveSimulacro);
   const config = { durationSeconds: 3 * 60 * 60 };
 
   const personalQuestions = useMemo(() => {
@@ -88,6 +89,21 @@ export function SimulacroPage() {
         tags: q.tags,
       }));
     if (errors.length > 0) registerErrors(errors);
+
+    // Calcul et sauvegarde du résultat
+    const correctCount = questions.filter((q) => answers[q.id] === q.correctOptionId).length;
+    const percentage = Math.round((correctCount / questions.length) * 100);
+    const durationSeconds = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : 0;
+
+    saveSimulacro({
+      type: mode as 'personalizado' | 'oficial',
+      correctCount,
+      totalQuestions: questions.length,
+      percentage,
+      durationSeconds,
+      takenAt: new Date().toISOString(),
+    });
+
     setSubmitted(true);
   }
 

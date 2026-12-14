@@ -5,7 +5,7 @@ import { ALL_QUESTIONS } from '../../data/questions/bank';
 import { Link } from 'react-router-dom';
 
 export function ProgressPage() {
-  const { lessons, errors, reset } = useProgress();
+  const { lessons, errors, simulacros, reset } = useProgress();
   const completed = Object.values(lessons).filter((l) => l.completed);
   const totalLessons = ALL_LESSONS.length;
   
@@ -19,7 +19,7 @@ export function ProgressPage() {
   }
   const topWeak = [...weakTags.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
 
-  // Pour chaque tag, trouver la leçon associée (via les questions)
+  // Pour chaque tag, trouver la leçon associée
   function findLessonForTag(tag: string) {
     const question = ALL_QUESTIONS.find((q) => q.tags.includes(tag));
     if (!question) return null;
@@ -33,6 +33,17 @@ export function ProgressPage() {
     }
   }
 
+  // Formatage de la durée en mm:ss
+  function formatDuration(seconds: number) {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  // Séparer les simulacres par type
+  const personalizados = simulacros.filter(s => s.type === 'personalizado').slice().reverse();
+  const oficiales = simulacros.filter(s => s.type === 'oficial').slice().reverse();
+
   return (
     <div className="p-4 space-y-6 pb-24">
       <h1 className="text-2xl font-bold text-ink-900 pt-2">Mi progreso</h1>
@@ -41,6 +52,83 @@ export function ProgressPage() {
         <h2 className="font-semibold text-emerald-900 mb-2">Lecciones completadas</h2>
         <div className="text-5xl font-bold text-emerald-600 mb-1">{completed.length}</div>
         <p className="text-xs text-emerald-700/70 font-medium">de {totalLessons} lecciones totales</p>
+      </section>
+
+      {/* ===== NOUVELLE SECTION : SIMULACROS ===== */}
+      <section className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
+        <h2 className="font-bold text-ink-900 mb-4 flex items-center gap-2">
+          📝 Historial de Simulacros
+        </h2>
+        
+        {simulacros.length === 0 ? (
+          <div className="text-center py-6">
+            <div className="text-4xl mb-2">📝</div>
+            <p className="text-sm text-ink-500">Aún no has hecho ningún simulacro.</p>
+            <Link to="/simulacro" className="inline-block mt-3 text-sm font-bold text-emerald-600 underline">
+              Ir a Simulacros →
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {/* Simulacros Personalizados */}
+            {personalizados.length > 0 && (
+              <div>
+                <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                  🎯 Simulacro Personalizado ({personalizados.length})
+                </h3>
+                <div className="space-y-2">
+                  {personalizados.slice(0, 5).map((s, i) => (
+                    <div key={i} className="bg-slate-50 p-3 rounded-xl border border-slate-100 flex justify-between items-center">
+                      <div>
+                        <p className="text-xs text-ink-500">
+                          {new Date(s.takenAt).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                        </p>
+                        <p className="text-sm font-bold text-ink-900">
+                          {s.correctCount}/{s.totalQuestions} correctas
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className={`text-2xl font-bold ${s.percentage >= 80 ? 'text-emerald-600' : s.percentage >= 50 ? 'text-amber-600' : 'text-red-600'}`}>
+                          {s.percentage}%
+                        </p>
+                        <p className="text-xs text-ink-500">⏱ {formatDuration(s.durationSeconds)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Simulacros Oficiales */}
+            {oficiales.length > 0 && (
+              <div>
+                <h3 className="text-xs font-bold text-blue-700 uppercase tracking-wider mb-2 flex items-center gap-2">
+                  🏛️ Examen Oficial Muestra 2026 ({oficiales.length})
+                </h3>
+                <div className="space-y-2">
+                  {oficiales.slice(0, 5).map((s, i) => (
+                    <div key={i} className="bg-slate-50 p-3 rounded-xl border border-slate-100 flex justify-between items-center">
+                      <div>
+                        <p className="text-xs text-ink-500">
+                          {new Date(s.takenAt).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                        </p>
+                        <p className="text-sm font-bold text-ink-900">
+                          {s.correctCount}/{s.totalQuestions} correctas
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className={`text-2xl font-bold ${s.percentage >= 80 ? 'text-emerald-600' : s.percentage >= 50 ? 'text-amber-600' : 'text-red-600'}`}>
+                          {s.percentage}%
+                        </p>
+                        <p className="text-xs text-ink-500">⏱ {formatDuration(s.durationSeconds)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       <section className="bg-white rounded-3xl p-5 shadow-sm border border-slate-100">
