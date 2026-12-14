@@ -6,38 +6,38 @@ const QUIZ = [
     question: '¿Qué componente del peso actúa a lo largo del plano inclinado?',
     options: ['La fuerza normal', 'La fuerza paralela', 'La fuerza centrípeta', 'La fuerza de rozamiento'],
     correct: 1,
-    explanation: 'La fuerza paralela (F∥ = P·senθ) es la componente que actúa a lo largo del plano.',
+    explanation: 'La fuerza paralela (F∥ = P·senθ) es la componente que actúa a lo largo del plano.'
   },
   {
     question: '¿Cuál es la fórmula de la fuerza normal en un plano inclinado?',
     options: ['N = P · sen(θ)', 'N = P · cos(θ)', 'N = P · tan(θ)', 'N = P + θ'],
     correct: 1,
-    explanation: 'La fuerza normal es perpendicular al plano: N = P · cos(θ).',
+    explanation: 'La fuerza normal es perpendicular al plano: N = P · cos(θ).'
   },
   {
     question: 'Si el ángulo del plano inclinado aumenta, ¿qué pasa con la fuerza normal?',
     options: ['Aumenta', 'Disminuye', 'Se mantiene igual', 'Se vuelve cero'],
     correct: 1,
-    explanation: 'N = P·cos(θ). A mayor ángulo, el coseno disminuye, por lo que la fuerza normal disminuye.',
+    explanation: 'N = P·cos(θ). A mayor ángulo, el coseno disminuye, por lo que la fuerza normal disminuye.'
   },
   {
     question: 'Un objeto de 2 kg está en un plano inclinado a 30°. ¿Cuál es la fuerza paralela? (g = 9.8)',
     options: ['9.8 N', '19.6 N', '4.9 N', '17.0 N'],
     correct: 0,
-    explanation: 'P = 2 × 9.8 = 19.6 N. F∥ = 19.6 × sen(30°) = 19.6 × 0.5 = 9.8 N.',
+    explanation: 'P = 2 × 9.8 = 19.6 N. F∥ = 19.6 × sen(30°) = 19.6 × 0.5 = 9.8 N.'
   },
   {
     question: '¿Qué pasa con la aceleración si la masa se duplica (sin fricción)?',
     options: ['Se duplica', 'Se reduce a la mitad', 'Se mantiene igual', 'Se cuadruplica'],
     correct: 2,
-    explanation: 'a = g·sen(θ). La masa se cancela, por lo que la aceleración no depende de la masa.',
+    explanation: 'a = g·sen(θ). La masa se cancela, por lo que la aceleración no depende de la masa.'
   },
 ];
 
 export function PhysLab() {
   const [angle, setAngle] = useState(30);
   const [mass, setMass] = useState(2);
-  const [ballPos, setBallPos] = useState(0);
+  const [ballPos, setBallPos] = useState(0); // 0 = arriba, 100 = abajo
   const [isRolling, setIsRolling] = useState(false);
   const [showQuiz, setShowQuiz] = useState(false);
   const [quizIndex, setQuizIndex] = useState(0);
@@ -139,8 +139,9 @@ export function PhysLab() {
   }
 
   // ===== MODE LAB =====
+  // La bille part du haut (ballPos=0) et descend (ballPos=100)
   const ballX = 20 + (ballPos / 100) * 240;
-  const ballY = 180 - (ballPos / 100) * 160;
+  const ballY = 40 + (ballPos / 100) * 140;
 
   return (
     <div className="p-4 space-y-6 pb-24">
@@ -158,24 +159,24 @@ export function PhysLab() {
       </div>
 
       <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-        {/* Visuel */}
+        {/* Visuel : plan incliné avec bille qui descend */}
         <div className="relative h-56 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
           <svg width="100%" height="100%" viewBox="0 0 300 200" preserveAspectRatio="none">
-            {/* Plano inclinado */}
+            {/* Plan incliné (triangle) */}
             <polygon points="0,200 300,200 300,20" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-            {/* Ángulo */}
-            <path d={`M 30 200 A 30 30 0 0 1 ${30 + 30 * Math.cos(angleRad)} ${200 - 30 * Math.sin(angleRad)}`} fill="none" stroke="#10b981" strokeWidth="3" />
+            
+            {/* Angle avec arc */}
+            <path 
+              d={`M 30 200 A 30 30 0 0 1 ${30 + 30 * Math.cos(angleRad)} ${200 - 30 * Math.sin(angleRad)}`} 
+              fill="none" 
+              stroke="#10b981" 
+              strokeWidth="3" 
+            />
             <text x="60" y="195" fontSize="14" fill="#10b981" fontWeight="bold">{angle}°</text>
-            {/* Bille */}
+            
+            {/* Bille qui descend */}
             <circle cx={ballX} cy={ballY} r="12" fill="#10b981" stroke="#fff" strokeWidth="3" />
             <text x={ballX} y={ballY + 4} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="bold">m</text>
-            {/* Vectores de fuerza */}
-            {ballPos > 0 && ballPos < 100 && (
-              <>
-                <line x1={ballX} y1={ballY} x2={ballX} y2={ballY + 40} stroke="#ef4444" strokeWidth="2" markerEnd="url(#arrow)" />
-                <text x={ballX + 15} y={ballY + 40} fontSize="10" fill="#ef4444">P</text>
-              </>
-            )}
           </svg>
         </div>
 
@@ -266,21 +267,13 @@ export function PhysLab() {
         </div>
       </div>
 
-      {/* Boutons d'action */}
-      <div className="grid grid-cols-2 gap-3">
-        <button
-          onClick={() => setShowQuiz(true)}
-          className="py-3 bg-amber-500 text-white font-bold rounded-xl active:bg-amber-600 transition"
-        >
-          🎯 Hacer quiz
-        </button>
-        <Link
-          to="/simulacro"
-          className="py-3 bg-blue-500 text-white font-bold rounded-xl text-center active:bg-blue-600 transition"
-        >
-          📝 Practicar
-        </Link>
-      </div>
+      {/* Bouton Quiz */}
+      <button
+        onClick={() => setShowQuiz(true)}
+        className="w-full py-3 bg-amber-500 text-white font-bold rounded-xl active:bg-amber-600 transition"
+      >
+        🎯 Hacer quiz
+      </button>
     </div>
   );
 }

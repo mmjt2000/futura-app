@@ -14,31 +14,31 @@ const QUIZ = [
     question: '¿Con qué base nitrogenada se une la Adenina (A) en el ADN?',
     options: ['Citosina (C)', 'Guanina (G)', 'Timina (T)', 'Uracilo (U)'],
     correct: 2,
-    explanation: 'La Adenina (A) siempre se une con la Timina (T) mediante 2 puentes de hidrógeno.',
+    explanation: 'La Adenina (A) siempre se une con la Timina (T) mediante 2 puentes de hidrógeno.'
   },
   {
     question: '¿Cuál es la cadena complementaria de C-G-A-T?',
     options: ['G-C-T-A', 'A-T-C-G', 'C-G-A-T', 'T-A-G-C'],
     correct: 0,
-    explanation: 'C→G, G→C, A→T, T→A. La complementaria es G-C-T-A.',
+    explanation: 'C→G, G→C, A→T, T→A. La complementaria es G-C-T-A.'
   },
   {
     question: '¿Qué base reemplaza a la Timina en el ARN?',
     options: ['Adenina (A)', 'Uracilo (U)', 'Guanina (G)', 'Citosina (C)'],
     correct: 1,
-    explanation: 'En el ARN, el Uracilo (U) reemplaza a la Timina (T).',
+    explanation: 'En el ARN, el Uracilo (U) reemplaza a la Timina (T).'
   },
   {
     question: '¿Cuántos puentes de hidrógeno unen a C y G?',
     options: ['1', '2', '3', '4'],
     correct: 2,
-    explanation: 'C y G se unen con 3 puentes de hidrógeno (más fuerte que A-T que tiene 2).',
+    explanation: 'C y G se unen con 3 puentes de hidrógeno (más fuerte que A-T que tiene 2).'
   },
   {
     question: 'Si el ADN tiene la secuencia A-T-G-C, ¿cuál es la del ARN mensajero?',
     options: ['T-A-C-G', 'U-A-C-G', 'A-T-G-C', 'U-A-G-C'],
     correct: 1,
-    explanation: 'En la transcripción: A→U, T→A, G→C, C→G. Entonces ATGC → UACG.',
+    explanation: 'En la transcripción: A→U, T→A, G→C, C→G. Entonces ATGC → UACG.'
   },
 ];
 
