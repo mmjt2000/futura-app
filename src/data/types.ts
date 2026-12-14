@@ -5,7 +5,16 @@ export type SubjectId =
 
 export type Difficulty = 'basico' | 'intermedio' | 'avanzado';
 
-export interface Option { id: string; text: string; }
+export interface Option {
+  id: string;
+  text: string;
+}
+
+export interface QuestionImage {
+  url: string;
+  alt: string;
+  description?: string;
+}
 
 export interface Question {
   id: string;
@@ -18,6 +27,7 @@ export interface Question {
   explanation: string;
   distractorsExplanation?: Record<string, string>;
   tags: string[];
+  image?: QuestionImage;  // ← AJOUTÉ : propriété optionnelle
 }
 
 export interface Lesson {
